@@ -81,7 +81,7 @@ export const testimonials: Testimonial[] = [
     quote: 'We manage several properties and this is the only crew we call. Reliable, thorough, always sharp.',
     attribution: 'Sam Whitfield',
     locationOrType: 'Commercial Property',
-    rating: 4.5,
+    rating: 5,
     verified: false,
     videoUrl: null,
     videoThumbnail: null,

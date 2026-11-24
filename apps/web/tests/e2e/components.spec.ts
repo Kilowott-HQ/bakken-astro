@@ -75,6 +75,51 @@ test.describe('trust bar marquee', () => {
     expect(name).not.toBe('none');
   });
 
+  test('is a static row (no animation, no toggle) at 768px and up', async ({ page }) => {
+    for (const width of [768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(SINK);
+      const track = page.locator('.trust-bar .marquee__track');
+      expect(await track.evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
+      await expect(page.locator('.trust-bar__toggle')).toBeHidden();
+    }
+  });
+
+  test('pause/play toggle on mobile stops and restarts the marquee', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto(SINK);
+    const track = page.locator('.trust-bar .marquee__track');
+    const playState = () => track.evaluate((el) => getComputedStyle(el).animationPlayState);
+    const toggle = page.getByRole('button', { name: 'Pause announcements' });
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    const box = await toggle.boundingBox();
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+    expect(box!.width).toBeGreaterThanOrEqual(44);
+    expect(await playState()).toBe('running');
+
+    await toggle.click();
+    const play = page.getByRole('button', { name: 'Play announcements' });
+    await expect(play).toHaveAttribute('aria-pressed', 'true');
+    // Paused by the toggle itself, not merely by focus-within.
+    await play.evaluate((el) => (el as HTMLElement).blur());
+    expect(await playState()).toBe('paused');
+
+    await play.click();
+    await page.getByRole('button', { name: 'Pause announcements' }).evaluate((el) => (el as HTMLElement).blur());
+    expect(await playState()).toBe('running');
+  });
+
+  test('pauses while the bar has keyboard focus', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto(SINK);
+    await page.getByRole('button', { name: 'Pause announcements' }).focus();
+    const state = await page
+      .locator('.trust-bar .marquee__track')
+      .evaluate((el) => getComputedStyle(el).animationPlayState);
+    expect(state).toBe('paused');
+  });
+
   test('stops under prefers-reduced-motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 360, height: 800 });
@@ -118,6 +163,15 @@ test('footer: service links, legal links, copyright, no agency credit unless in 
   await expect(footer.locator('a[href^="mailto:"]')).toHaveCount(1);
   await expect(footer).toContainText(`© ${new Date().getFullYear()} Bakken Landscape. All rights reserved.`);
   await expect(footer).not.toContainText('Built by iGrow');
+});
+
+test('testimonial stars render from rating alone (verified gates JSON-LD only)', async ({ page }) => {
+  await page.goto(SINK);
+  const unverified = page.locator('.review').filter({ hasText: 'several properties' });
+  await expect(unverified).toHaveCount(1);
+  await expect(unverified.locator('.stars')).toHaveCount(1);
+  await expect(unverified.locator('.stars .visually-hidden')).toHaveText('Rated 5.0 out of 5');
+  await expect(unverified).not.toContainText('Verified customer');
 });
 
 test('FAQ is a native disclosure that expands on click', async ({ page }) => {

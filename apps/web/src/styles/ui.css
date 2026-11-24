@@ -203,6 +203,35 @@
   }
 }
 
+/* WCAG 2.2.2: moving content pauses on keyboard focus and via an explicit toggle. */
+[data-marquee-paused] .marquee__track,
+.marquee:focus-within .marquee__track {
+  animation-play-state: paused;
+}
+
+/* Mobile-only marquee: a static, centred, wrapping row from 768px up (clones hidden). */
+@media (min-width: 768px) {
+  .marquee--mobile-only {
+    mask-image: none;
+  }
+
+  .marquee--mobile-only .marquee__track {
+    width: auto;
+    justify-content: center;
+    animation: none;
+  }
+
+  .marquee--mobile-only .marquee__list {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .marquee--mobile-only .marquee__list[aria-hidden='true'] {
+    display: none;
+  }
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -254,6 +283,9 @@
   }
 
   .snap-row > * {
+    /* Contain absolutely positioned descendants (e.g. visually-hidden text) so the scroller clips
+       them instead of them widening the page. */
+    position: relative;
     scroll-snap-align: start;
   }
 }

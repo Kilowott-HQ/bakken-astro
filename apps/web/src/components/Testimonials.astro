@@ -82,7 +82,7 @@ const playLabel = (name: string | null) =>
                 </div>
               )}
               <figure class="review__body">
-                {t.verified && typeof t.rating === 'number' && <Stars value={t.rating} />}
+                {typeof t.rating === 'number' && <Stars value={t.rating} />}
                 <blockquote class="review__quote">
                   <p>{t.quote}</p>
                 </blockquote>
