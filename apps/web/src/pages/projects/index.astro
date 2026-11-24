@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/home/Hero.astro';
+import ProjectFilter from '../../components/project/ProjectFilter.astro';
+import BeforeAfter from '../../components/BeforeAfter.astro';
+import Stats from '../../components/Stats.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { sanityFetch } from '../../lib/sanity';
+import { PROJECTS_PAGE_QUERY, PROJECTS_QUERY } from '../../lib/queries';
+import { getSiteData } from '../../lib/site';
+import { resolveSeo } from '../../lib/seo';
+import { compact } from '../../lib/content';
+import { placeholder } from '../../lib/placeholders';
+import { breadcrumbLd, faqLd, localBusinessLd, reviewsLd } from '../../lib/jsonld';
+import { toPlainText } from '@portabletext/toolkit';
+import type { PortableTextBlock } from '@portabletext/types';
+import type { PROJECTS_PAGE_QUERY_RESULT, PROJECTS_QUERY_RESULT } from '../../sanity.types';
+
+const [page, projects, { settings }] = await Promise.all([
+  sanityFetch<PROJECTS_PAGE_QUERY_RESULT>(PROJECTS_PAGE_QUERY),
+  sanityFetch<PROJECTS_QUERY_RESULT>(PROJECTS_QUERY),
+  getSiteData(),
+]);
+// Canonical is always /projects/ (the ?category= filter is a view, not a separate page).
+const seo = resolveSeo({ path: '/projects/', title: page?.heroHeading ?? 'Projects', seo: page?.seo }, settings);
+const [garden, before, after] = await Promise.all((['garden', 'before', 'after'] as const).map(placeholder));
+
+const faqs = compact(page?.faqs).filter((f) => f.question);
+const jsonLd = [
+  settings ? localBusinessLd(settings) : null,
+  breadcrumbLd([
+    { name: 'Home', path: '/' },
+    { name: 'Projects', path: '/projects/' },
+  ]),
+  faqLd(faqs.map((f) => ({ question: f.question ?? '', answerText: toPlainText((f.answer ?? []) as PortableTextBlock[]) }))),
+  reviewsLd(compact(page?.testimonials), settings ?? undefined),
+].filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const featured = page?.featuredProject;
+---
+
+<BaseLayout seo={seo} jsonLd={jsonLd} businessName={settings?.businessName ?? undefined}>
+  {
+    page?.heroHeading && (
+      <Hero
+        eyebrow={page.heroEyebrow}
+        headline={page.heroHeading}
+        sub={page.heroText}
+        primaryCtaLabel="See featured project"
+        primaryCtaHref="#our-work"
+        secondaryCtaLabel="Get a quote"
+        secondaryCtaHref="/contact-us/#quote"
+        image={page.heroImage}
+        rating={settings?.rating}
+        trustPoints={page.heroTrustPoints}
+        fallbackSrc={garden}
+      />
+    )
+  }
+  <ProjectFilter projects={projects} allLabel={page?.filterAllLabel} label={page?.filterLabel} fallbackSrc={garden} />
+  {
+    featured && (
+      <BeforeAfter
+        before={featured.beforeImage}
+        after={featured.afterImage}
+        eyebrow={page?.featuredEyebrow}
+        heading={page?.featuredHeading}
+        text={page?.featuredText}
+        location={featured.location}
+        duration={featured.duration}
+        services={page?.featuredServices}
+        fallbackBefore={before}
+        fallbackAfter={after}
+      />
+    )
+  }
+  <Stats stats={page?.stats} eyebrow={page?.statsEyebrow} heading={page?.statsHeading} text={page?.statsText} />
+  <Testimonials
+    testimonials={page?.testimonials}
+    rating={settings?.rating}
+    eyebrow={page?.testimonialsEyebrow}
+    heading={page?.testimonialsHeading}
+    fallbackSrc={garden}
+  />
+  <Faq faqs={page?.faqs} eyebrow={page?.faqEyebrow} heading={page?.faqHeading} phone={settings?.phone} />
+  <CtaBlock
+    eyebrow={page?.ctaEyebrow}
+    heading={page?.ctaHeading}
+    text={page?.ctaText}
+    phone={settings?.phone}
+    rating={settings?.rating}
+    note={page?.ctaNote}
+  />
+</BaseLayout>

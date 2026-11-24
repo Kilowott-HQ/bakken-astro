@@ -1,0 +1,1047 @@
+{
+  "willow-creek-retreat": {
+    "briefEyebrow": "The Brief",
+    "galleryEyebrow": "The Finished Space",
+    "galleryHeading": "Explore the space",
+    "galleryText": "Every corner of the yard got touched, here’s a closer look at where the hours went.",
+    "beforeAfterEyebrow": "Our work",
+    "scopeEyebrow": "Scope of work",
+    "scopeHeading": "What we took care of",
+    "phasesEyebrow": "How It Came Together",
+    "statsEyebrow": "By The Numbers",
+    "testimonialEyebrow": "Client Story",
+    "moreEyebrow": "More Projects",
+    "moreHeading": "Continue exploring",
+    "moreText": "See how the same design-build-maintain approach plays out on other properties.",
+    "ctaEyebrow": "Let’s talk",
+    "ctaHeading": "Ready to transform your outdoor space?",
+    "ctaText": "Send a few details and we’ll follow up within 24 hours with next steps, a walkthrough, and an on-site estimate.",
+    "ctaNote": "Packages starting as low as $300/month · Satisfaction guaranteed",
+    "seo": null,
+    "gallery": null,
+    "heroImage": {
+      "alt": "Willow Creek Retreat: A Year of Maintenance",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "beforeImage": {
+      "alt": "Before the work",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "afterImage": {
+      "alt": "After the work",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "beforeAfterServices": [
+      "Hardscapes",
+      "Fencing",
+      "Maintenance"
+    ],
+    "client": "The Marlowe Family",
+    "completed": "Completed 2024",
+    "heroBadges": [
+      "Chilliwack, BC",
+      "Maintenance",
+      "Completed 2024",
+      "12-month maintenance"
+    ],
+    "beforeAfterHeading": "See what regular care looks like",
+    "beforeAfterText": "Mowing, trimming, and edging on a set schedule keeps a property looking its best all season. Drag the slider to compare before and after.",
+    "testimonial": {
+      "_id": "t-willow",
+      "quote": "A year later, the yard still looks like the day it was finished. The crew shows up on schedule, the beds stay weed-free, and we haven’t spent a single weekend on yard work. We just get to enjoy it.",
+      "attribution": "Dana Marlowe",
+      "locationOrType": "Chilliwack homeowner",
+      "rating": 5,
+      "verified": true,
+      "videoUrl": null,
+      "videoThumbnail": null
+    },
+    "_id": "p-willow",
+    "title": "Willow Creek Retreat: A Year of Maintenance",
+    "slug": "willow-creek-retreat",
+    "category": {
+      "title": "Maintenance",
+      "slug": "maintenance"
+    },
+    "location": "Chilliwack, BC",
+    "duration": "12 months",
+    "eyebrow": "Case Study — Residential Maintenance",
+    "summary": "A new Chilliwack backyard kept looking like the day it was finished through a 12-month care plan.",
+    "heroText": "A new Chilliwack backyard patio, cedar fence, layered planting and lighting, kept looking like the day it was finished through a 12 month care plan, from spring cleanup to winter prep.",
+    "briefHeading": "A backyard that had stopped getting used.",
+    "brief": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b1s",
+            "text": "The Marlowes bought their Chilliwack home for the lot: a deep, south-facing yard backing onto a greenbelt. Three years in, it was still just a patchy lawn, a sagging chain-link fence, and a slab of cracked concrete no one sat on.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b2s",
+            "text": "They wanted a space that worked for two very different things: quiet weeknight dinners on a real patio, and hosting extended family without feeling boxed in. Privacy from the greenbelt trail mattered as much as the finishes.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "b3s",
+            "text": "We started with a single site walk and a tape measure, and ended up rebuilding almost everything below the fence line and above the soil.",
+            "marks": []
+          }
+        ]
+      }
+    ],
+    "scopeText": "Regular care, start to finish, for one property",
+    "scopeOfWork": [
+      {
+        "_key": "i0",
+        "title": "Scheduled lawn care",
+        "text": "Mowing, trimming, edging weekly April to October.",
+        "icon": null
+      },
+      {
+        "_key": "i1",
+        "title": "Bed maintenance & weeding",
+        "text": "Hand-weeding, mulch top ups and deadheading to keep the four season planting tidy.",
+        "icon": null
+      },
+      {
+        "_key": "i2",
+        "title": "Irrigation checks",
+        "text": "Drip system start up in spring, monthly checks, and blow out before the first frost.",
+        "icon": null
+      },
+      {
+        "_key": "i3",
+        "title": "Pruning & hedge trimming",
+        "text": "Seasonal shaping so shrubs fill in without crowding the patio or fence line.",
+        "icon": null
+      },
+      {
+        "_key": "i4",
+        "title": "Hardscape & fence upkeep",
+        "text": "Patio sweep and joint checks; fence inspected and stain touched up as needed.",
+        "icon": null
+      },
+      {
+        "_key": "i5",
+        "title": "Lighting & seasonal cleanups",
+        "text": "Timer resets for changing daylight, bulb checks, plus spring and fall cleanups.",
+        "icon": null
+      }
+    ],
+    "phasesHeading": "Six weeks, four phases.",
+    "phasesText": "The same path we walk every client through, here’s how it played out on this project.",
+    "phases": [
+      {
+        "_key": "s0",
+        "title": "Consultation & Site Walk",
+        "duration": null,
+        "text": "Measured the lot, tested drainage, and discussed family space use."
+      },
+      {
+        "_key": "s1",
+        "title": "Design & Planning",
+        "duration": null,
+        "text": "Designed patio and planting, sourced cedar, pavers, and secured fence permit."
+      },
+      {
+        "_key": "s2",
+        "title": "Build & Installation",
+        "duration": null,
+        "text": "Grading, base work, fence build, paver install, planting in that order, weather permitting."
+      },
+      {
+        "_key": "s3",
+        "title": "Walkthrough & Handoff",
+        "duration": null,
+        "text": "Final walkthrough done, lighting timers set, first maintenance visit booked."
+      }
+    ],
+    "statsHeading": "This project, measured.",
+    "statsText": "From first site walk to final walkthrough, here’s what changed.",
+    "stats": [
+      {
+        "_key": "st0",
+        "value": "1,850 sq ft",
+        "label": "Backyard reclaimed"
+      },
+      {
+        "_key": "st1",
+        "value": "1 year",
+        "label": "Complete Maintenance"
+      }
+    ],
+    "testimonialHeading": "What the Marlowes said."
+  },
+  "cultus-lake-patio-fire-pit": {
+    "briefEyebrow": "The Brief",
+    "galleryEyebrow": "The Finished Space",
+    "galleryHeading": "Explore the space",
+    "galleryText": "Every corner of the yard got touched, here’s a closer look at where the hours went.",
+    "beforeAfterEyebrow": "Our work",
+    "scopeEyebrow": "Scope of work",
+    "scopeHeading": "What we built",
+    "phasesEyebrow": "How It Came Together",
+    "statsEyebrow": "By The Numbers",
+    "testimonialEyebrow": "Client Story",
+    "moreEyebrow": "More Projects",
+    "moreHeading": "Continue exploring",
+    "moreText": "See how the same design-build-maintain approach plays out on other properties.",
+    "ctaEyebrow": "Let’s talk",
+    "ctaHeading": "Ready to transform your outdoor space?",
+    "ctaText": "Send a few details and we’ll follow up within 24 hours with next steps, a walkthrough, and an on-site estimate.",
+    "ctaNote": "Packages starting as low as $300/month · Satisfaction guaranteed",
+    "seo": null,
+    "gallery": [
+      {
+        "_key": "g0",
+        "alt": "Finished patio at dusk",
+        "crop": null,
+        "hotspot": null,
+        "asset": null
+      },
+      {
+        "_key": "g1",
+        "alt": "Seat wall detail",
+        "crop": null,
+        "hotspot": null,
+        "asset": null
+      },
+      {
+        "_key": "g2",
+        "alt": "Fire pit and paver pattern",
+        "crop": null,
+        "hotspot": null,
+        "asset": null
+      }
+    ],
+    "heroImage": {
+      "alt": "Cultus Lake Patio & Fire Pit",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "beforeImage": {
+      "alt": "Before the work",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "afterImage": {
+      "alt": "After the work",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "beforeAfterServices": [
+      "Hardscapes",
+      "Planting"
+    ],
+    "client": "The Hartwell Family",
+    "completed": "Completed 2025",
+    "heroBadges": [
+      "Cultus Lake, BC",
+      "Hardscapes",
+      "Completed 2025",
+      "3-week build"
+    ],
+    "beforeAfterHeading": "From muddy slope to lakeside patio",
+    "beforeAfterText": "Drag the slider to compare the slope before the build with the finished patio.",
+    "testimonial": {
+      "_id": "t-cultus",
+      "quote": "We now spend every evening out by the fire. The crew was tidy, on time, and the patio looks like it was always meant to be there.",
+      "attribution": "Priya Hartwell",
+      "locationOrType": "Cultus Lake homeowner",
+      "rating": 5,
+      "verified": true,
+      "videoUrl": null,
+      "videoThumbnail": null
+    },
+    "_id": "p-cultus",
+    "title": "Cultus Lake Patio & Fire Pit",
+    "slug": "cultus-lake-patio-fire-pit",
+    "category": {
+      "title": "Hardscapes",
+      "slug": "hardscapes"
+    },
+    "location": "Cultus Lake, BC",
+    "duration": "3-wk build",
+    "eyebrow": "Case Study — Hardscapes",
+    "summary": "A herringbone paver patio, seat wall, and gas fire pit built for year-round lake-house entertaining.",
+    "heroText": "A herringbone paver patio, curved seat wall and gas fire pit, built in three weeks for a lake house that gets used in every season.",
+    "briefHeading": "A lake house with nowhere to gather.",
+    "brief": [
+      {
+        "_type": "block",
+        "_key": "c1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "c1s",
+            "text": "The Hartwells had a beautiful lake view and a steep, muddy slope between the back door and the water. Guests ended up crowded on a narrow deck.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "c2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "c2s",
+            "text": "They wanted a flat, durable gathering space with a fire feature that worked from May through October, and a design that matched the cedar siding.",
+            "marks": []
+          }
+        ]
+      }
+    ],
+    "scopeText": "Everything below the patio and above the waterline.",
+    "scopeOfWork": [
+      {
+        "_key": "i0",
+        "title": "Excavation & base",
+        "text": "Regrading the slope and compacting a drainage-ready gravel base.",
+        "icon": null
+      },
+      {
+        "_key": "i1",
+        "title": "Herringbone paver patio",
+        "text": "A 600 sq ft patio in a durable herringbone pattern with a soldier-course border.",
+        "icon": null
+      },
+      {
+        "_key": "i2",
+        "title": "Curved seat wall",
+        "text": "A 24-foot seat wall with a cap that is comfortable to sit on.",
+        "icon": null
+      },
+      {
+        "_key": "i3",
+        "title": "Gas fire pit",
+        "text": "A permitted natural gas fire pit with a flush-mount control.",
+        "icon": null
+      }
+    ],
+    "phasesHeading": "Three weeks, three phases.",
+    "phasesText": "Here’s how the build unfolded.",
+    "phases": [
+      {
+        "_key": "s0",
+        "title": "Site prep",
+        "duration": null,
+        "text": "Excavation, grading and drainage."
+      },
+      {
+        "_key": "s1",
+        "title": "Build",
+        "duration": null,
+        "text": "Base, pavers, seat wall and gas line."
+      },
+      {
+        "_key": "s2",
+        "title": "Finishing",
+        "duration": null,
+        "text": "Joint sand, lighting, planting and walkthrough."
+      }
+    ],
+    "statsHeading": "This project, measured.",
+    "statsText": "What changed between the first visit and the final walkthrough.",
+    "stats": [
+      {
+        "_key": "st0",
+        "value": "600 sq ft",
+        "label": "Patio built"
+      },
+      {
+        "_key": "st1",
+        "value": "3 weeks",
+        "label": "Start to finish"
+      }
+    ],
+    "testimonialHeading": "What the Hartwells said."
+  },
+  "yarrow-community-field-renewal": {
+    "briefEyebrow": "The Brief",
+    "galleryEyebrow": "The Finished Space",
+    "galleryHeading": "Explore the space",
+    "galleryText": "Every corner of the yard got touched, here’s a closer look at where the hours went.",
+    "beforeAfterEyebrow": "Our work",
+    "scopeEyebrow": "Scope of work",
+    "scopeHeading": "What we took care of",
+    "phasesEyebrow": "How It Came Together",
+    "statsEyebrow": "By The Numbers",
+    "testimonialEyebrow": "Client Story",
+    "moreEyebrow": "More Projects",
+    "moreHeading": "Continue exploring",
+    "moreText": "See how the same design-build-maintain approach plays out on other properties.",
+    "ctaEyebrow": "Let’s talk",
+    "ctaHeading": "Ready to transform your outdoor space?",
+    "ctaText": "Send a few details and we’ll follow up within 24 hours with next steps, a walkthrough, and an on-site estimate.",
+    "ctaNote": "Packages starting as low as $300/month · Satisfaction guaranteed",
+    "seo": null,
+    "gallery": null,
+    "heroImage": {
+      "alt": "Yarrow Community Field Renewal",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "beforeImage": {
+      "alt": "Before the work",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "afterImage": {
+      "alt": "After the work",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "beforeAfterServices": null,
+    "client": null,
+    "completed": null,
+    "heroBadges": [
+      "Yarrow, BC",
+      "Sports Turf",
+      "Municipal"
+    ],
+    "beforeAfterHeading": null,
+    "beforeAfterText": null,
+    "testimonial": null,
+    "eyebrow": "Case Study — Sports Turf",
+    "briefHeading": "The challenge.",
+    "phasesHeading": "How it came together.",
+    "phasesText": "The same process we use on every project.",
+    "scopeText": "A summary of the work.",
+    "statsHeading": "This project, measured.",
+    "statsText": "The numbers behind the work.",
+    "_id": "p-yarrow",
+    "title": "Yarrow Community Field Renewal",
+    "slug": "yarrow-community-field-renewal",
+    "category": {
+      "title": "Sports Turf",
+      "slug": "sports-turf"
+    },
+    "location": "Yarrow, BC",
+    "duration": "Municipal",
+    "summary": "A worn-out rec field rebuilt with all-weather synthetic turf and fresh line markings.",
+    "heroText": "A worn-out recreation field rebuilt with all-weather synthetic turf and fresh line markings.",
+    "brief": [
+      {
+        "_type": "block",
+        "_key": "y1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "y1s",
+            "text": "A well-loved community field had worn down to bare dirt and standing water. The municipality needed a surface that would stay playable through the wet season.",
+            "marks": []
+          }
+        ]
+      }
+    ],
+    "scopeOfWork": [
+      {
+        "_key": "i0",
+        "title": "Turf installation",
+        "text": "All-weather synthetic turf over a new drainage base.",
+        "icon": null
+      },
+      {
+        "_key": "i1",
+        "title": "Line marking",
+        "text": "Fresh soccer and football lines.",
+        "icon": null
+      }
+    ],
+    "phases": [
+      {
+        "_key": "s0",
+        "title": "Site walk",
+        "duration": null,
+        "text": "We reviewed the site and agreed a scope."
+      },
+      {
+        "_key": "s1",
+        "title": "Plan",
+        "duration": null,
+        "text": "A schedule and price confirmed in writing."
+      },
+      {
+        "_key": "s2",
+        "title": "Delivery",
+        "duration": null,
+        "text": "Crews completed the work and walked it with the client."
+      }
+    ],
+    "stats": [
+      {
+        "_key": "st0",
+        "value": "1",
+        "label": "Field renewed"
+      },
+      {
+        "_key": "st1",
+        "value": "All-weather",
+        "label": "Playable year-round"
+      }
+    ]
+  },
+  "rosedale-acreage-perimeter-fence": {
+    "briefEyebrow": "The Brief",
+    "galleryEyebrow": "The Finished Space",
+    "galleryHeading": "Explore the space",
+    "galleryText": "Every corner of the yard got touched, here’s a closer look at where the hours went.",
+    "beforeAfterEyebrow": "Our work",
+    "scopeEyebrow": "Scope of work",
+    "scopeHeading": "What we took care of",
+    "phasesEyebrow": "How It Came Together",
+    "statsEyebrow": "By The Numbers",
+    "testimonialEyebrow": "Client Story",
+    "moreEyebrow": "More Projects",
+    "moreHeading": "Continue exploring",
+    "moreText": "See how the same design-build-maintain approach plays out on other properties.",
+    "ctaEyebrow": "Let’s talk",
+    "ctaHeading": "Ready to transform your outdoor space?",
+    "ctaText": "Send a few details and we’ll follow up within 24 hours with next steps, a walkthrough, and an on-site estimate.",
+    "ctaNote": "Packages starting as low as $300/month · Satisfaction guaranteed",
+    "seo": null,
+    "gallery": null,
+    "heroImage": {
+      "alt": "Rosedale Acreage Perimeter Fence",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "beforeImage": {
+      "alt": "Before the work",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "afterImage": {
+      "alt": "After the work",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "beforeAfterServices": null,
+    "client": null,
+    "completed": null,
+    "heroBadges": [
+      "Rosedale, BC",
+      "Fencing",
+      "Low Maintenance"
+    ],
+    "beforeAfterHeading": null,
+    "beforeAfterText": null,
+    "testimonial": null,
+    "eyebrow": "Case Study — Fencing",
+    "briefHeading": "The challenge.",
+    "phasesHeading": "How it came together.",
+    "phasesText": "The same process we use on every project.",
+    "scopeText": "A summary of the work.",
+    "statsHeading": "This project, measured.",
+    "statsText": "The numbers behind the work.",
+    "_id": "p-rosedale",
+    "title": "Rosedale Acreage Perimeter Fence",
+    "slug": "rosedale-acreage-perimeter-fence",
+    "category": {
+      "title": "Fencing",
+      "slug": "fencing"
+    },
+    "location": "Rosedale, BC",
+    "duration": "Low Maintenance",
+    "summary": "Half a mile of cedar rail fencing replaced with a durable, low-maintenance line that still reads rural.",
+    "heroText": "Half a mile of cedar rail fencing replaced with a durable, low-maintenance line that still reads rural.",
+    "brief": [
+      {
+        "_type": "block",
+        "_key": "r1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "r1s",
+            "text": "An acreage owner had a failing perimeter fence and wanted a replacement that kept the rural look without annual repairs.",
+            "marks": []
+          }
+        ]
+      }
+    ],
+    "scopeOfWork": [
+      {
+        "_key": "i0",
+        "title": "Removal",
+        "text": "Old fence removed and hauled away.",
+        "icon": null
+      },
+      {
+        "_key": "i1",
+        "title": "Cedar rail fence",
+        "text": "Half a mile of new posts and rails set in concrete.",
+        "icon": null
+      }
+    ],
+    "phases": [
+      {
+        "_key": "s0",
+        "title": "Site walk",
+        "duration": null,
+        "text": "We reviewed the site and agreed a scope."
+      },
+      {
+        "_key": "s1",
+        "title": "Plan",
+        "duration": null,
+        "text": "A schedule and price confirmed in writing."
+      },
+      {
+        "_key": "s2",
+        "title": "Delivery",
+        "duration": null,
+        "text": "Crews completed the work and walked it with the client."
+      }
+    ],
+    "stats": [
+      {
+        "_key": "st0",
+        "value": "0.5 mi",
+        "label": "Fence replaced"
+      },
+      {
+        "_key": "st1",
+        "value": "1",
+        "label": "Crew, start to finish"
+      }
+    ]
+  },
+  "sardis-strata-grounds-program": {
+    "briefEyebrow": "The Brief",
+    "galleryEyebrow": "The Finished Space",
+    "galleryHeading": "Explore the space",
+    "galleryText": "Every corner of the yard got touched, here’s a closer look at where the hours went.",
+    "beforeAfterEyebrow": "Our work",
+    "scopeEyebrow": "Scope of work",
+    "scopeHeading": "What we took care of",
+    "phasesEyebrow": "How It Came Together",
+    "statsEyebrow": "By The Numbers",
+    "testimonialEyebrow": "Client Story",
+    "moreEyebrow": "More Projects",
+    "moreHeading": "Continue exploring",
+    "moreText": "See how the same design-build-maintain approach plays out on other properties.",
+    "ctaEyebrow": "Let’s talk",
+    "ctaHeading": "Ready to transform your outdoor space?",
+    "ctaText": "Send a few details and we’ll follow up within 24 hours with next steps, a walkthrough, and an on-site estimate.",
+    "ctaNote": "Packages starting as low as $300/month · Satisfaction guaranteed",
+    "seo": null,
+    "gallery": null,
+    "heroImage": {
+      "alt": "Sardis Strata Grounds Program",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "beforeImage": {
+      "alt": "Before the work",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "afterImage": {
+      "alt": "After the work",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "beforeAfterServices": null,
+    "client": null,
+    "completed": null,
+    "heroBadges": [
+      "Sardis, Chilliwack",
+      "Maintenance",
+      "Ongoing"
+    ],
+    "beforeAfterHeading": null,
+    "beforeAfterText": null,
+    "testimonial": null,
+    "eyebrow": "Case Study — Maintenance",
+    "briefHeading": "The challenge.",
+    "phasesHeading": "How it came together.",
+    "phasesText": "The same process we use on every project.",
+    "scopeText": "A summary of the work.",
+    "statsHeading": "This project, measured.",
+    "statsText": "The numbers behind the work.",
+    "_id": "p-sardis",
+    "title": "Sardis Strata Grounds Program",
+    "slug": "sardis-strata-grounds-program",
+    "category": {
+      "title": "Maintenance",
+      "slug": "maintenance"
+    },
+    "location": "Sardis, Chilliwack",
+    "duration": "Ongoing",
+    "summary": "Weekly mowing, seasonal colour rotations, and bed care keeping a 140-unit strata looking sharp.",
+    "heroText": "Weekly mowing, seasonal colour rotations, and bed care keeping a 140-unit strata looking sharp.",
+    "brief": [
+      {
+        "_type": "block",
+        "_key": "s1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "text": "A 140-unit strata wanted one reliable crew for lawns, beds and seasonal colour across the whole complex.",
+            "marks": []
+          }
+        ]
+      }
+    ],
+    "scopeOfWork": [
+      {
+        "_key": "i0",
+        "title": "Weekly lawn care",
+        "text": "Mowing, trimming and edging on a fixed rotation.",
+        "icon": null
+      },
+      {
+        "_key": "i1",
+        "title": "Seasonal colour",
+        "text": "Planting rotations in spring and fall.",
+        "icon": null
+      }
+    ],
+    "phases": [
+      {
+        "_key": "s0",
+        "title": "Site walk",
+        "duration": null,
+        "text": "We reviewed the site and agreed a scope."
+      },
+      {
+        "_key": "s1",
+        "title": "Plan",
+        "duration": null,
+        "text": "A schedule and price confirmed in writing."
+      },
+      {
+        "_key": "s2",
+        "title": "Delivery",
+        "duration": null,
+        "text": "Crews completed the work and walked it with the client."
+      }
+    ],
+    "stats": [
+      {
+        "_key": "st0",
+        "value": "140",
+        "label": "Units served"
+      },
+      {
+        "_key": "st1",
+        "value": "Weekly",
+        "label": "Visit rotation"
+      }
+    ]
+  },
+  "downtown-chilliwack-retail-plaza": {
+    "briefEyebrow": "The Brief",
+    "galleryEyebrow": "The Finished Space",
+    "galleryHeading": "Explore the space",
+    "galleryText": "Every corner of the yard got touched, here’s a closer look at where the hours went.",
+    "beforeAfterEyebrow": "Our work",
+    "scopeEyebrow": "Scope of work",
+    "scopeHeading": "What we took care of",
+    "phasesEyebrow": "How It Came Together",
+    "statsEyebrow": "By The Numbers",
+    "testimonialEyebrow": "Client Story",
+    "moreEyebrow": "More Projects",
+    "moreHeading": "Continue exploring",
+    "moreText": "See how the same design-build-maintain approach plays out on other properties.",
+    "ctaEyebrow": "Let’s talk",
+    "ctaHeading": "Ready to transform your outdoor space?",
+    "ctaText": "Send a few details and we’ll follow up within 24 hours with next steps, a walkthrough, and an on-site estimate.",
+    "ctaNote": "Packages starting as low as $300/month · Satisfaction guaranteed",
+    "seo": null,
+    "gallery": null,
+    "heroImage": {
+      "alt": "Downtown Chilliwack Retail Plaza",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "beforeImage": {
+      "alt": "Before the work",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "afterImage": {
+      "alt": "After the work",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "beforeAfterServices": null,
+    "client": null,
+    "completed": null,
+    "heroBadges": [
+      "Chilliwack, BC",
+      "Snow Removal",
+      "Seasonal"
+    ],
+    "beforeAfterHeading": null,
+    "beforeAfterText": null,
+    "testimonial": null,
+    "eyebrow": "Case Study — Snow Removal",
+    "briefHeading": "The challenge.",
+    "phasesHeading": "How it came together.",
+    "phasesText": "The same process we use on every project.",
+    "scopeText": "A summary of the work.",
+    "statsHeading": "This project, measured.",
+    "statsText": "The numbers behind the work.",
+    "_id": "p-downtown",
+    "title": "Downtown Chilliwack Retail Plaza",
+    "slug": "downtown-chilliwack-retail-plaza",
+    "category": {
+      "title": "Snow Removal",
+      "slug": "snow-removal"
+    },
+    "location": "Chilliwack, BC",
+    "duration": "Seasonal",
+    "summary": "24/7 winter response clearing lots and walkways for a five-tenant retail plaza.",
+    "heroText": "24/7 winter response clearing lots and walkways for a five-tenant retail plaza.",
+    "brief": [
+      {
+        "_type": "block",
+        "_key": "d1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "d1s",
+            "text": "A five-tenant retail plaza needed its lot and walkways cleared before opening, every storm.",
+            "marks": []
+          }
+        ]
+      }
+    ],
+    "scopeOfWork": [
+      {
+        "_key": "i0",
+        "title": "Plowing",
+        "text": "Lot cleared before opening.",
+        "icon": null
+      },
+      {
+        "_key": "i1",
+        "title": "Salting",
+        "text": "De-icing of entrances and walkways.",
+        "icon": null
+      }
+    ],
+    "phases": [
+      {
+        "_key": "s0",
+        "title": "Site walk",
+        "duration": null,
+        "text": "We reviewed the site and agreed a scope."
+      },
+      {
+        "_key": "s1",
+        "title": "Plan",
+        "duration": null,
+        "text": "A schedule and price confirmed in writing."
+      },
+      {
+        "_key": "s2",
+        "title": "Delivery",
+        "duration": null,
+        "text": "Crews completed the work and walked it with the client."
+      }
+    ],
+    "stats": [
+      {
+        "_key": "st0",
+        "value": "5",
+        "label": "Tenants kept open"
+      },
+      {
+        "_key": "st1",
+        "value": "24/7",
+        "label": "Storm response"
+      }
+    ]
+  },
+  "fraser-valley-commercial-grounds": {
+    "briefEyebrow": "The Brief",
+    "galleryEyebrow": "The Finished Space",
+    "galleryHeading": "Explore the space",
+    "galleryText": "Every corner of the yard got touched, here’s a closer look at where the hours went.",
+    "beforeAfterEyebrow": "Our work",
+    "scopeEyebrow": "Scope of work",
+    "scopeHeading": "What we took care of",
+    "phasesEyebrow": "How It Came Together",
+    "statsEyebrow": "By The Numbers",
+    "testimonialEyebrow": "Client Story",
+    "moreEyebrow": "More Projects",
+    "moreHeading": "Continue exploring",
+    "moreText": "See how the same design-build-maintain approach plays out on other properties.",
+    "ctaEyebrow": "Let’s talk",
+    "ctaHeading": "Ready to transform your outdoor space?",
+    "ctaText": "Send a few details and we’ll follow up within 24 hours with next steps, a walkthrough, and an on-site estimate.",
+    "ctaNote": "Packages starting as low as $300/month · Satisfaction guaranteed",
+    "seo": null,
+    "gallery": null,
+    "heroImage": {
+      "alt": "Fraser Valley Commercial Grounds",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "beforeImage": {
+      "alt": "Before the work",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "afterImage": {
+      "alt": "After the work",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "beforeAfterServices": null,
+    "client": null,
+    "completed": null,
+    "heroBadges": [
+      "Chilliwack, BC",
+      "Facility Mgmt",
+      "Year-round"
+    ],
+    "beforeAfterHeading": null,
+    "beforeAfterText": null,
+    "testimonial": null,
+    "eyebrow": "Case Study — Facility Mgmt",
+    "briefHeading": "The challenge.",
+    "phasesHeading": "How it came together.",
+    "phasesText": "The same process we use on every project.",
+    "scopeText": "A summary of the work.",
+    "statsHeading": "This project, measured.",
+    "statsText": "The numbers behind the work.",
+    "_id": "p-fraser",
+    "title": "Fraser Valley Commercial Grounds",
+    "slug": "fraser-valley-commercial-grounds",
+    "category": {
+      "title": "Facility Mgmt",
+      "slug": "facility-mgmt"
+    },
+    "location": "Chilliwack, BC",
+    "duration": "Year-round",
+    "summary": "Complete grounds upkeep for commercial property, including landscaping and access routes.",
+    "heroText": "Complete grounds upkeep for commercial property, including landscaping and access routes.",
+    "brief": [
+      {
+        "_type": "block",
+        "_key": "f1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "f1s",
+            "text": "A commercial property owner wanted a single contact for landscaping, snow and access-route upkeep.",
+            "marks": []
+          }
+        ]
+      }
+    ],
+    "scopeOfWork": [
+      {
+        "_key": "i0",
+        "title": "Grounds upkeep",
+        "text": "Lawns, beds and hedges kept tidy through the year.",
+        "icon": null
+      },
+      {
+        "_key": "i1",
+        "title": "Access routes",
+        "text": "Parking and walkways maintained in every season.",
+        "icon": null
+      }
+    ],
+    "phases": [
+      {
+        "_key": "s0",
+        "title": "Site walk",
+        "duration": null,
+        "text": "We reviewed the site and agreed a scope."
+      },
+      {
+        "_key": "s1",
+        "title": "Plan",
+        "duration": null,
+        "text": "A schedule and price confirmed in writing."
+      },
+      {
+        "_key": "s2",
+        "title": "Delivery",
+        "duration": null,
+        "text": "Crews completed the work and walked it with the client."
+      }
+    ],
+    "stats": [
+      {
+        "_key": "st0",
+        "value": "12",
+        "label": "Months of coverage"
+      },
+      {
+        "_key": "st1",
+        "value": "1",
+        "label": "Point of contact"
+      }
+    ]
+  }
+}

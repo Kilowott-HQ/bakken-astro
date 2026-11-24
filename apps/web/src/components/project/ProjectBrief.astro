@@ -1,0 +1,46 @@
+---
+/** Figma: Case Study › "The Brief". Eyebrow, heading and the brief rich text in a readable column. */
+import Section from '../Section.astro';
+import PortableText from '../PortableText.astro';
+import type { PortableTextBlocks } from '../../lib/types';
+
+interface Props {
+  brief: PortableTextBlocks | null | undefined;
+  id?: string;
+  eyebrow?: string | null;
+  heading?: string | null;
+}
+
+const { brief, id = 'brief', eyebrow, heading } = Astro.props;
+const headingId = `${id}-title`;
+---
+
+<Section when={brief} id={id} tone="light" labelledby={heading ? headingId : undefined}>
+  <div class="container brief">
+    {
+      heading && (
+        <header class="section-head brief__head">
+          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+          <h2 id={headingId} class="section-title">
+            {heading}
+          </h2>
+        </header>
+      )
+    }
+    <PortableText value={brief} class="prose brief__body" />
+  </div>
+</Section>
+
+<style>
+  .brief {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  @media (min-width: 1024px) {
+    .brief {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-16);
+    }
+  }
+</style>

@@ -1,0 +1,213 @@
+---
+/**
+ * Figma: Contact › hero (copy, contact details, proof) beside the "Get a quote" card.
+ * The quote card is a placeholder: Task 11 mounts the HubSpot form inside #quote.
+ */
+import Icon from '../Icon.astro';
+import Stars from '../Stars.astro';
+import { compact, telHref } from '../../lib/content';
+import type { Rating } from '../../lib/types';
+
+interface Props {
+  eyebrow?: string | null;
+  heading: string;
+  text?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  area?: string | null;
+  rating?: Rating;
+  pullQuote?: string | null;
+  notes?: ReadonlyArray<string | null> | null;
+  formHeading?: string | null;
+  formNote?: string | null;
+}
+
+const { eyebrow, heading, text, phone, email, area, rating, pullQuote, formHeading, formNote } = Astro.props;
+const notes = compact(Astro.props.notes).filter(Boolean);
+const showRating = Boolean(rating?.verified && typeof rating.value === 'number');
+---
+
+<section id="contact" class="section tone-dark" aria-labelledby="contact-title">
+  <div class="container contact-intro">
+    <div class="contact-intro__copy">
+      <header class="section-head">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h1 id="contact-title" class="section-title">{heading}</h1>
+        {text && <p class="section-lead">{text}</p>}
+      </header>
+      <ul class="contact-intro__details" role="list">
+        {
+          phone && (
+            <li>
+              <a href={telHref(phone)}>
+                <Icon name="phone" size={20} />
+                <span>{phone}</span>
+              </a>
+            </li>
+          )
+        }
+        {
+          email && (
+            <li>
+              <a href={`mailto:${email}`}>
+                <Icon name="mail" size={20} />
+                <span>{email}</span>
+              </a>
+            </li>
+          )
+        }
+        {
+          area && (
+            <li>
+              <span class="contact-intro__static">
+                <Icon name="map-pin" size={20} />
+                <span>{area}</span>
+              </span>
+            </li>
+          )
+        }
+      </ul>
+      {
+        (showRating || pullQuote) && (
+          <figure class="contact-intro__proof">
+            {showRating && rating && (
+              <p class="contact-intro__rating">
+                <Stars value={rating.value ?? 0} showValue={false} />
+                {typeof rating.count === 'number' && <span>{rating.count}+</span>}
+              </p>
+            )}
+            {pullQuote && <blockquote>{pullQuote}</blockquote>}
+          </figure>
+        )
+      }
+      {
+        notes.length > 0 && (
+          <ul class="pill-list contact-intro__notes">
+            {notes.map((n) => (
+              <li class="pill">{n}</li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+
+    <div id="quote" class="contact-intro__quote">
+      {formHeading && <h2 class="contact-intro__quote-title">{formHeading}</h2>}
+      {formNote && <p class="contact-intro__quote-note">{formNote}</p>}
+      {
+        phone && (
+          <a class="btn btn--primary contact-intro__quote-call" href={telHref(phone)}>
+            {phone}
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-intro {
+    display: grid;
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  .contact-intro__copy {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .contact-intro h1 {
+    color: var(--on-dark);
+  }
+
+  .contact-intro__details {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-ui);
+    font-size: var(--fs-lead);
+  }
+
+  .contact-intro__details a,
+  .contact-intro__static {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--tap);
+    color: var(--on-dark);
+  }
+
+  .contact-intro__proof {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  .contact-intro__rating {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-ui);
+    color: var(--on-dark-muted);
+  }
+
+  .contact-intro__proof blockquote {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--fs-lead);
+    color: var(--on-dark);
+  }
+
+  .contact-intro__notes .pill {
+    border-color: var(--on-dark-faint);
+    background: var(--on-dark-line);
+    color: var(--on-dark);
+  }
+
+  .contact-intro__quote {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-8) var(--space-6);
+    border-radius: var(--radius-card);
+    background: var(--white);
+    color: var(--ink);
+    scroll-margin-block-start: var(--space-16);
+  }
+
+  .contact-intro__quote-title {
+    font-size: var(--fs-lead);
+    font-weight: 500;
+    color: var(--green-950);
+  }
+
+  .contact-intro__quote-note {
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    color: var(--muted);
+  }
+
+  .contact-intro__quote-call {
+    justify-self: start;
+  }
+
+  @media (hover: hover) {
+    .contact-intro__details a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .contact-intro {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+      gap: var(--space-16);
+    }
+
+    .contact-intro__quote {
+      padding: var(--space-10);
+    }
+  }
+</style>

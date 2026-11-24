@@ -1,0 +1,123 @@
+---
+/** Figma: Case study / project collection › category tabs + card grid. Progressive enhancement via <project-filter>. */
+import Section from '../Section.astro';
+import ProjectCard from '../ProjectCard.astro';
+import { compact } from '../../lib/content';
+import type { ProjectSummary } from '../../lib/types';
+
+interface Props {
+  projects: ReadonlyArray<ProjectSummary | null> | null | undefined;
+  allLabel?: string | null;
+  label?: string | null;
+  id?: string;
+  fallbackSrc?: string;
+}
+
+const { allLabel, label, id = 'projects', fallbackSrc } = Astro.props;
+const projects = compact(Astro.props.projects).filter((p) => p.slug && p.title);
+const seen = new Map<string, string>();
+for (const p of projects) if (p.category?.slug && p.category.title) seen.set(p.category.slug, p.category.title);
+const categories = [...seen.entries()].map(([slug, title]) => ({ slug, title }));
+const showTabs = categories.length > 0 && Boolean(allLabel);
+---
+
+<Section when={projects} id={id} tone="light">
+  <div class="container">
+    <project-filter>
+      {
+        showTabs && (
+          <div class="filter" data-filter-tabs hidden role="group" aria-label={label ?? undefined}>
+            <button type="button" class="filter__tab" data-category="" aria-pressed="true">
+              {allLabel}
+            </button>
+            {categories.map((c) => (
+              <button type="button" class="filter__tab" data-category={c.slug} aria-pressed="false">
+                {c.title}
+              </button>
+            ))}
+          </div>
+        )
+      }
+      <ul class="filter__grid" role="list">
+        {
+          projects.map((p, i) => (
+            <li>
+              <ProjectCard project={p} priority={i < 3} fallbackSrc={fallbackSrc} />
+            </li>
+          ))
+        }
+      </ul>
+    </project-filter>
+  </div>
+</Section>
+
+<script>
+  import '../../elements/project-filter';
+</script>
+
+<style>
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-end: var(--space-10);
+  }
+
+  .filter[hidden] {
+    display: none;
+  }
+
+  .filter__tab {
+    min-height: var(--tap);
+    padding-inline: var(--space-5);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .filter__tab[aria-pressed='true'] {
+    border-color: var(--green-800);
+    background: var(--green-800);
+    color: var(--on-dark);
+  }
+
+  .filter__tab:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .filter__grid {
+    display: grid;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .filter__grid > li[hidden] {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    .filter__tab[aria-pressed='false']:hover {
+      border-color: var(--green-700);
+      color: var(--green-700);
+    }
+  }
+
+  @media (min-width: 640px) {
+    .filter__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .filter__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

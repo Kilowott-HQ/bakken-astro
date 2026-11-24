@@ -1,0 +1,186 @@
+{
+  "privacy": {
+    "_id": "page-privacy",
+    "title": "Privacy Policy",
+    "slug": "privacy",
+    "seo": null,
+    "body": [
+      {
+        "_type": "block",
+        "_key": "l0",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "l0s",
+            "text": "Placeholder text: this page is a draft and must be replaced with reviewed legal copy before launch.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "l1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "l1s",
+            "text": "Placeholder privacy policy for Bakken Landscape.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "l2",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "l2s",
+            "text": "Information we collect",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "l3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "l3s",
+            "text": "This is placeholder content describing what information is collected when you contact us or use this site.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "l4",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "l4s",
+            "text": "How we use it",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "l5",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "l5s",
+            "text": "This is placeholder content describing how information is used to respond to quote requests and provide services.",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "_id": "page-terms",
+    "title": "Terms of Service",
+    "slug": "terms",
+    "seo": null,
+    "body": [
+      {
+        "_type": "block",
+        "_key": "l0",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "l0s",
+            "text": "Placeholder text: this page is a draft and must be replaced with reviewed legal copy before launch.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "l1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "l1s",
+            "text": "Placeholder terms of service for Bakken Landscape.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "l2",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "l2s",
+            "text": "Information we collect",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "l3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "l3s",
+            "text": "This is placeholder content describing what information is collected when you contact us or use this site.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "l4",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "l4s",
+            "text": "How we use it",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "l5",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "l5s",
+            "text": "This is placeholder content describing how information is used to respond to quote requests and provide services.",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  }
+}

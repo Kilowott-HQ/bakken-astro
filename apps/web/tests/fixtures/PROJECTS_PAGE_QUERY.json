@@ -1,0 +1,248 @@
+{
+  "heroEyebrow": "Our Work",
+  "heroHeading": "Projects that speak for themselves.",
+  "heroText": "Weekly mowing, seasonal bed care, snow response and full grounds programs for strata councils, property managers, commercial sites and homeowners across the Fraser Valley & Lower Mainland.",
+  "heroImage": { "alt": "A finished backyard patio", "crop": null, "hotspot": null, "asset": null },
+  "heroTrustPoints": [
+    "4.7 Google Rating",
+    "Fully licensed & insured",
+    "1,200+ Projects completed",
+    "Fraser Valley & Lower Mainland",
+    "20+ years of happy customers",
+    "Satisfaction guaranteed"
+  ],
+  "filterAllLabel": "All Projects",
+  "filterLabel": "Filter projects by category",
+  "featuredProject": {
+    "_id": "p-willow",
+    "title": "Willow Creek Retreat: A Year of Maintenance",
+    "slug": "willow-creek-retreat",
+    "summary": "A new Chilliwack backyard kept looking like the day it was finished through a 12-month care plan.",
+    "category": {
+      "title": "Maintenance",
+      "slug": "maintenance"
+    },
+    "location": "Chilliwack, BC",
+    "duration": "12 months",
+    "heroImage": {
+      "alt": "Willow Creek Retreat: A Year of Maintenance",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "beforeImage": {
+      "alt": "Overgrown backyard before the work",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "afterImage": {
+      "alt": "The same backyard after the work",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    }
+  },
+  "featuredEyebrow": "Our work",
+  "featuredHeading": "Featured project: Willow Creek backyard retreat.",
+  "featuredText": "Mowing, trimming, and edging on a set schedule keeps a property looking its best all season. Drag the slider to compare before and after.",
+  "featuredServices": [
+    "Hardscapes",
+    "Fencing",
+    "Maintenance"
+  ],
+  "statsEyebrow": "By The Numbers",
+  "statsHeading": "Outcomes you can measure.",
+  "statsText": "Every project is judged the same way: on time, on budget, and built to last.",
+  "stats": [
+    {
+      "_key": "st0",
+      "value": "1,200+",
+      "label": "Projects completed"
+    },
+    {
+      "_key": "st1",
+      "value": "4.9★",
+      "label": "Average client rating"
+    },
+    {
+      "_key": "st2",
+      "value": "8",
+      "label": "Service lines, one crew"
+    },
+    {
+      "_key": "st3",
+      "value": "24h",
+      "label": "Average response time"
+    }
+  ],
+  "testimonialsEyebrow": "Client Stories",
+  "testimonialsHeading": "Trusted by homeowners and property managers alike.",
+  "testimonials": [
+    {
+      "_id": "t1",
+      "quote": "The team at Bakken Landscape has maintained my property for over 2 years now and I am very happy with their work.",
+      "attribution": "Jordan Avery",
+      "locationOrType": "Landscape Design",
+      "rating": 4.8,
+      "verified": true,
+      "videoUrl": null,
+      "videoThumbnail": null
+    },
+    {
+      "_id": "t2",
+      "quote": "Very knowledgeable and patient with customer needs and queries. Nothing but quality work and reasonable pricing.",
+      "attribution": "Priya Natarajan",
+      "locationOrType": "Backyard Renovation",
+      "rating": 5,
+      "verified": true,
+      "videoUrl": null,
+      "videoThumbnail": null
+    },
+    {
+      "_id": "t3",
+      "quote": "We manage 12 properties — Bakken is the only crew we call. Reliable, thorough, always sharp.",
+      "attribution": "Sam Whitfield",
+      "locationOrType": "Commercial Property",
+      "rating": 4.5,
+      "verified": true,
+      "videoUrl": null,
+      "videoThumbnail": null
+    }
+  ],
+  "faqEyebrow": "Questions",
+  "faqHeading": "Answered before you ask.",
+  "faqs": [
+    {
+      "_id": "f1",
+      "question": "How fast can I get an estimate?",
+      "answer": [
+        {
+          "_type": "block",
+          "_key": "kdv38",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "szsu9",
+              "text": "Within 24 hours of our first visit of the area",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "tags": null
+    },
+    {
+      "_id": "f2",
+      "question": "Are you licensed and insured?",
+      "answer": [
+        {
+          "_type": "block",
+          "_key": "kqibu",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "s2sv9",
+              "text": "Yes. Certificates are available on request.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "tags": null
+    },
+    {
+      "_id": "f3",
+      "question": "Do you offer warranties?",
+      "answer": [
+        {
+          "_type": "block",
+          "_key": "k1xrm",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "sa9qz",
+              "text": "Installations carry a workmanship warranty; details come with your quote.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "tags": null
+    },
+    {
+      "_id": "f4",
+      "question": "Do you handle both residential and commercial?",
+      "answer": [
+        {
+          "_type": "block",
+          "_key": "k0kv5",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "s1pt3",
+              "text": "Both — from single homes to multi-site commercial grounds.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "tags": null
+    },
+    {
+      "_id": "f5",
+      "question": "What's the typical project timeline?",
+      "answer": [
+        {
+          "_type": "block",
+          "_key": "k99ge",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "saxkd",
+              "text": "Most projects run two to six weeks depending on scope and weather.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "tags": null
+    },
+    {
+      "_id": "f6",
+      "question": "How is pricing structured?",
+      "answer": [
+        {
+          "_type": "block",
+          "_key": "kl6kz",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "sgpcv",
+              "text": "Maintenance is a fixed weekly or monthly price; projects are quoted per scope.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "tags": null
+    }
+  ],
+  "ctaEyebrow": "Let’s talk",
+  "ctaHeading": "Ready to transform your outdoor space?",
+  "ctaText": "Send a few details and we’ll follow up within 24 hours with next steps, a walkthrough, and an on-site estimate.",
+  "ctaNote": "Packages starting as low as $300/month · Satisfaction guaranteed",
+  "seo": null
+}

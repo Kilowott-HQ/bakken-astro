@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactIntro from '../components/contact/ContactIntro.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Faq from '../components/Faq.astro';
+import { sanityFetch } from '../lib/sanity';
+import { CONTACT_PAGE_QUERY } from '../lib/queries';
+import { getSiteData } from '../lib/site';
+import { resolveSeo } from '../lib/seo';
+import { compact } from '../lib/content';
+import { breadcrumbLd, faqLd, localBusinessLd } from '../lib/jsonld';
+import { toPlainText } from '@portabletext/toolkit';
+import type { PortableTextBlock } from '@portabletext/types';
+import type { CONTACT_PAGE_QUERY_RESULT } from '../sanity.types';
+
+const [page, { settings }] = await Promise.all([sanityFetch<CONTACT_PAGE_QUERY_RESULT>(CONTACT_PAGE_QUERY), getSiteData()]);
+const seo = resolveSeo({ path: '/contact-us/', title: 'Contact', seo: page?.seo }, settings);
+
+const faqs = compact(page?.faqs).filter((f) => f.question);
+const faqBadges = compact(page?.faqBadges).map((label, i) => ({ _key: `fb${i}`, label, icon: null }));
+const jsonLd = [
+  settings ? localBusinessLd(settings) : null,
+  breadcrumbLd([
+    { name: 'Home', path: '/' },
+    { name: 'Contact', path: '/contact-us/' },
+  ]),
+  faqLd(faqs.map((f) => ({ question: f.question ?? '', answerText: toPlainText((f.answer ?? []) as PortableTextBlock[]) }))),
+].filter((x): x is NonNullable<typeof x> => Boolean(x));
+---
+
+<BaseLayout seo={seo} jsonLd={jsonLd} businessName={settings?.businessName ?? undefined} hideStickyCta>
+  {
+    page?.heroHeading && (
+      <ContactIntro
+        eyebrow={page.heroEyebrow}
+        heading={page.heroHeading}
+        text={page.heroText}
+        phone={settings?.phone}
+        email={settings?.email}
+        area={page.area}
+        rating={settings?.rating}
+        pullQuote={page.pullQuote}
+        notes={page.notes}
+        formHeading={page.formHeading}
+        formNote={page.formNote}
+      />
+    )
+  }
+  <HowItWorks
+    steps={page?.steps}
+    eyebrow={page?.stepsEyebrow}
+    heading={page?.stepsHeading}
+    text={page?.stepsText}
+    tone="light"
+  />
+  <Faq faqs={page?.faqs} eyebrow={page?.faqEyebrow} heading={page?.faqHeading} phone={settings?.phone} badges={faqBadges} tone="cream" />
+  {page?.footnote && <p class="container contact-footnote">{page.footnote}</p>}
+</BaseLayout>
+
+<style>
+  .contact-footnote {
+    padding-block: var(--space-8);
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    color: var(--muted);
+    text-align: center;
+  }
+</style>

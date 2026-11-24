@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteData } from '../lib/site';
+import { resolveSeo } from '../lib/seo';
+
+const { settings } = await getSiteData();
+const seo = { ...resolveSeo({ path: '/404/', title: 'Page not found', seo: { noindex: true } }, settings), noindex: true };
+---
+
+<BaseLayout seo={seo} businessName={settings?.businessName ?? undefined}>
+  <section class="container not-found">
+    <p class="eyebrow">404</p>
+    <h1>Page not found</h1>
+    <p class="section-lead">The page you’re looking for has moved or no longer exists.</p>
+    <div class="not-found__actions">
+      <a class="btn btn--primary" href="/">Back to home</a>
+      <a class="btn btn--outline" href="/#services">Our services</a>
+      <a class="btn btn--outline" href="/contact-us/">Contact us</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-5);
+    padding-block: var(--space-16);
+  }
+
+  .not-found h1 {
+    font-size: var(--fs-display);
+    font-weight: 500;
+    letter-spacing: var(--ls-h2);
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

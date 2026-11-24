@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import ProjectBrief from '../components/project/ProjectBrief.astro';
+import Gallery from '../components/project/Gallery.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import IncludedList from '../components/IncludedList.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Stats from '../components/Stats.astro';
+import Testimonials from '../components/Testimonials.astro';
+import ProjectsGrid from '../components/project/ProjectsGrid.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import PortableText from '../components/PortableText.astro';
+import { sanityFetch } from '../lib/sanity';
+import { ALL_ROOT_SLUGS_QUERY, PAGE_BY_SLUG_QUERY, PROJECTS_QUERY, PROJECT_BY_SLUG_QUERY } from '../lib/queries';
+import { getSiteData } from '../lib/site';
+import { resolveSeo } from '../lib/seo';
+import { compact } from '../lib/content';
+import { assertNoRootCollisions } from '../lib/root-slugs';
+import { placeholder } from '../lib/placeholders';
+import { breadcrumbLd, localBusinessLd, projectLd, reviewsLd } from '../lib/jsonld';
+import type {
+  ALL_ROOT_SLUGS_QUERY_RESULT,
+  PAGE_BY_SLUG_QUERY_RESULT,
+  PROJECTS_QUERY_RESULT,
+  PROJECT_BY_SLUG_QUERY_RESULT,
+} from '../sanity.types';
+
+export async function getStaticPaths() {
+  const all = compact(await sanityFetch<ALL_ROOT_SLUGS_QUERY_RESULT>(ALL_ROOT_SLUGS_QUERY))
+    .filter((d) => d.slug)
+    .map((d) => ({ _type: d._type, slug: d.slug as string }));
+  assertNoRootCollisions(all);
+  return all.map((d) => ({ params: { slug: d.slug }, props: { type: d._type } }));
+}
+
+const { type } = Astro.props as { type: string };
+const slug = Astro.params.slug as string;
+const { settings } = await getSiteData();
+
+const isProject = type === 'project';
+const project = isProject ? await sanityFetch<PROJECT_BY_SLUG_QUERY_RESULT>(PROJECT_BY_SLUG_QUERY, { slug }) : null;
+const page = isProject ? null : await sanityFetch<PAGE_BY_SLUG_QUERY_RESULT>(PAGE_BY_SLUG_QUERY, { slug });
+if (!project && !page) throw new Error(`Document not found for /${slug}/`);
+
+const seo = resolveSeo(
+  { path: `/${slug}/`, title: (project?.title ?? page?.title) ?? undefined, seo: project?.seo ?? page?.seo },
+  settings,
+);
+
+let moreProjects: PROJECTS_QUERY_RESULT = [];
+let jsonLd: object[] = [];
+let fallbacks: Array<string | undefined> = [];
+if (project) {
+  const all = compact(await sanityFetch<PROJECTS_QUERY_RESULT>(PROJECTS_QUERY)).filter((p) => p.slug !== slug);
+  const same = all.filter((p) => p.category?.slug && p.category.slug === project.category?.slug);
+  const rest = all.filter((p) => !same.includes(p));
+  moreProjects = [...same, ...rest].slice(0, 3);
+  fallbacks = await Promise.all((['garden', 'before', 'after'] as const).map(placeholder));
+  jsonLd = [
+    settings ? localBusinessLd(settings) : null,
+    projectLd(project, settings ?? {}),
+    breadcrumbLd([
+      { name: 'Home', path: '/' },
+      { name: 'Projects', path: '/projects/' },
+      { name: project.title ?? '', path: `/${slug}/` },
+    ]),
+    reviewsLd(compact([project.testimonial]), settings ?? undefined),
+  ].filter((x): x is NonNullable<typeof x> => Boolean(x));
+}
+const [garden, before, after] = fallbacks;
+---
+
+{
+  project && (
+    <BaseLayout seo={seo} jsonLd={jsonLd} businessName={settings?.businessName ?? undefined}>
+      <Hero
+        eyebrow={project.eyebrow}
+        headline={project.title ?? ''}
+        sub={project.heroText}
+        primaryCtaLabel="See before & after"
+        primaryCtaHref="#our-work"
+        secondaryCtaLabel="Get a quote"
+        secondaryCtaHref="/contact-us/#quote"
+        image={project.heroImage}
+        trustPoints={[...compact(project.heroBadges), ...(project.client ? [`Client: ${project.client}`] : [])]}
+        fallbackSrc={garden}
+      />
+      <ProjectBrief brief={project.brief} eyebrow={project.briefEyebrow} heading={project.briefHeading} />
+      <Gallery
+        images={project.gallery}
+        eyebrow={project.galleryEyebrow}
+        heading={project.galleryHeading}
+        text={project.galleryText}
+        fallbackSrc={garden}
+      />
+      <BeforeAfter
+        before={project.beforeImage}
+        after={project.afterImage}
+        eyebrow={project.beforeAfterEyebrow}
+        heading={project.beforeAfterHeading}
+        text={project.beforeAfterText}
+        location={project.location}
+        duration={project.duration}
+        services={project.beforeAfterServices}
+        fallbackBefore={before}
+        fallbackAfter={after}
+      />
+      <IncludedList
+        id="scope"
+        items={project.scopeOfWork}
+        eyebrow={project.scopeEyebrow}
+        heading={project.scopeHeading}
+        text={project.scopeText}
+        tone="cream"
+      />
+      <HowItWorks
+        id="phases"
+        steps={project.phases}
+        eyebrow={project.phasesEyebrow}
+        heading={project.phasesHeading}
+        text={project.phasesText}
+      />
+      <Stats stats={project.stats} eyebrow={project.statsEyebrow} heading={project.statsHeading} text={project.statsText} />
+      <Testimonials
+        testimonials={compact([project.testimonial])}
+        eyebrow={project.testimonialEyebrow}
+        heading={project.testimonialHeading}
+        fallbackSrc={garden}
+      />
+      <ProjectsGrid
+        id="more-projects"
+        projects={moreProjects}
+        eyebrow={project.moreEyebrow}
+        heading={project.moreHeading}
+        text={project.moreText}
+        fallbackSrc={garden}
+      />
+      <CtaBlock
+        eyebrow={project.ctaEyebrow}
+        heading={project.ctaHeading}
+        text={project.ctaText}
+        phone={settings?.phone}
+        rating={settings?.rating}
+        note={project.ctaNote}
+      />
+    </BaseLayout>
+  )
+}
+{
+  page && (
+    <BaseLayout seo={seo} businessName={settings?.businessName ?? undefined}>
+      <article class="container legal">
+        <h1>{page.title}</h1>
+        <PortableText value={page.body} class="prose" />
+      </article>
+    </BaseLayout>
+  )
+}
+
+<style>
+  .legal {
+    max-width: 48rem;
+    padding-block: var(--space-14);
+  }
+
+  .legal h1 {
+    margin-block-end: var(--space-8);
+    font-size: var(--fs-h2);
+    font-weight: 500;
+    letter-spacing: var(--ls-h2);
+  }
+</style>

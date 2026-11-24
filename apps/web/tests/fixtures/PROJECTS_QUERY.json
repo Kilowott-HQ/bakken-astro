@@ -1,0 +1,128 @@
+[
+  {
+    "_id": "p-willow",
+    "title": "Willow Creek Retreat: A Year of Maintenance",
+    "slug": "willow-creek-retreat",
+    "summary": "A new Chilliwack backyard kept looking like the day it was finished through a 12-month care plan.",
+    "category": {
+      "title": "Maintenance",
+      "slug": "maintenance"
+    },
+    "location": "Chilliwack, BC",
+    "duration": "12 months",
+    "heroImage": {
+      "alt": "Willow Creek Retreat: A Year of Maintenance",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    }
+  },
+  {
+    "_id": "p-cultus",
+    "title": "Cultus Lake Patio & Fire Pit",
+    "slug": "cultus-lake-patio-fire-pit",
+    "summary": "A herringbone paver patio, seat wall, and gas fire pit built for year-round lake-house entertaining.",
+    "category": {
+      "title": "Hardscapes",
+      "slug": "hardscapes"
+    },
+    "location": "Cultus Lake, BC",
+    "duration": "3-wk build",
+    "heroImage": {
+      "alt": "Cultus Lake Patio & Fire Pit",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    }
+  },
+  {
+    "_id": "p-yarrow",
+    "title": "Yarrow Community Field Renewal",
+    "slug": "yarrow-community-field-renewal",
+    "summary": "A worn-out rec field rebuilt with all-weather synthetic turf and fresh line markings.",
+    "category": {
+      "title": "Sports Turf",
+      "slug": "sports-turf"
+    },
+    "location": "Yarrow, BC",
+    "duration": "Municipal",
+    "heroImage": {
+      "alt": "Yarrow Community Field Renewal",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    }
+  },
+  {
+    "_id": "p-rosedale",
+    "title": "Rosedale Acreage Perimeter Fence",
+    "slug": "rosedale-acreage-perimeter-fence",
+    "summary": "Half a mile of cedar rail fencing replaced with a durable, low-maintenance line that still reads rural.",
+    "category": {
+      "title": "Fencing",
+      "slug": "fencing"
+    },
+    "location": "Rosedale, BC",
+    "duration": "Low Maintenance",
+    "heroImage": {
+      "alt": "Rosedale Acreage Perimeter Fence",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    }
+  },
+  {
+    "_id": "p-sardis",
+    "title": "Sardis Strata Grounds Program",
+    "slug": "sardis-strata-grounds-program",
+    "summary": "Weekly mowing, seasonal colour rotations, and bed care keeping a 140-unit strata looking sharp.",
+    "category": {
+      "title": "Maintenance",
+      "slug": "maintenance"
+    },
+    "location": "Sardis, Chilliwack",
+    "duration": "Ongoing",
+    "heroImage": {
+      "alt": "Sardis Strata Grounds Program",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    }
+  },
+  {
+    "_id": "p-downtown",
+    "title": "Downtown Chilliwack Retail Plaza",
+    "slug": "downtown-chilliwack-retail-plaza",
+    "summary": "24/7 winter response clearing lots and walkways for a five-tenant retail plaza.",
+    "category": {
+      "title": "Snow Removal",
+      "slug": "snow-removal"
+    },
+    "location": "Chilliwack, BC",
+    "duration": "Seasonal",
+    "heroImage": {
+      "alt": "Downtown Chilliwack Retail Plaza",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    }
+  },
+  {
+    "_id": "p-fraser",
+    "title": "Fraser Valley Commercial Grounds",
+    "slug": "fraser-valley-commercial-grounds",
+    "summary": "Complete grounds upkeep for commercial property, including landscaping and access routes.",
+    "category": {
+      "title": "Facility Mgmt",
+      "slug": "facility-mgmt"
+    },
+    "location": "Chilliwack, BC",
+    "duration": "Year-round",
+    "heroImage": {
+      "alt": "Fraser Valley Commercial Grounds",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    }
+  }
+]
