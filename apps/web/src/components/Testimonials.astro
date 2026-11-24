@@ -22,6 +22,9 @@ const { rating, id = 'reviews', eyebrow, heading, tone = 'sand', fallbackSrc } =
 const items = compact(Astro.props.testimonials).filter((t) => t.quote);
 const headingId = `${id}-title`;
 const showRating = Boolean(rating?.verified && typeof rating.value === 'number');
+const ratingLabel = rating ? (rating.label || 'Based on {count}+ Google reviews').replace('{count}', String(rating.count ?? '')) : '';
+const ratingUrl = rating?.reviewsUrl && rating.reviewsUrl.startsWith("https://") ? rating.reviewsUrl : null;
+const GOOGLE = [['G', '#4285F4'], ['o', '#EA4335'], ['o', '#FBBC05'], ['g', '#4285F4'], ['l', '#34A853'], ['e', '#EA4335']];
 const safeVideo = (url: string | null) => (url && /^https:\/\//i.test(url) ? url : null);
 const playLabel = (name: string | null) =>
   `Play video testimonial${name ? ' from ' + name : ''} (opens in a new tab)`;
@@ -44,13 +47,21 @@ const playLabel = (name: string | null) =>
         showRating && rating && (
           <div class="reviews__rating">
             <p class="reviews__rating-title">
-              <span class="reviews__google">Google</span> Rating
+              <svg class="reviews__google" viewBox="0 0 72 24" role="img" aria-label="Google" width="72" height="24">
+                <text x="0" y="19" font-size="22" font-weight="500" font-family="Arial, Helvetica, sans-serif" textLength="70" lengthAdjust="spacingAndGlyphs">
+                  {GOOGLE.map(([ch, fill]) => <tspan fill={fill}>{ch}</tspan>)}
+                </text>
+              </svg>
+              <span>Rating</span>
             </p>
             <div class="reviews__rating-row">
               <Stars value={rating.value ?? 0} size="md" />
-              {typeof rating.count === 'number' && (
-                <span class="reviews__count">Based on {rating.count}+ Google reviews</span>
-              )}
+              {typeof rating.count === 'number' &&
+                (ratingUrl ? (
+                  <a class="reviews__count" href={ratingUrl} target="_blank" rel="noopener noreferrer">{ratingLabel}</a>
+                ) : (
+                  <span class="reviews__count">{ratingLabel}</span>
+                ))}
             </div>
           </div>
         )
@@ -130,8 +141,15 @@ const playLabel = (name: string | null) =>
     color: var(--ink-2);
   }
 
+  .reviews__rating-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
   .reviews__google {
-    color: var(--ink);
+    inline-size: 4.5rem;
+    block-size: 1.5rem;
   }
 
   .reviews__rating-row {

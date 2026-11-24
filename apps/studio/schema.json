@@ -561,6 +561,16 @@
         },
         "optional": true
       },
+      "faqBadges": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "string"
+          }
+        },
+        "optional": true
+      },
       "faqs": {
         "type": "objectAttribute",
         "value": {
@@ -918,6 +928,13 @@
         },
         "optional": true
       },
+      "audiencesText": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
       "audienceHeading": {
         "type": "objectAttribute",
         "value": {
@@ -1252,6 +1269,20 @@
                     "name": "includedItem"
                   }
                 }
+              },
+              "optional": true
+            },
+            "ctaLabel": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "ctaHref": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
               },
               "optional": true
             },
@@ -1807,6 +1838,13 @@
         "optional": true
       },
       "footerText": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "footerCredit": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
@@ -3350,6 +3388,16 @@
         "type": "objectAttribute",
         "value": {
           "type": "string"
+        },
+        "optional": true
+      },
+      "faqBadges": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "string"
+          }
         },
         "optional": true
       },

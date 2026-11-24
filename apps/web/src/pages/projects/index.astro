@@ -85,7 +85,7 @@ const hasFeatured = Boolean(featured && ((featured.beforeImage?.asset && feature
     heading={page?.testimonialsHeading}
     fallbackSrc={garden}
   />
-  <Faq faqs={page?.faqs} eyebrow={page?.faqEyebrow} heading={page?.faqHeading} phone={settings?.phone} />
+  <Faq faqs={page?.faqs} eyebrow={page?.faqEyebrow} heading={page?.faqHeading} phone={settings?.phone} badges={compact(page?.faqBadges).map((label, i) => ({ _key: `fb${i}`, label, icon: null }))} />
   <CtaBlock
     eyebrow={page?.ctaEyebrow}
     heading={page?.ctaHeading}

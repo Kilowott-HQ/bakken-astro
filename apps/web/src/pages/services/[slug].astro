@@ -84,7 +84,7 @@ const heroPoints = [...compact(service.heroTrustPoints), ...compact(service.hero
     heading={service.testimonialsHeading}
     fallbackSrc={garden}
   />
-  <Faq faqs={service.faqs} eyebrow={service.faqEyebrow} heading={service.faqHeading} phone={settings?.phone} />
+  <Faq faqs={service.faqs} eyebrow={service.faqEyebrow} heading={service.faqHeading} phone={settings?.phone} badges={compact(service.faqBadges).map((label, i) => ({ _key: `fb${i}`, label, icon: null }))} />
   <ServicesGrid
     services={others}
     eyebrow={service.exploreEyebrow}

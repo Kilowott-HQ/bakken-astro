@@ -69,7 +69,7 @@ const faqBadges = compact(home?.faqBadges).map((label, i) => ({ _key: `fb${i}`, 
     text={home?.servicesText}
     fallbackSrc={heroFallback}
   />
-  <Audiences items={home?.audiences} eyebrow={home?.audiencesEyebrow} heading={home?.audienceHeading} />
+  <Audiences text={home?.audiencesText} items={home?.audiences} eyebrow={home?.audiencesEyebrow} heading={home?.audienceHeading} />
   <HowItWorks steps={home?.steps} eyebrow={home?.stepsEyebrow ?? null} heading={home?.stepsHeading} text={home?.stepsText} />
   <WhyBakken eyebrow={home?.about?.eyebrow} heading={home?.about?.heading} text={home?.about?.text} image={home?.about?.image}
     reasons={home?.about?.reasons}

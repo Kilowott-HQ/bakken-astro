@@ -49,14 +49,15 @@ const BEFORE = [U('Gemini_Generated_Image_fv00ypfv00ypfv00.webp'), 'Backyard bef
 const AFTER = [U('Gemini_Generated_Image_qzylkjqzylkjqzyl.webp'), 'Backyard after the renovation'] as const;
 const THUMB = [T('story-thumb.jpg'), 'Video thumbnail for a client story'] as const;
 
-// Client reviews published on the current WP homepage (rating = the stars shown on each card).
+// Figma "Client stories" trio (copy already in the drafts that seed published); attribution/thumbnail filled here.
+// Thumbnails are placeholders from WP uploads, one per testimonial so they can be swapped individually.
 const REVIEWS = [
-  { id: 'testimonial-wp-1', quote: 'Top-notch landscaping services from start to finish. Professional, on time, and the quality speaks for itself.', attribution: 'Alex Peterson', locationOrType: 'Landscape Design', rating: 4.8 },
-  { id: 'testimonial-wp-2', quote: 'Bakken turned a tired lawn into a resort backyard. Communication was flawless from day one.', attribution: 'Jenna Cole', locationOrType: 'Backyard Renovation', rating: 4.8 },
-  { id: 'testimonial-wp-3', quote: 'We manage 12 properties - Bakken is the only crew we call. Reliable, thorough, always sharp.', attribution: 'Michael R.', locationOrType: 'Commercial Property', rating: 4.5 },
-];
+  { id: 'testimonial-b6b58ab5', attribution: 'Shen Li Bi', locationOrType: 'Landscape Design', rating: 5, thumb: [T('story-thumb.jpg'), 'Client story video thumbnail: garden in bloom'] },
+  { id: 'testimonial-faabc6ea', attribution: 'Sim Kharbanda', locationOrType: 'Backyard Renovation', rating: 5, thumb: [U('cultus-lake-patio-fire-pit.jpg'), 'Client story video thumbnail: new paver driveway and front garden'] },
+  { id: 'testimonial-5bd40994', attribution: 'Michael R.', locationOrType: 'Commercial Property', rating: 4.5, thumb: [U('Image-Sardis-strata-grounds-maintenance.png'), 'Client story video thumbnail: maintained strata grounds'] },
+] as const;
 // Rating shown most prominently on WP (reviews block + footer). The header marquee shows 4.9 with no count.
-const RATING = { value: 4.7, count: 480, verified: true };
+const RATING = { value: 4.7, count: 480, verified: true, label: 'Based on {count}+ Google reviews' }; // reviewsUrl: WP has no Google link; client to supply
 
 const missing = async (id: string, path: string) => !(await client.fetch(`defined(*[_id==$id][0].${path.replace(/]./, '][0].')}.asset)`, { id }));
 const log = (m: string) => console.log(`${dryRun ? '[dry-run] ' : ''}${m}`);
@@ -80,18 +81,20 @@ for (const d of drafts) {
   log(`published draft ${pid}`);
 }
 
-// 2. WP testimonials (published, strong refs)
+// 2. testimonials: set names + distinct thumbnails, link everywhere (strong refs), drop the earlier WP-copy docs
 for (const r of REVIEWS) {
-  const { id, ...rest } = r;
-  if (!dryRun) await client.createOrReplace({ _id: id, _type: 'testimonial', ...rest, verified: true, videoThumbnail: await img(...THUMB) } as never);
+  const { id, thumb, ...rest } = r;
+  if (!dryRun) await client.patch(id).set({ ...rest, verified: true, videoThumbnail: await img(thumb[0], thumb[1]) }).commit();
 }
+if (!dryRun) for (const old of ['testimonial-wp-1', 'testimonial-wp-2', 'testimonial-wp-3']) await client.delete(old).catch(() => undefined);
 const strong = REVIEWS.map((r) => ref(r.id));
 const services = await client.fetch<Array<{ _id: string; slug: string }>>(`*[_type=="service"]{_id,"slug":slug.current}`);
 if (!dryRun) {
   await client.patch('homePage').set({ testimonials: strong }).commit();
+  await client.patch('projectsPage').set({ testimonials: strong }).commit();
   for (const s of services) await client.patch(s._id).set({ testimonials: strong }).commit();
 }
-log(`${REVIEWS.length} testimonials published and linked to home + ${services.length} services`);
+log(`${REVIEWS.length} testimonials published and linked`);
 
 // 3. rating
 if (!dryRun) await client.patch('siteSettings').set({ rating: RATING }).commit();
@@ -113,6 +116,29 @@ if (cur?.email?.endsWith('@example.com') && !dryRun) {
 if (!dryRun) {
   const h = await client.getDocument<{ about?: { ctaLabel?: string } }>('homePage');
   if (!h?.about?.ctaLabel) await client.patch('homePage').set({ 'about.ctaLabel': 'About US', 'about.ctaHref': '/contact-us/' }).commit();
+}
+
+// 3d. Figma copy for remaining elements (only set where empty)
+if (!dryRun) {
+  const set = async (id: string, path: string, value: unknown) => {
+    const has = await client.fetch(`defined(*[_id==$id][0].${path})`, { id });
+    if (!has) await client.patch(id).set({ [path]: value }).commit();
+  };
+  await set('siteSettings', 'footerCredit', 'Built by iGrow');
+  await set('homePage', 'audiencesText', 'From routine maintenance to full builds, all in one place.');
+  await set('projectsPage', 'faqBadges', ['Fully Licensed & Insured', 'Satisfaction Guaranteed', '20+ Years Experience', 'No Hidden Fees']);
+  const homeFaqs = await client.fetch<Array<{ _ref: string }>>(`*[_id=="homePage"][0].faqs`);
+  for (const sv of services) {
+    await set(sv._id, 'faqBadges', ['Licensed & Insured', 'Warranty-backed', '24h Response', 'No Hidden Fees']);
+    const n = await client.fetch<number>(`count(*[_id==$id][0].faqs)`, { id: sv._id });
+    if (homeFaqs && n < homeFaqs.length) await client.patch(sv._id).set({ faqs: homeFaqs.map((r) => ({ ...r, _key: r._ref })) }).commit();
+  }
+  const wp = 'project-willow-creek-retreat';
+  await client.patch(wp).set({ location: 'Sardis, Chilliwack', duration: '6 weeks' }).commit();
+  const ss = await client.getDocument<{ trustBadges?: Array<{ label?: string }> }>('siteSettings');
+  for (const label of ['Award Winning', 'Locally Owned']) {
+    if (!ss?.trustBadges?.some((b) => b.label === label)) await client.patch('siteSettings').setIfMissing({ trustBadges: [] }).append('trustBadges', [{ _key: label.toLowerCase().replace(/W+/g, '-'), label }]).commit();
+  }
 }
 
 // 4. images (only where no asset yet)

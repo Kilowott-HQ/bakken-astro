@@ -25,6 +25,9 @@ const addressLine = address
 const year = new Date().getFullYear();
 
 const COMPANY = [
+  { label: 'Our Work', href: '/projects/' },
+  { label: 'Reviews', href: '/#reviews' },
+  { label: 'FAQ', href: '/#faq' },
   { label: 'Projects', href: '/projects/' },
   { label: 'Process', href: '/#process' },
   { label: 'Why Us', href: '/#why-us' },
@@ -136,6 +139,7 @@ const socialIcon = (label: string | null) => {
   <div class="site-footer__bar">
     <div class="container footer__legal">
       <p>© {year} {name}. All rights reserved.</p>
+      {settings?.footerCredit && <p>{settings.footerCredit}</p>}
       <ul>
         <li><a href="/privacy/">Privacy</a></li>
         <li><a href="/terms/">Terms</a></li>

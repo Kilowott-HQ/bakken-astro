@@ -28,6 +28,7 @@ export const homePage = defineType({
     defineField({ name: 'servicesText', type: 'text', rows: 3 }),
     defineField({ name: 'services', title: 'Service cards', type: 'array', of: [ref('service')] }),
     defineField({ name: 'audiencesEyebrow', title: 'Audiences eyebrow', type: 'string' }),
+    defineField({ name: 'audiencesText', title: 'Audiences intro', type: 'text', rows: 2 }),
     defineField({ name: 'audienceHeading', type: 'string', description: 'e.g. "A maintenance plan for every kind of property"' }),
     defineField({
       name: 'audiences',

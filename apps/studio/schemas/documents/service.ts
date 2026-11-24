@@ -33,6 +33,7 @@ export const service = defineType({
     defineField({ name: 'testimonialsHeading', type: 'string' }),
     defineField({ name: 'faqEyebrow', type: 'string' }),
     defineField({ name: 'faqHeading', type: 'string' }),
+    defineField({ name: 'faqBadges', title: 'FAQ side badges', type: 'array', of: [defineArrayMember({ type: 'string' })] }),
     defineField({ name: 'exploreEyebrow', type: 'string' }),
     defineField({ name: 'exploreHeading', type: 'string' }),
     defineField({ name: 'exploreText', type: 'text', rows: 2 }),

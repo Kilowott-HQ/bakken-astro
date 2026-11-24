@@ -27,6 +27,8 @@ export const siteSettings = defineType({
       fields: [
         defineField({ name: 'value', type: 'number' }),
         defineField({ name: 'count', type: 'number' }),
+        defineField({ name: 'label', type: 'string', description: 'e.g. Based on {count}+ Google reviews' }),
+        defineField({ name: 'reviewsUrl', title: 'Google reviews link', type: 'url', validation: (Rule) => Rule.uri({ scheme: ['https'] }) }),
         defineField({
           name: 'verified',
           type: 'boolean',
@@ -77,6 +79,7 @@ export const siteSettings = defineType({
       ],
     }),
     defineField({ name: 'footerText', type: 'text', rows: 3 }),
+    defineField({ name: 'footerCredit', title: 'Footer credit line', type: 'string', description: 'e.g. Built by iGrow' }),
     defineField({ name: 'defaultSeo', title: 'Default SEO', type: 'seo' }),
     defineField({ name: 'hubspotPortalId', title: 'HubSpot portal ID', type: 'string' }),
     defineField({ name: 'hubspotFormGuid', title: 'HubSpot form GUID', type: 'string' }),

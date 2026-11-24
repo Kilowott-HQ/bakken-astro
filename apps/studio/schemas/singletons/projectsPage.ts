@@ -29,6 +29,7 @@ export const projectsPage = defineType({
     defineField({ name: 'testimonials', type: 'array', of: [ref('testimonial')] }),
     defineField({ name: 'faqEyebrow', type: 'string' }),
     defineField({ name: 'faqHeading', type: 'string' }),
+    defineField({ name: 'faqBadges', title: 'FAQ side badges', type: 'array', of: [defineArrayMember({ type: 'string' })] }),
     defineField({ name: 'faqs', title: 'FAQs', type: 'array', of: [ref('faq')] }),
     defineField({ name: 'ctaEyebrow', title: 'CTA eyebrow', type: 'string' }),
     defineField({ name: 'ctaHeading', title: 'CTA heading', type: 'string' }),

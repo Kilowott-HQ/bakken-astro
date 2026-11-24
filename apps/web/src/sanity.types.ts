@@ -283,6 +283,8 @@ export type SiteSettings = {
   rating?: {
     value?: number;
     count?: number;
+    label?: string;
+    reviewsUrl?: string;
     verified?: boolean;
   };
   trustBadges?: Array<
@@ -775,6 +777,8 @@ export type SETTINGS_QUERY_RESULT = {
   rating: {
     value?: number;
     count?: number;
+    label?: string;
+    reviewsUrl?: string;
     verified?: boolean;
   } | null;
   trustBadges: Array<{
@@ -834,6 +838,7 @@ export type SETTINGS_QUERY_RESULT = {
     url: string | null;
   }> | null;
   footerText: string | null;
+  footerCredit: string | null;
   formMessages: {
     success: string | null;
     error: string | null;
@@ -932,6 +937,7 @@ export type HOME_QUERY_RESULT = {
     } | null;
   }> | null;
   audiencesEyebrow: string | null;
+  audiencesText: string | null;
   audienceHeading: string | null;
   audiences: Array<{
     _key: string;
@@ -1263,6 +1269,7 @@ export type SERVICE_BY_SLUG_QUERY_RESULT = {
   }> | null;
   faqEyebrow: string | null;
   faqHeading: string | null;
+  faqBadges: Array<string> | null;
   faqs: Array<{
     _id: string;
     question: string | null;
@@ -1709,6 +1716,7 @@ export type PROJECTS_PAGE_QUERY_RESULT = {
   }> | null;
   faqEyebrow: string | null;
   faqHeading: string | null;
+  faqBadges: Array<string> | null;
   faqs: Array<{
     _id: string;
     question: string | null;
