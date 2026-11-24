@@ -1,0 +1,62 @@
+import { defineArrayMember, defineField, defineType } from 'sanity';
+
+export const siteSettings = defineType({
+  name: 'siteSettings',
+  title: 'Site settings',
+  type: 'document',
+  fields: [
+    defineField({ name: 'businessName', type: 'string' }),
+    defineField({ name: 'phone', type: 'string' }),
+    defineField({ name: 'email', type: 'string' }),
+    defineField({
+      name: 'address',
+      type: 'object',
+      fields: [
+        defineField({ name: 'street', type: 'string' }),
+        defineField({ name: 'city', type: 'string' }),
+        defineField({ name: 'region', type: 'string' }),
+        defineField({ name: 'postalCode', type: 'string' }),
+        defineField({ name: 'country', type: 'string' }),
+      ],
+    }),
+    defineField({ name: 'hours', type: 'text', rows: 4 }),
+    defineField({
+      name: 'rating',
+      title: 'Google rating',
+      type: 'object',
+      fields: [
+        defineField({ name: 'value', type: 'number' }),
+        defineField({ name: 'count', type: 'number' }),
+        defineField({
+          name: 'verified',
+          type: 'boolean',
+          initialValue: false,
+          description: 'Rating structured data is only output when verified.',
+        }),
+      ],
+    }),
+    defineField({ name: 'trustBadges', type: 'array', of: [defineArrayMember({ type: 'badge' })] }),
+    defineField({ name: 'certificationLogos', title: 'Certification and membership logos', type: 'array', of: [defineArrayMember({ type: 'imageWithAlt' })] }),
+    defineField({ name: 'serviceAreaTowns', type: 'array', of: [defineArrayMember({ type: 'string' })] }),
+    defineField({
+      name: 'socialLinks',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'socialLink',
+          fields: [
+            defineField({ name: 'label', type: 'string' }),
+            defineField({ name: 'url', type: 'url' }),
+          ],
+          preview: { select: { title: 'label', subtitle: 'url' } },
+        }),
+      ],
+    }),
+    defineField({ name: 'footerText', type: 'text', rows: 3 }),
+    defineField({ name: 'defaultSeo', title: 'Default SEO', type: 'seo' }),
+    defineField({ name: 'hubspotPortalId', title: 'HubSpot portal ID', type: 'string' }),
+    defineField({ name: 'hubspotFormGuid', title: 'HubSpot form GUID', type: 'string' }),
+  ],
+  preview: { prepare: () => ({ title: 'Site settings' }) },
+});
