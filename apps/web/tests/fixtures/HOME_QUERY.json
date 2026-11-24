@@ -1,0 +1,338 @@
+{
+  "trustBar": null,
+  "hero": {
+    "eyebrow": "Booking Summer 2026 · Same-day estimates",
+    "headline": "Well kept properties, all year round.",
+    "sub": "Scheduled maintenance for homes, commercial sites and strata properties. The same crew, on the same schedule, protecting your curb appeal and property value.",
+    "primaryCtaLabel": "Get a Quote",
+    "primaryCtaHref": "/contact-us/#quote",
+    "secondaryCtaLabel": "Call Now",
+    "secondaryCtaHref": null,
+    "image": {
+      "alt": "A crew finishing a freshly mown lawn beside a tidy garden bed",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    }
+  },
+  "servicesHeading": "Explore our services",
+  "servicesText": "One team for every season, from lawns to snow removal.",
+  "services": [
+    {
+      "_id": "service-weekly-maintenance",
+      "title": "Weekly Maintenance",
+      "slug": "weekly-maintenance",
+      "eyebrow": "Maintenance",
+      "shortDescription": "Weekly mowing, edging, and trimming through the growing season.",
+      "hero": null
+    },
+    {
+      "_id": "service-seasonal-cleanups",
+      "title": "Seasonal Cleanups",
+      "slug": "seasonal-cleanups",
+      "eyebrow": "Cleanups",
+      "shortDescription": "Spring and fall cleanups that reset beds, lawns and hard surfaces.",
+      "hero": null
+    },
+    {
+      "_id": "service-snow-ice-control",
+      "title": "Snow & Ice Control",
+      "slug": "snow-ice-control",
+      "eyebrow": "Winter",
+      "shortDescription": "Plowing, shovelling and de-icing to keep lots and walkways safe.",
+      "hero": null
+    },
+    {
+      "_id": "service-service-work",
+      "title": "Service Work",
+      "slug": "service-work",
+      "eyebrow": "Projects",
+      "shortDescription": "Planting, repairs and one-off jobs handled by the same trusted crew.",
+      "hero": null
+    }
+  ],
+  "audienceHeading": "A maintenance plan for every kind of property",
+  "audiences": [
+    {
+      "_key": "a0",
+      "title": "Homeowners",
+      "text": "A tidy, well-maintained yard every week without the effort. Same crew, set visit day, no surprises.",
+      "icon": null
+    },
+    {
+      "_key": "a1",
+      "title": "Property managers",
+      "text": "Professional appearance, safe walkways, and predictable scheduling across every site you manage.",
+      "icon": null
+    },
+    {
+      "_key": "a2",
+      "title": "Strata councils",
+      "text": "Clear communication, annual plans, and reliable service that protects long-term property value.",
+      "icon": null
+    }
+  ],
+  "stepsHeading": "From first call to weekly care in three steps",
+  "steps": [
+    {
+      "_key": "s0",
+      "title": "Tell us about your property",
+      "duration": null,
+      "text": "Share the property type, location, and the work you need. You’ll hear back within one business day."
+    },
+    {
+      "_key": "s1",
+      "title": "Walk the site together",
+      "duration": null,
+      "text": "We tour the property with you, agree on the scope, and set a visit schedule for each season."
+    },
+    {
+      "_key": "s2",
+      "title": "Same crew, same day",
+      "duration": null,
+      "text": "Your crew arrives on your set day, and you get an update after every visit."
+    }
+  ],
+  "about": {
+    "heading": "Maintenance is all we do.",
+    "text": null,
+    "image": {
+      "alt": "Bakken crew member trimming a hedge",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    }
+  },
+  "ourWorkHeading": "See what regular care looks like",
+  "ourWorkProject": {
+    "_id": "p1",
+    "title": "Backyard retreat",
+    "slug": "backyard-retreat",
+    "category": {
+      "title": "Maintenance",
+      "slug": "maintenance"
+    },
+    "location": "Sardis, Chilliwack",
+    "duration": "6 weeks",
+    "heroImage": {
+      "alt": "",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "beforeImage": {
+      "alt": "Overgrown backyard before the work",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "afterImage": {
+      "alt": "The same backyard with new lawn after the work",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    }
+  },
+  "testimonials": [
+    {
+      "_id": "t1",
+      "quote": "The team at Bakken Landscape has maintained my property for over 2 years now and I am very happy with their work.",
+      "attribution": "Jordan Avery",
+      "locationOrType": "Landscape Design",
+      "rating": 4.8,
+      "verified": true,
+      "videoUrl": null,
+      "videoThumbnail": null
+    },
+    {
+      "_id": "t2",
+      "quote": "Very knowledgeable and patient with customer needs and queries. Nothing but quality work and reasonable pricing.",
+      "attribution": "Priya Natarajan",
+      "locationOrType": "Backyard Renovation",
+      "rating": 5,
+      "verified": true,
+      "videoUrl": null,
+      "videoThumbnail": null
+    },
+    {
+      "_id": "t3",
+      "quote": "We manage 12 properties — Bakken is the only crew we call. Reliable, thorough, always sharp.",
+      "attribution": "Sam Whitfield",
+      "locationOrType": "Commercial Property",
+      "rating": 4.5,
+      "verified": true,
+      "videoUrl": null,
+      "videoThumbnail": null
+    }
+  ],
+  "badgeStrip": [
+    {
+      "_key": "b0",
+      "label": "Google Reviews",
+      "icon": null
+    },
+    {
+      "_key": "b1",
+      "label": "BBB A+ Accredited",
+      "icon": null
+    },
+    {
+      "_key": "b2",
+      "label": "State Licensed",
+      "icon": null
+    },
+    {
+      "_key": "b3",
+      "label": "Fully Insured",
+      "icon": null
+    },
+    {
+      "_key": "b4",
+      "label": "ICPI Certified",
+      "icon": null
+    },
+    {
+      "_key": "b5",
+      "label": "NALP Member",
+      "icon": null
+    },
+    {
+      "_key": "b6",
+      "label": "Belgard Authorized",
+      "icon": null
+    }
+  ],
+  "serviceAreaHeading": "Do we cover your neighbourhood?",
+  "serviceAreaText": "We provide regular maintenance across Chilliwack and the wider Fraser Valley. If you're nearby but don't see your town listed, get in touch — we're often able to help.",
+  "faqs": [
+    {
+      "_id": "f1",
+      "question": "How fast can I get an estimate?",
+      "answer": [
+        {
+          "_type": "block",
+          "_key": "kdv38",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "szsu9",
+              "text": "Within 24 hours of our first visit of the area",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "tags": null
+    },
+    {
+      "_id": "f2",
+      "question": "Are you licensed and insured?",
+      "answer": [
+        {
+          "_type": "block",
+          "_key": "kqibu",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "s2sv9",
+              "text": "Yes. Certificates are available on request.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "tags": null
+    },
+    {
+      "_id": "f3",
+      "question": "Do you offer warranties?",
+      "answer": [
+        {
+          "_type": "block",
+          "_key": "k1xrm",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "sa9qz",
+              "text": "Installations carry a workmanship warranty; details come with your quote.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "tags": null
+    },
+    {
+      "_id": "f4",
+      "question": "Do you handle both residential and commercial?",
+      "answer": [
+        {
+          "_type": "block",
+          "_key": "k0kv5",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "s1pt3",
+              "text": "Both — from single homes to multi-site commercial grounds.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "tags": null
+    },
+    {
+      "_id": "f5",
+      "question": "What's the typical project timeline?",
+      "answer": [
+        {
+          "_type": "block",
+          "_key": "k99ge",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "saxkd",
+              "text": "Most projects run two to six weeks depending on scope and weather.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "tags": null
+    },
+    {
+      "_id": "f6",
+      "question": "How is pricing structured?",
+      "answer": [
+        {
+          "_type": "block",
+          "_key": "kl6kz",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "sgpcv",
+              "text": "Maintenance is a fixed weekly or monthly price; projects are quoted per scope.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "tags": null
+    }
+  ],
+  "contactHeading": "Ready for a yard that looks great all year round?",
+  "contactText": "Send a few details — we'll follow up within 24 hours with next steps, a walkthrough, and an on-site estimate.",
+  "seo": null
+}

@@ -1,0 +1,157 @@
+---
+/**
+ * Figma: Homepage › why Bakken (961:21439). Photo left, heading + six reason rows right, guarantee card.
+ * The reason rows are fixed Figma copy (the homePage schema only carries heading, text and image).
+ */
+import Section from '../Section.astro';
+import Img from '../Img.astro';
+import PortableText from '../PortableText.astro';
+import Icon from '../Icon.astro';
+import type { PtBlock } from '../../lib/portable-text';
+import type { ImageWithAlt } from '../../lib/types';
+
+interface Props {
+  heading?: string | null;
+  text?: ReadonlyArray<PtBlock> | null;
+  image?: ImageWithAlt | null;
+  id?: string;
+  eyebrow?: string | null;
+  fallbackSrc?: string;
+}
+
+const { heading, text, image, id = 'why-us', eyebrow = 'Why Bakken', fallbackSrc } = Astro.props;
+const headingId = `${id}-title`;
+
+const REASONS: Array<[string, string]> = [
+  ['A crew that knows your property', 'The same team comes back every visit.'],
+  ['A visit day you can count on', 'A set day for every visit, within a stated arrival window.'],
+  ['Residential & Commercial Expertise', 'A note or photo after every visit.'],
+  ['Answers within a day', 'We reply to every request within one business day.'],
+  ['One person to call', 'Commercial and strata clients get a named point of contact.'],
+  ['No subcontractors', 'Every visit is done by our own trained crews.'],
+];
+---
+
+<Section when={heading} id={id} tone="light" labelledby={headingId}>
+  <div class="container why">
+    <div class="why__media">
+      <Img image={image} sizes="(min-width: 1024px) 40vw, 100vw" width={555} height={775} fallbackSrc={fallbackSrc} />
+      <p class="why__guarantee">
+        <Icon name="shield" size={24} />
+        <span>
+          <strong>Full-Service Guarantee</strong>
+          <span>Satisfaction guaranteed on every project we complete.</span>
+        </span>
+      </p>
+    </div>
+    <div class="why__body">
+      <header class="section-head">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h2 id={headingId} class="section-title">{heading}</h2>
+      </header>
+      <PortableText value={text} />
+      <ul class="why__list" role="list">
+        {
+          REASONS.map(([title, body]) => (
+            <li>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .why {
+    display: grid;
+    gap: var(--space-10);
+  }
+
+  .why__media {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+
+  .why__media :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 555 / 775;
+    max-height: 32rem;
+    object-fit: cover;
+    border-radius: var(--radius-xl);
+    background: var(--green-50);
+  }
+
+  .why__guarantee {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    background: var(--cream);
+    color: var(--green-800);
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+  }
+
+  .why__guarantee span {
+    display: grid;
+    color: var(--ink-2);
+  }
+
+  .why__guarantee strong {
+    font-family: var(--font-heading);
+    font-size: var(--fs-card-title);
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .why__body {
+    display: grid;
+    align-content: start;
+    gap: var(--space-6);
+  }
+
+  .why__list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .why__list li {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    border-block-start: 1px solid var(--line-soft);
+  }
+
+  .why__list h3 {
+    font-size: var(--fs-card-title);
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .why__list p {
+    font-family: var(--font-ui);
+    font-size: var(--fs-body);
+    color: var(--ink-2);
+  }
+
+  @media (min-width: 1024px) {
+    .why {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: var(--space-14);
+      align-items: start;
+    }
+
+    .why__media :global(img) {
+      max-height: none;
+    }
+  }
+</style>

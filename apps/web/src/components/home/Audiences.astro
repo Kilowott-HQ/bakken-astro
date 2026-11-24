@@ -1,0 +1,90 @@
+---
+/** Figma: Homepage › property types (961:21374). Three cards: residential, commercial, strata. */
+import Section from '../Section.astro';
+import { compact } from '../../lib/content';
+
+interface Item {
+  _key?: string;
+  title: string | null;
+  text: string | null;
+}
+
+interface Props {
+  items: ReadonlyArray<Item | null> | null | undefined;
+  id?: string;
+  eyebrow?: string | null;
+  heading?: string | null;
+  text?: string | null;
+}
+
+const { id = 'audiences', eyebrow = 'What we do', heading, text } = Astro.props;
+const items = compact(Astro.props.items).filter((i) => i.title);
+const headingId = `${id}-title`;
+---
+
+<Section when={items} id={id} tone="cream" labelledby={heading ? headingId : undefined}>
+  <div class="container">
+    {
+      heading && (
+        <header class="section-head section-head--center aud__head">
+          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+          <h2 id={headingId} class="section-title">{heading}</h2>
+          {text && <p class="section-lead">{text}</p>}
+        </header>
+      )
+    }
+    <ul class="aud__list" role="list">
+      {
+        items.map((i) => (
+          <li class="aud__card">
+            <h3>{i.title}</h3>
+            {i.text && <p>{i.text}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .aud__head {
+    margin-block-end: var(--space-10);
+  }
+
+  .aud__list {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .aud__card {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    background: var(--white);
+  }
+
+  .aud__card h3 {
+    font-size: var(--fs-h3);
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .aud__card p {
+    font-family: var(--font-ui);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--ink-2);
+  }
+
+  @media (min-width: 768px) {
+    .aud__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

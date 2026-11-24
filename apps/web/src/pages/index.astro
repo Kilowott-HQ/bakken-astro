@@ -1,16 +1,101 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import Testimonials from '../components/Testimonials.astro';
+import BadgeStrip from '../components/BadgeStrip.astro';
+import ServiceArea from '../components/ServiceArea.astro';
+import Faq from '../components/Faq.astro';
+import Hero from '../components/home/Hero.astro';
+import Audiences from '../components/home/Audiences.astro';
+import WhyBakken from '../components/home/WhyBakken.astro';
+import Contact from '../components/home/Contact.astro';
 import { sanityFetch } from '../lib/sanity';
-import { SETTINGS_QUERY } from '../lib/queries';
+import { HOME_QUERY } from '../lib/queries';
+import { getSiteData } from '../lib/site';
 import { resolveSeo } from '../lib/seo';
-import type { SETTINGS_QUERY_RESULT } from '../sanity.types';
+import { compact } from '../lib/content';
+import { faqLd, localBusinessLd, reviewsLd } from '../lib/jsonld';
+import { toPlainText } from '@portabletext/toolkit';
+import type { PortableTextBlock } from '@portabletext/types';
+import type { HOME_QUERY_RESULT } from '../sanity.types';
+import heroFallback from '../dev/placeholders/lawn.svg?url';
+import whyFallback from '../dev/placeholders/garden.svg?url';
+import beforeFallback from '../dev/placeholders/before.svg?url';
+import afterFallback from '../dev/placeholders/after.svg?url';
 
-const settings = await sanityFetch<SETTINGS_QUERY_RESULT>(SETTINGS_QUERY);
-const seo = resolveSeo({ path: '/' }, settings);
+const [home, { settings }] = await Promise.all([sanityFetch<HOME_QUERY_RESULT>(HOME_QUERY), getSiteData()]);
+const seo = resolveSeo({ path: '/', seo: home?.seo }, settings);
+
+const faqs = compact(home?.faqs).filter((f) => f.question);
+const jsonLd = [
+  settings ? localBusinessLd(settings) : null,
+  faqLd(faqs.map((f) => ({ question: f.question ?? '', answerText: toPlainText((f.answer ?? []) as PortableTextBlock[]) }))),
+  reviewsLd(compact(home?.testimonials), settings ?? undefined),
+].filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const project = home?.ourWorkProject;
+const FAQ_BADGES = ['Fully Licensed & Insured', 'Satisfaction Guaranteed', '20+ Years Experience', 'No Hidden Fees'].map(
+  (label, i) => ({ _key: `fb${i}`, label, icon: null }),
+);
 ---
 
-<BaseLayout seo={seo} businessName={settings?.businessName ?? undefined}>
-  <section class="section container">
-    <h1>{settings?.businessName ?? 'Bakken Landscape'}</h1>
-  </section>
+<BaseLayout seo={seo} jsonLd={jsonLd} businessName={settings?.businessName ?? undefined}>
+  {
+    home?.hero?.headline && (
+      <Hero
+        eyebrow={home.hero.eyebrow}
+        headline={home.hero.headline}
+        sub={home.hero.sub}
+        primaryCtaLabel={home.hero.primaryCtaLabel}
+        primaryCtaHref={home.hero.primaryCtaHref}
+        secondaryCtaLabel={home.hero.secondaryCtaLabel}
+        secondaryCtaHref={home.hero.secondaryCtaHref}
+        image={home.hero.image}
+        phone={settings?.phone}
+        fallbackSrc={heroFallback}
+      />
+    )
+  }
+  <ServicesGrid
+    services={home?.services}
+    heading={home?.servicesHeading}
+    text={home?.servicesText}
+    fallbackSrc={heroFallback}
+  />
+  <Audiences items={home?.audiences} heading={home?.audienceHeading} />
+  <HowItWorks steps={home?.steps} heading={home?.stepsHeading} text="Here's exactly what to expect after you reach out." />
+  <WhyBakken heading={home?.about?.heading} text={home?.about?.text} image={home?.about?.image} fallbackSrc={whyFallback} />
+  {
+    project && (
+      <BeforeAfter
+        before={project.beforeImage}
+        after={project.afterImage}
+        heading={home?.ourWorkHeading}
+        text="Mowing, trimming, and edging on a set schedule keeps a property looking its best all season. Drag the slider to compare before and after."
+        location={project.location}
+        duration={project.duration}
+        services={['Hardscapes', 'Fencing', 'Maintenance']}
+        fallbackBefore={beforeFallback}
+        fallbackAfter={afterFallback}
+      />
+    )
+  }
+  <Testimonials
+    testimonials={home?.testimonials}
+    rating={settings?.rating}
+    heading="Trusted by homeowners and property managers alike."
+    fallbackSrc={whyFallback}
+  />
+  <BadgeStrip items={home?.badgeStrip} />
+  <ServiceArea towns={settings?.serviceAreaTowns} heading={home?.serviceAreaHeading} text={home?.serviceAreaText} />
+  <Faq faqs={home?.faqs} phone={settings?.phone} badges={FAQ_BADGES} />
+  <Contact
+    heading={home?.contactHeading}
+    text={home?.contactText}
+    phone={settings?.phone}
+    email={settings?.email}
+    rating={settings?.rating}
+  />
 </BaseLayout>

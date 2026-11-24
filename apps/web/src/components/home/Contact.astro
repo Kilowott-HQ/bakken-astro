@@ -1,0 +1,139 @@
+---
+/** Figma: Homepage › contact (961:21751). Copy + contact details; the quote form mounts in #quote-form-slot (Task 11). */
+import Section from '../Section.astro';
+import Icon from '../Icon.astro';
+import Stars from '../Stars.astro';
+import { telHref } from '../../lib/content';
+import type { Rating } from '../../lib/types';
+
+interface Props {
+  heading?: string | null;
+  text?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  rating?: Rating;
+  id?: string;
+}
+
+const { heading, text, phone, email, rating, id = 'contact' } = Astro.props;
+const headingId = `${id}-title`;
+const showRating = Boolean(rating?.verified && typeof rating.value === 'number');
+---
+
+<Section when={heading} id={id} tone="dark" labelledby={headingId}>
+  <div class="container contact">
+    <div class="contact__copy">
+      <header class="section-head">
+        <p class="eyebrow">Let's talk</p>
+        <h2 id={headingId} class="section-title">{heading}</h2>
+        {text && <p class="section-lead">{text}</p>}
+      </header>
+      <ul class="contact__details" role="list">
+        {
+          phone && (
+            <li>
+              <a href={telHref(phone)}>
+                <Icon name="phone" size={20} />
+                <span>{phone}</span>
+              </a>
+            </li>
+          )
+        }
+        {
+          email && (
+            <li>
+              <a href={`mailto:${email}`}>
+                <Icon name="mail" size={20} />
+                <span>{email}</span>
+              </a>
+            </li>
+          )
+        }
+        <li>
+          <span class="contact__static">
+            <Icon name="map-pin" size={20} />
+            <span>Serving the Fraser Valley area</span>
+          </span>
+        </li>
+      </ul>
+      {
+        showRating && rating && (
+          <p class="contact__rating">
+            <Stars value={rating.value ?? 0} showValue={false} />
+            <span>
+              {typeof rating.count === 'number' ? `${rating.count}+ 5-star reviews` : '5-star reviews'}
+            </span>
+          </p>
+        )
+      }
+      <p class="contact__note">Packages starting as low as $300/month · Satisfaction guaranteed</p>
+    </div>
+    <div id="quote-form-slot" class="contact__form"></div>
+  </div>
+</Section>
+
+<style>
+  .contact {
+    display: grid;
+    gap: var(--space-10);
+  }
+
+  .contact__copy {
+    display: grid;
+    align-content: start;
+    gap: var(--space-6);
+  }
+
+  .contact__details {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-ui);
+    font-size: var(--fs-lead);
+  }
+
+  .contact__details a,
+  .contact__static {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--tap);
+    color: var(--on-dark);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  @media (hover: hover) {
+    .contact__details a:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .contact__rating,
+  .contact__note {
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    color: var(--on-dark-muted);
+  }
+
+  .contact__rating {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .contact__form:empty {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .contact {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-14);
+      align-items: start;
+    }
+  }
+</style>

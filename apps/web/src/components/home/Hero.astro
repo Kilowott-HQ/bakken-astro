@@ -1,0 +1,169 @@
+---
+/** Figma: Homepage › hero (961:21325). Full-bleed photo, left-aligned copy, two CTAs and three trust points. */
+import Img from '../Img.astro';
+import Stars from '../Stars.astro';
+import { telHref } from '../../lib/content';
+import type { ImageWithAlt } from '../../lib/types';
+
+interface Props {
+  eyebrow?: string | null;
+  headline: string;
+  sub?: string | null;
+  primaryCtaLabel?: string | null;
+  primaryCtaHref?: string | null;
+  secondaryCtaLabel?: string | null;
+  secondaryCtaHref?: string | null;
+  image?: ImageWithAlt | null;
+  phone?: string | null;
+  /** Local image when the content has no Sanity asset (fixtures / dev). */
+  fallbackSrc?: string;
+}
+
+const {
+  eyebrow,
+  headline,
+  sub,
+  primaryCtaLabel,
+  primaryCtaHref,
+  secondaryCtaLabel,
+  secondaryCtaHref,
+  image,
+  phone,
+  fallbackSrc,
+} = Astro.props;
+
+const callHref = secondaryCtaHref || (phone ? telHref(phone) : null);
+const POINTS = ['Trusted by homeowners', '20+ years of happy customers', 'Fully licensed & insured'];
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__media" aria-hidden="true">
+    <Img image={image} alt="" priority sizes="100vw" width={1440} height={904} fallbackSrc={fallbackSrc} />
+  </div>
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      {eyebrow && <p class="hero__eyebrow">{eyebrow}</p>}
+      <h1 id="hero-title">{headline}</h1>
+      {sub && <p class="hero__sub">{sub}</p>}
+    </div>
+    <div class="hero__actions">
+      {
+        primaryCtaLabel && (
+          <a class="btn btn--light" href={primaryCtaHref || '/contact-us/#quote'}>
+            {primaryCtaLabel} <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+        )
+      }
+      {
+        secondaryCtaLabel && callHref && (
+          <a class="btn btn--outline-light" href={callHref}>
+            {secondaryCtaLabel}
+          </a>
+        )
+      }
+    </div>
+    <ul class="hero__points" role="list">
+      {
+        POINTS.map((p, i) => (
+          <li>
+            {i === 0 && <Stars value={5} showValue={false} />}
+            <span>{p}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: min(56rem, 90svh);
+    background: var(--green-950);
+    color: var(--on-dark);
+  }
+
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .hero__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--scrim-strong);
+  }
+
+  .hero__inner {
+    display: grid;
+    gap: var(--space-8);
+    padding-block: var(--space-14);
+  }
+
+  .hero__copy {
+    display: grid;
+    gap: var(--space-5);
+    max-width: 40rem;
+  }
+
+  .hero__eyebrow {
+    justify-self: start;
+    padding: var(--space-2) var(--space-5);
+    border: 1px solid var(--on-dark-faint);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    background: var(--on-dark-line);
+  }
+
+  .hero h1 {
+    font-size: var(--fs-display);
+    font-weight: 500;
+    line-height: var(--lh-display);
+    letter-spacing: var(--ls-h2);
+    color: var(--on-dark);
+    text-wrap: balance;
+  }
+
+  .hero__sub {
+    max-width: 36rem;
+    font-family: var(--font-ui);
+    font-size: var(--fs-lead);
+    line-height: var(--lh-body);
+    color: var(--on-dark-muted);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .hero__points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+  }
+
+  .hero__points li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+</style>

@@ -2,7 +2,7 @@
  * Routes covered by responsive.spec.ts (overflow, tap targets, axe, visual snapshots).
  * Tasks 7-10 append their page paths here; a page task is not done until its routes pass.
  */
-export const ROUTES: string[] = ['/_dev/kitchen-sink/'];
+export const ROUTES: string[] = ['/_dev/kitchen-sink/', '/'];
 
 export interface Viewport {
   width: number;
