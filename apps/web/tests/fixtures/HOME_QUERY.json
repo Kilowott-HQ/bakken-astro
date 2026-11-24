@@ -102,6 +102,8 @@
     }
   ],
   "about": {
+    "ctaLabel": "About US",
+    "ctaHref": "/contact-us/",
     "heading": "Maintenance is all we do.",
     "text": null,
     "image": {

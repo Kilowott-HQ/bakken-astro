@@ -974,6 +974,8 @@ export type HOME_QUERY_RESULT = {
       title: string | null;
       text: string | null;
     }> | null;
+    ctaLabel: string | null;
+    ctaHref: string | null;
     guaranteeTitle: string | null;
     guaranteeText: string | null;
     image: {

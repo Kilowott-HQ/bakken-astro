@@ -109,6 +109,12 @@ if (cur?.email?.endsWith('@example.com') && !dryRun) {
   log('contact details + service-area towns set from WP');
 }
 
+// 3c. Why Bakken button (Figma: About US). Editors can change the link; no about page exists yet.
+if (!dryRun) {
+  const h = await client.getDocument<{ about?: { ctaLabel?: string } }>('homePage');
+  if (!h?.about?.ctaLabel) await client.patch('homePage').set({ 'about.ctaLabel': 'About US', 'about.ctaHref': '/contact-us/' }).commit();
+}
+
 // 4. images (only where no asset yet)
 async function fill(id: string, path: string, src: readonly [string, string]) {
   if (!(await missing(id, path))) return log(`skip ${id}.${path} (has image)`);

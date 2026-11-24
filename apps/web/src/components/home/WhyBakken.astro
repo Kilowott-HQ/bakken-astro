@@ -18,12 +18,14 @@ interface Props {
   id?: string;
   eyebrow?: string | null;
   reasons?: ReadonlyArray<{ title: string | null; text: string | null } | null> | null;
+  ctaLabel?: string | null;
+  ctaHref?: string | null;
   guaranteeTitle?: string | null;
   guaranteeText?: string | null;
   fallbackSrc?: string;
 }
 
-const { heading, text, image, reasons: rawReasons, guaranteeTitle, guaranteeText, id = 'why-us', eyebrow, fallbackSrc } = Astro.props;
+const { heading, text, image, reasons: rawReasons, ctaLabel, ctaHref, guaranteeTitle, guaranteeText, id = 'why-us', eyebrow, fallbackSrc } = Astro.props;
 const headingId = `${id}-title`;
 
 const reasons = compact(rawReasons).filter((r) => r.title);
@@ -52,12 +54,22 @@ const reasons = compact(rawReasons).filter((r) => r.title);
       </header>
       <PortableText value={text} />
       {
+        ctaLabel && ctaHref && (
+          <a class="btn btn--primary why__cta" href={ctaHref}>
+            {ctaLabel} <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+        )
+      }
+      {
         reasons.length > 0 && (
           <ul class="why__list" role="list">
             {reasons.map((r) => (
               <li>
+                <span class="why__tick" aria-hidden="true"><Icon name="check" size={16} /></span>
+                <div>
                 <h3>{r.title}</h3>
                 {r.text && <p>{r.text}</p>}
+                </div>
               </li>
             ))}
           </ul>
@@ -74,8 +86,8 @@ const reasons = compact(rawReasons).filter((r) => r.title);
   }
 
   .why__media {
+    position: relative;
     display: grid;
-    gap: var(--space-4);
     align-content: start;
   }
 
@@ -90,28 +102,32 @@ const reasons = compact(rawReasons).filter((r) => r.title);
   }
 
   .why__guarantee {
+    position: absolute;
+    inset-inline: var(--space-4);
+    inset-block-end: var(--space-4);
     display: flex;
     align-items: center;
     gap: var(--space-4);
+    margin: 0;
     padding: var(--space-4) var(--space-5);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-xl);
-    background: var(--cream);
-    color: var(--green-800);
+    border-radius: var(--radius-card);
+    background: var(--green-900);
+    box-shadow: var(--shadow-feature);
+    color: var(--white);
     font-family: var(--font-ui);
     font-size: var(--fs-ui);
   }
 
   .why__guarantee span {
     display: grid;
-    color: var(--ink-2);
+    color: var(--green-50);
   }
 
   .why__guarantee strong {
     font-family: var(--font-heading);
     font-size: var(--fs-card-title);
     font-weight: 500;
-    color: var(--ink);
+    color: var(--white);
   }
 
   .why__body {
@@ -122,6 +138,7 @@ const reasons = compact(rawReasons).filter((r) => r.title);
 
   .why__list {
     display: grid;
+    gap: var(--space-3);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -129,9 +146,27 @@ const reasons = compact(rawReasons).filter((r) => r.title);
 
   .why__list li {
     display: grid;
-    gap: var(--space-1);
-    padding-block: var(--space-4);
-    border-block-start: 1px solid var(--line-soft);
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-card);
+    background: var(--white);
+  }
+
+  .why__tick {
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: var(--radius-pill);
+    background: var(--green-50);
+    color: var(--green-700);
+  }
+
+  .why__cta {
+    justify-self: start;
   }
 
   .why__list h3 {
