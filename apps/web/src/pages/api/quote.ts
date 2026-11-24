@@ -50,7 +50,10 @@ export function validate(f: Fields): string[] {
 /** 'fail' = bad/missing token (403); 'error' = timeout or network failure (502). */
 async function verifyTurnstile(token: string | undefined, ip: string | null): Promise<'ok' | 'fail' | 'error'> {
   const secret = env('TURNSTILE_SECRET_KEY');
-  if (!secret || !token) return 'fail'; // fail closed
+  // Staging/UAT may run without Turnstile (honeypot still applies). Once a secret is
+  // configured, verification is mandatory and fails closed. Launch checklist: set the keys.
+  if (!secret) return 'ok';
+  if (!token) return 'fail';
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), TURNSTILE_TIMEOUT_MS);
   try {

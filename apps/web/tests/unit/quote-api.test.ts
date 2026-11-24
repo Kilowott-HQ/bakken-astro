@@ -49,6 +49,22 @@ afterEach(() => {
 describe('/api/quote', () => {
   it('is on-demand', () => expect(prerender).toBe(false));
 
+  it('skips Turnstile when no secret is configured (staging) and still submits', async () => {
+    vi.stubEnv('TURNSTILE_SECRET_KEY', '');
+    const { 'cf-turnstile-response': _t, ...noToken } = valid as Record<string, string>;
+    const res = await call(jsonReq(noToken));
+    expect(res.status).toBe(200);
+    expect(fetchMock.mock.calls.some((c) => String(c[0]).includes('turnstile'))).toBe(false);
+    expect(hubspotCalls()).toHaveLength(1);
+  });
+
+  it('requires a token once a secret is configured', async () => {
+    const { 'cf-turnstile-response': _t, ...noToken } = valid as Record<string, string>;
+    const res = await call(jsonReq(noToken));
+    expect(res.status).toBe(403);
+    expect(hubspotCalls()).toHaveLength(0);
+  });
+
   it('200 on success and posts to the HubSpot submit URL', async () => {
     const res = await call(jsonReq(valid));
     expect(res.status).toBe(200);
