@@ -1,0 +1,126 @@
+---
+/**
+ * Figma: Case Study › "Client Story". One featured review on a photo card:
+ * dark wash on the left, stars, large quote, "— attribution".
+ */
+import Section from '../Section.astro';
+import Img from '../Img.astro';
+import Stars from '../Stars.astro';
+import type { ImageWithAlt } from '../../lib/types';
+
+interface Story {
+  quote?: string | null;
+  attribution?: string | null;
+  rating?: number | null;
+  videoThumbnail?: ImageWithAlt | null;
+}
+
+interface Props {
+  testimonial: Story | null | undefined;
+  id?: string;
+  eyebrow?: string | null;
+  heading?: string | null;
+  /** Used when the review has no photo of its own (e.g. the project hero). */
+  image?: ImageWithAlt | null;
+}
+
+const { testimonial, id = 'client-story', eyebrow, heading, image } = Astro.props;
+const headingId = `${id}-title`;
+const photo = testimonial?.videoThumbnail?.asset ? testimonial.videoThumbnail : image;
+---
+
+<Section when={testimonial?.quote} id={id} tone="cream" labelledby={heading ? headingId : undefined}>
+  <div class="container story">
+    {
+      heading && (
+        <header class="section-head section-head--center story__head">
+          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+          <h2 id={headingId} class="section-title">
+            {heading}
+          </h2>
+        </header>
+      )
+    }
+    <figure class="story__card">
+      {photo?.asset && <Img class="story__bg" image={photo} alt="" sizes="(min-width: 1024px) 1000px, 100vw" width={1000} height={470} />}
+      <div class="story__body">
+        {typeof testimonial?.rating === 'number' && <Stars value={testimonial.rating} showValue={false} />}
+        <blockquote class="story__quote">
+          <p>{testimonial?.quote}</p>
+        </blockquote>
+        {testimonial?.attribution && <figcaption class="story__by">— {testimonial.attribution}</figcaption>}
+      </div>
+    </figure>
+  </div>
+</Section>
+
+<style>
+  .story__head {
+    margin-block-end: var(--space-10);
+  }
+
+  .story__card {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: clamp(20rem, 32vw, 29rem);
+    margin: 0 auto;
+    max-width: 62.5rem;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--green-950);
+    box-shadow: var(--shadow-lg);
+    color: var(--on-dark);
+  }
+
+  .story__card :global(.story__bg) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .story__card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(11 20 13 / 80%) 0%, rgb(11 20 13 / 55%) 50%, rgb(11 20 13 / 10%) 100%);
+  }
+
+  .story__body {
+    display: grid;
+    gap: var(--space-5);
+    max-width: 32rem;
+    padding: clamp(var(--space-8), 5vw, var(--space-12));
+  }
+
+  .story__quote {
+    margin: 0;
+  }
+
+  .story__quote p {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.125rem, 0.95rem + 0.7vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--on-dark);
+  }
+
+  .story__by {
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    color: var(--on-dark-muted);
+  }
+
+  @media (max-width: 767.98px) {
+    /* Phones: full wash so the quote stays legible over any photo. */
+    .story__card::before {
+      background: rgb(11 20 13 / 72%);
+    }
+  }
+</style>

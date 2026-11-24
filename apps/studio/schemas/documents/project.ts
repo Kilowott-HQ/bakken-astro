@@ -26,6 +26,8 @@ export const project = defineType({
     defineField({ name: 'briefEyebrow', type: 'string' }),
     defineField({ name: 'briefHeading', type: 'string' }),
     defineField({ name: 'brief', type: 'array', of: [defineArrayMember({ type: 'block' })] }),
+    defineField({ name: 'scopeImage', title: 'Scope of work image', type: 'imageWithAlt', description: 'Photo shown beside the Scope of work list.' }),
+    defineField({ name: 'briefImage', title: 'Brief image', type: 'imageWithAlt', description: 'Photo shown beside The Brief.' }),
     defineField({ name: 'galleryEyebrow', type: 'string' }),
     defineField({ name: 'galleryHeading', type: 'string' }),
     defineField({ name: 'galleryText', type: 'text', rows: 2 }),

@@ -30,7 +30,8 @@ const { eyebrow, headline, sub, image, primaryCtaLabel, primaryCtaHref, secondar
 const meta = [
   location ? { icon: 'map-pin' as const, text: location } : null,
   category ? { icon: 'check' as const, text: category } : null,
-  completed ? { icon: 'clock' as const, text: `Completed ${completed}` } : null,
+  // Editors may type "2024" or "Completed 2024" — never show the word twice.
+  completed ? { icon: 'clock' as const, text: `Completed ${completed.replace(/^\s*completed\s*/i, '')}` } : null,
 ].filter((m): m is NonNullable<typeof m> => m !== null);
 const pills = [
   location ? { icon: 'map-pin' as const, text: location, strong: null } : null,
@@ -100,7 +101,8 @@ const pills = [
     position: relative;
     isolation: isolate;
     display: flex;
-    align-items: flex-end;
+    /* Figma: copy near the top, the three pills pinned to the bottom of the photo. */
+    align-items: stretch;
     min-height: min(100svh, 54rem);
     color: var(--white);
     background: var(--green-950);
@@ -129,9 +131,15 @@ const pills = [
 
   .phero__inner {
     display: grid;
+    grid-template-rows: auto 1fr;
+    align-content: start;
     gap: var(--space-10);
     width: 100%;
-    padding-block: var(--space-16) var(--space-10);
+    padding-block: clamp(var(--space-10), 7vw, var(--space-16)) var(--space-10);
+  }
+
+  .phero__inner > .phero__pills {
+    align-self: end;
   }
 
   .phero__copy {

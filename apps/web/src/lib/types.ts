@@ -23,6 +23,9 @@ export type Step = NonNullable<Home['steps']>[number];
 export type Testimonial = NonNullable<Home['testimonials']>[number];
 export type FaqItem = NonNullable<Home['faqs']>[number];
 export type PortableTextBlocks = NonNullable<FaqItem['answer']>;
-export type IncludedItem = NonNullable<ServiceDetail['includedItems']>[number];
+// Service items carry an optional per-item photo; project scope items reuse the shape without one.
+export type IncludedItem = Omit<NonNullable<ServiceDetail['includedItems']>[number], 'image'> & {
+  image?: NonNullable<ServiceDetail['includedItems']>[number]['image'];
+};
 export type Stat = NonNullable<ProjectDetail['stats']>[number];
 export type ProjectSummary = PROJECTS_QUERY_RESULT[number];

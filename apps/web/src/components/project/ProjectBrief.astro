@@ -1,33 +1,45 @@
 ---
-/** Figma: Case Study › "The Brief". Eyebrow, heading and the brief rich text in a readable column. */
+/** Figma: Case Study › "The Brief". Rounded photo left; eyebrow, heading and brief text right. */
 import Section from '../Section.astro';
 import PortableText from '../PortableText.astro';
-import type { PortableTextBlocks } from '../../lib/types';
+import Img from '../Img.astro';
+import type { ImageWithAlt, PortableTextBlocks } from '../../lib/types';
 
 interface Props {
   brief: PortableTextBlocks | null | undefined;
   id?: string;
   eyebrow?: string | null;
   heading?: string | null;
+  image?: ImageWithAlt | null;
 }
 
-const { brief, id = 'brief', eyebrow, heading } = Astro.props;
+const { brief, id = 'brief', eyebrow, heading, image } = Astro.props;
 const headingId = `${id}-title`;
+const hasImage = Boolean(image?.asset);
 ---
 
 <Section when={brief} id={id} tone="cream" labelledby={heading ? headingId : undefined}>
-  <div class="container brief">
+  <div class:list={['container', 'brief', { 'brief--media': hasImage }]}>
     {
-      heading && (
-        <header class="section-head brief__head">
-          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-          <h2 id={headingId} class="section-title">
-            {heading}
-          </h2>
-        </header>
+      hasImage && (
+        <div class="brief__photo">
+          <Img image={image} sizes="(min-width: 1024px) 40vw, 100vw" width={475} height={338} />
+        </div>
       )
     }
-    <PortableText value={brief} class="prose brief__body" />
+    <div class="brief__copy">
+      {
+        heading && (
+          <header class="section-head brief__head">
+            {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+            <h2 id={headingId} class="section-title">
+              {heading}
+            </h2>
+          </header>
+        )
+      }
+      <PortableText value={brief} class="prose brief__body" />
+    </div>
   </div>
 </Section>
 
@@ -35,10 +47,35 @@ const headingId = `${id}-title`;
   .brief {
     display: grid;
     gap: var(--space-8);
+    align-items: center;
+  }
+
+  .brief__copy {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .brief__photo {
+    aspect-ratio: 475 / 338;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .brief__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   @media (min-width: 1024px) {
-    .brief {
+    /* Figma: photo ≈ 44% / copy ≈ 56%, generous gap. */
+    .brief--media {
+      grid-template-columns: minmax(0, 11fr) minmax(0, 12fr);
+      gap: var(--space-12);
+    }
+
+    .brief:not(.brief--media) .brief__copy {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
       gap: var(--space-16);
     }

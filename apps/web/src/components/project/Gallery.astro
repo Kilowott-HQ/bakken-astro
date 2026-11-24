@@ -20,6 +20,8 @@ interface Props {
 const { id = 'gallery', eyebrow, heading, text, fallbackSrc } = Astro.props;
 const images = compact(Astro.props.images).filter((i) => i.asset || fallbackSrc);
 const headingId = `${id}-title`;
+// Figma: 7 photos form a mosaic (big · wide · tall · four small). Fewer photos fall back to an even grid.
+const bento = images.length >= 7;
 ---
 
 <Section when={images} id={id} tone="light" labelledby={heading ? headingId : undefined}>
@@ -35,7 +37,7 @@ const headingId = `${id}-title`;
         </header>
       )
     }
-    <ul class="gallery__grid" role="list">
+    <ul class:list={["gallery__grid", { "gallery__grid--bento": bento }]} role="list">
       {
         images.map((img) => (
           <li class="media gallery__item">
@@ -88,5 +90,25 @@ const headingId = `${id}-title`;
     .gallery__grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+
+    .gallery__grid--bento {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: repeat(3, clamp(7.5rem, 10vw, 9.5rem));
+    }
+
+    .gallery__grid--bento .gallery__item {
+      aspect-ratio: auto;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* 1 big (2×2) · 2 wide (2×1) · 3 tall (1×2) · 4 small · 5–7 small */
+    .gallery__grid--bento .gallery__item:nth-child(1) { grid-area: 1 / 1 / 3 / 3; }
+    .gallery__grid--bento .gallery__item:nth-child(2) { grid-area: 1 / 3 / 2 / 5; }
+    .gallery__grid--bento .gallery__item:nth-child(3) { grid-area: 2 / 3 / 4 / 4; }
+    .gallery__grid--bento .gallery__item:nth-child(4) { grid-area: 2 / 4 / 3 / 5; }
+    .gallery__grid--bento .gallery__item:nth-child(5) { grid-area: 3 / 1 / 4 / 2; }
+    .gallery__grid--bento .gallery__item:nth-child(6) { grid-area: 3 / 2 / 4 / 3; }
+    .gallery__grid--bento .gallery__item:nth-child(7) { grid-area: 3 / 4 / 4 / 5; }
+    .gallery__grid--bento .gallery__item:nth-child(n + 8) { display: none; }
   }
 </style>
