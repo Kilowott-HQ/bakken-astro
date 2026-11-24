@@ -100,7 +100,7 @@ const faqBadges = compact(home?.faqBadges).map((label, i) => ({ _key: `fb${i}`, 
     fallbackSrc={whyFallback}
   />
   <BadgeStrip items={home?.badgeStrip} />
-  <ServiceArea towns={settings?.serviceAreaTowns} eyebrow={home?.serviceAreaEyebrow ?? null} heading={home?.serviceAreaHeading} text={home?.serviceAreaText} />
+  <ServiceArea towns={settings?.serviceAreaTowns} eyebrow={home?.serviceAreaEyebrow ?? null} image={settings?.serviceAreaImage} heading={home?.serviceAreaHeading} text={home?.serviceAreaText} />
   <Faq faqs={home?.faqs} eyebrow={home?.faqEyebrow ?? null} heading={home?.faqHeading ?? null} phone={settings?.phone} badges={faqBadges} />
   <Contact
     heading={home?.contactHeading}

@@ -804,6 +804,22 @@ export type SETTINGS_QUERY_RESULT = {
       } | null;
     } | null;
   }> | null;
+  serviceAreaImage: {
+    alt: string | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    asset: {
+      _id: string;
+      url: string | null;
+      metadata: {
+        lqip: string | null;
+        dimensions: {
+          width: number | null;
+          height: number | null;
+        } | null;
+      } | null;
+    } | null;
+  } | null;
   serviceAreaTowns: Array<string> | null;
   ctaLabels: {
     quote: string | null;

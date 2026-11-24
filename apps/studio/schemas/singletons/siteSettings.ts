@@ -37,6 +37,7 @@ export const siteSettings = defineType({
     }),
     defineField({ name: 'trustBadges', type: 'array', of: [defineArrayMember({ type: 'badge' })] }),
     defineField({ name: 'certificationLogos', title: 'Certification and membership logos', type: 'array', of: [defineArrayMember({ type: 'imageWithAlt' })] }),
+    defineField({ name: 'serviceAreaImage', title: 'Service area map image', type: 'imageWithAlt' }),
     defineField({ name: 'serviceAreaTowns', type: 'array', of: [defineArrayMember({ type: 'string' })] }),
     defineField({
       name: 'socialLinks',

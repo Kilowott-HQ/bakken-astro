@@ -1,13 +1,16 @@
 ---
 /** Figma: Homepage › property types (961:21374). Three cards: residential, commercial, strata. */
 import Section from '../Section.astro';
+import Img from '../Img.astro';
 import { compact } from '../../lib/content';
+import type { ImageWithAlt } from '../../lib/types';
 
 interface Item {
   _key?: string;
   eyebrow?: string | null;
   title: string | null;
   text: string | null;
+  image?: ImageWithAlt | null;
 }
 
 interface Props {
@@ -38,9 +41,16 @@ const headingId = `${id}-title`;
       {
         items.map((i) => (
           <li class="aud__card">
+            {i.image?.asset && (
+              <div class="aud__photo media">
+                <Img image={i.image} sizes="(min-width: 1280px) 400px, (min-width: 768px) 30vw, 92vw" width={800} height={600} />
+              </div>
+            )}
+            <div class="aud__body">
             {i.eyebrow && <p class="eyebrow">{i.eyebrow}</p>}
             <h3>{i.title}</h3>
             {i.text && <p>{i.text}</p>}
+            </div>
           </li>
         ))
       }
@@ -65,10 +75,22 @@ const headingId = `${id}-title`;
     display: grid;
     align-content: start;
     gap: var(--space-3);
-    padding: var(--space-6);
+    overflow: hidden;
+    padding: 0;
     border: 1px solid var(--line);
     border-radius: var(--radius-xl);
     background: var(--white);
+  }
+
+  .aud__photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .aud__body {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding: var(--space-6);
   }
 
   .aud__card h3 {

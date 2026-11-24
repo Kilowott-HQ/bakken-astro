@@ -41,6 +41,7 @@ export const homePage = defineType({
             defineField({ name: 'eyebrow', type: 'string', description: 'Small label, e.g. RESIDENTIAL' }),
             defineField({ name: 'title', type: 'string', validation: (Rule) => Rule.required() }),
             defineField({ name: 'text', type: 'text', rows: 3 }),
+            defineField({ name: 'image', type: 'imageWithAlt', description: 'Card photo' }),
           ],
           preview: { select: { title: 'title', subtitle: 'eyebrow' } },
         }),

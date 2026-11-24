@@ -1,7 +1,9 @@
 ---
 /** Figma: Homepage › "Section" service area (961:21655). Towns render as pills over a soft map wash. */
 import Section from './Section.astro';
+import Img from './Img.astro';
 import { compact } from '../lib/content';
+import type { ImageWithAlt } from '../lib/types';
 
 interface Props {
   towns: ReadonlyArray<string | null> | null | undefined;
@@ -9,15 +11,17 @@ interface Props {
   eyebrow?: string | null;
   heading?: string | null;
   text?: string | null;
+  image?: ImageWithAlt | null;
 }
 
-const { id = 'service-area', eyebrow, heading, text } = Astro.props;
+const { id = 'service-area', eyebrow, heading, text, image } = Astro.props;
 const towns = compact(Astro.props.towns).filter(Boolean);
 const headingId = `${id}-title`;
 ---
 
 <Section when={towns} id={id} tone="cream" labelledby={heading ? headingId : undefined} class="area">
   <div class="area__wash">
+    {image?.asset && <Img class="area__map" image={image} alt="" sizes="100vw" width={1440} height={700} />}
     <div class="container area__inner">
       {
         heading && (
@@ -55,6 +59,16 @@ const headingId = `${id}-title`;
       radial-gradient(30% 35% at 88% 75%, var(--green-50), transparent 70%),
       repeating-linear-gradient(-28deg, transparent 0 46px, var(--line-soft) 46px 48px);
     opacity: 0.9;
+  }
+
+  .area__map {
+    position: absolute;
+    inset: calc(-1 * var(--section-space)) 0;
+    z-index: -1;
+    width: 100%;
+    height: calc(100% + 2 * var(--section-space));
+    object-fit: cover;
+    opacity: 0.35;
   }
 
   .area__inner {

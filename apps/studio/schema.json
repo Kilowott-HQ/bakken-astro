@@ -953,6 +953,14 @@
                 },
                 "optional": true
               },
+              "image": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "inline",
+                  "name": "imageWithAlt"
+                },
+                "optional": true
+              },
               "_type": {
                 "type": "objectAttribute",
                 "value": {
@@ -1659,6 +1667,14 @@
               "name": "imageWithAlt"
             }
           }
+        },
+        "optional": true
+      },
+      "serviceAreaImage": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "inline",
+          "name": "imageWithAlt"
         },
         "optional": true
       },

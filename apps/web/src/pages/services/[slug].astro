@@ -92,7 +92,7 @@ const heroPoints = [...compact(service.heroTrustPoints), ...compact(service.hero
     text={service.exploreText}
     fallbackSrc={lawn}
   />
-  <ServiceArea towns={settings?.serviceAreaTowns} eyebrow={service.areaEyebrow} heading={service.areaHeading} text={service.areaText} />
+  <ServiceArea towns={settings?.serviceAreaTowns} eyebrow={service.areaEyebrow} image={settings?.serviceAreaImage} heading={service.areaHeading} text={service.areaText} />
   <ProjectsGrid
     projects={service.relatedProjects}
     eyebrow={service.projectsEyebrow}
