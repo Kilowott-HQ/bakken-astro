@@ -19,6 +19,10 @@ interface Props {
   /** Site rating; the stars show only when verified. */
   rating?: Rating;
   trustPoints?: ReadonlyArray<string | null> | null;
+  /** Figma (Our Work): points after the first three render as outlined pills pinned to the bottom. */
+  pillsAfter?: number;
+  /** "pill" (homepage booking banner) or "label" (green caps, e.g. Our Work). */
+  eyebrowStyle?: "pill" | "label";
   /** Local image when the content has no Sanity asset (fixtures / dev). */
   fallbackSrc?: string;
 }
@@ -35,12 +39,17 @@ const {
   phone,
   rating,
   trustPoints,
+  pillsAfter,
+  eyebrowStyle = "pill",
   fallbackSrc,
 } = Astro.props;
 
 const callHref = secondaryCtaHref || (phone ? telHref(phone) : null);
 const showStars = Boolean(rating?.verified && typeof rating.value === 'number');
-const POINTS = compact(trustPoints).filter(Boolean);
+const ALL_POINTS = compact(trustPoints).filter(Boolean);
+const POINTS = pillsAfter ? ALL_POINTS.slice(0, pillsAfter) : ALL_POINTS;
+const PILLS = pillsAfter ? ALL_POINTS.slice(pillsAfter, pillsAfter + 3) : [];
+const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
 ---
 
 <section id="hero" class="hero" aria-labelledby="hero-title">
@@ -49,7 +58,7 @@ const POINTS = compact(trustPoints).filter(Boolean);
   </div>
   <div class="container hero__inner">
     <div class="hero__copy">
-      {eyebrow && <p class="hero__eyebrow">{eyebrow}</p>}
+      {eyebrow && <p class:list={[eyebrowStyle === "label" ? "eyebrow hero__label" : "hero__eyebrow"]}>{eyebrow}</p>}
       <h1 id="hero-title">{headline}</h1>
       {sub && <p class="hero__sub">{sub}</p>}
     </div>
@@ -64,7 +73,7 @@ const POINTS = compact(trustPoints).filter(Boolean);
       {
         secondaryCtaLabel && callHref && (
           <a class="btn btn--outline-light" href={callHref}>
-            <Icon name="phone" size={16} /> {secondaryCtaLabel}
+            {callHref.startsWith("tel:") && <Icon name="phone" size={16} />} {secondaryCtaLabel}
           </a>
         )
       }
@@ -81,6 +90,18 @@ const POINTS = compact(trustPoints).filter(Boolean);
         ))
       }
     </ul>}
+    {
+      PILLS.length > 0 && (
+        <ul class="hero__pills" role="list">
+          {PILLS.map((p, i) => (
+            <li>
+              <Icon name={PILL_ICONS[i] ?? 'check'} size={16} />
+              <span>{p}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
   </div>
 </section>
 
@@ -130,6 +151,28 @@ const POINTS = compact(trustPoints).filter(Boolean);
     gap: var(--space-2);
   }
 
+  .hero__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin: var(--space-10) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero__pills li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--on-dark-faint);
+    border-radius: var(--radius-pill);
+    background: var(--on-dark-line);
+    font-family: var(--font-ui);
+    font-size: var(--fs-trust);
+    font-weight: 600;
+  }
+
   @media (max-width: 767.98px) {
     /* On phones the copy fills the frame; a fuller scrim keeps text legible. */
     .hero__media::after {
@@ -151,6 +194,10 @@ const POINTS = compact(trustPoints).filter(Boolean);
     font-family: var(--font-ui);
     font-size: var(--fs-ui);
     background: var(--on-dark-line);
+  }
+
+  .hero__label {
+    color: var(--mint);
   }
 
   .hero h1 {
