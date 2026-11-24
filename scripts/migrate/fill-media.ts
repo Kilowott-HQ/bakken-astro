@@ -166,4 +166,22 @@ if (!(await client.fetch(`count(*[_id=='project-willow-creek-retreat'][0].galler
   await client.patch('project-willow-creek-retreat').set({ gallery }).commit();
   log('set willow gallery');
 }
+// 5. stock photos (Pexels licence; credits in seed-data/stock-credits.json) replace audience cards + testimonial thumbnails
+const PX = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1600`;
+if (!dryRun) {
+  const stockAud = [
+    [PX(15369780), 'Two-storey family home with a green lawn, driveway and evergreen trees in the Pacific Northwest'],
+    [PX(37024421), 'Low-rise retail plaza with covered storefronts and parking at dusk'],
+    [PX(10486073), 'Row of modern townhouses with garages and landscaped strips'],
+  ] as const;
+  const hp = await client.getDocument<{ audiences?: Array<{ _key: string }> }>('homePage');
+  for (const [i, a] of (hp?.audiences ?? []).entries()) if (stockAud[i]) await client.patch('homePage').set({ [`audiences[_key=="${a._key}"].image`]: await img(stockAud[i][0], stockAud[i][1]) }).commit();
+  const stockThumbs: Array<[string, string, string]> = [
+    ['testimonial-b6b58ab5', PX(29393323), 'Neatly mowed lawn with crisp diagonal stripes'],
+    ['testimonial-faabc6ea', PX(14007005), 'Tidy garden beds with young plants and protective covers'],
+    ['testimonial-5bd40994', PX(35538180), 'Cleared walking path through a snowy park'],
+  ];
+  for (const [id, u, a] of stockThumbs) await client.patch(id).set({ videoThumbnail: await img(u, a) }).commit();
+  log('stock photos set');
+}
 console.log(`done dataset=${dataset}`);
