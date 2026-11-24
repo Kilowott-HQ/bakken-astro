@@ -16,7 +16,7 @@ interface Props {
   tone?: Tone;
 }
 
-const { id = 'faq', eyebrow = 'Questions', heading = 'Answered before you ask.', phone, tone = 'light' } = Astro.props;
+const { id = 'faq', eyebrow, heading, phone, tone = 'light' } = Astro.props;
 const faqs = compact(Astro.props.faqs).filter((f) => f.question);
 const badges = compact(Astro.props.badges)
   .filter((b) => b.label)
@@ -25,12 +25,12 @@ const BADGE_ICONS: IconName[] = ['shield', 'award', 'clock', 'check'];
 const headingId = `${id}-title`;
 ---
 
-<Section when={faqs} id={id} tone={tone} labelledby={headingId} class="faq">
+<Section when={faqs} id={id} tone={tone} labelledby={heading ? headingId : undefined} class="faq">
   <div class="container faq__grid">
     <div class="faq__aside">
       <header class="section-head">
         {eyebrow && <p class="eyebrow faq__eyebrow">{eyebrow}</p>}
-        <h2 id={headingId} class="section-title">{heading}</h2>
+        {heading && <h2 id={headingId} class="section-title">{heading}</h2>}
         {
           phone && (
             <p class="section-lead faq__call">

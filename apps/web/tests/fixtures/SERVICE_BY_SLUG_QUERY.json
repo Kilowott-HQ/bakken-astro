@@ -1,0 +1,1402 @@
+{
+  "weekly-maintenance": {
+    "heroTrustPoints": [
+      "4.7 Google Rating",
+      "20+ years of happy customers",
+      "Fully licensed & insured"
+    ],
+    "heroNotes": [
+      "Packages starting as low as $300/month",
+      "Satisfaction guaranteed"
+    ],
+    "includedEyebrow": "What's Included",
+    "includedText": "Your exact service plan depends on your property’s needs and the agreed scope of work.",
+    "stepsEyebrow": "How It Came Together",
+    "testimonialsEyebrow": "Client Stories",
+    "testimonialsHeading": "Trusted by homeowners and property managers alike.",
+    "faqEyebrow": "Questions",
+    "faqHeading": "Answered before you ask.",
+    "exploreEyebrow": "What We Do",
+    "exploreHeading": "Explore our services",
+    "exploreText": "One team for every season, from lawns to snow removal.",
+    "areaEyebrow": "Service Area",
+    "areaHeading": "Do we cover your neighbourhood?",
+    "areaText": "We provide regular maintenance across Chilliwack and the wider Fraser Valley. If you’re nearby but don’t see your town listed, get in touch — we’re often able to help.",
+    "projectsEyebrow": "Other projects",
+    "ctaEyebrow": "Let’s talk",
+    "ctaNote": "Packages starting as low as $300/month",
+    "seo": null,
+    "hero": {
+      "alt": "A crew finishing a freshly mown lawn",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "testimonials": [
+      {
+        "_id": "t1",
+        "quote": "The team at Bakken Landscape has maintained my property for over 2 years now and I am very happy with their work.",
+        "attribution": "Jordan Avery",
+        "locationOrType": "Landscape Design",
+        "rating": 4.8,
+        "verified": true,
+        "videoUrl": null,
+        "videoThumbnail": null
+      },
+      {
+        "_id": "t2",
+        "quote": "Very knowledgeable and patient with customer needs and queries. Nothing but quality work and reasonable pricing.",
+        "attribution": "Priya Natarajan",
+        "locationOrType": "Backyard Renovation",
+        "rating": 5,
+        "verified": true,
+        "videoUrl": null,
+        "videoThumbnail": null
+      },
+      {
+        "_id": "t3",
+        "quote": "We manage 12 properties — Bakken is the only crew we call. Reliable, thorough, always sharp.",
+        "attribution": "Sam Whitfield",
+        "locationOrType": "Commercial Property",
+        "rating": 4.5,
+        "verified": true,
+        "videoUrl": null,
+        "videoThumbnail": null
+      }
+    ],
+    "_id": "service-weekly-maintenance",
+    "title": "Weekly Maintenance",
+    "slug": "weekly-maintenance",
+    "order": 1,
+    "eyebrow": "Routine Care",
+    "shortDescription": "Weekly mowing, edging, and trimming through the growing season.",
+    "heroAlt": "A crew finishing a freshly mown lawn",
+    "heroText": "Keep your outdoor spaces pristine year round with our regular landscape care, including mowing, trimming, fertilizing, weed control, garden and hedge maintenance, patch repairs, leaf clearing, irrigation checks, and upkeep of sports fields, patios, and fences.",
+    "includedHeading": "Complete care for your outdoor spaces.",
+    "includedItems": [
+      {
+        "_key": "i0",
+        "title": "Mowing",
+        "text": "Regular mowing for a clean, even lawn, kept at the right height all season.",
+        "icon": null
+      },
+      {
+        "_key": "i1",
+        "title": "Edging",
+        "text": "Crisp edges along beds, paths and driveways for a sharp, finished look.",
+        "icon": null
+      },
+      {
+        "_key": "i2",
+        "title": "Trimming",
+        "text": "Careful string trimming around fences, trees and tight spots the mower can’t reach.",
+        "icon": null
+      },
+      {
+        "_key": "i3",
+        "title": "Fertilisation",
+        "text": "Seasonal feeding programs that build thick, healthy, green turf.",
+        "icon": null
+      },
+      {
+        "_key": "i4",
+        "title": "Weed control",
+        "text": "Targeted treatments that keep weeds out of lawns and garden beds.",
+        "icon": null
+      },
+      {
+        "_key": "i5",
+        "title": "Bare patch repair",
+        "text": "Seeding and soil repair to fill thin or bare areas and restore even coverage.",
+        "icon": null
+      },
+      {
+        "_key": "i6",
+        "title": "Garden bed upkeep",
+        "text": "Weeding, mulching and tidying so beds stay healthy and well defined.",
+        "icon": null
+      },
+      {
+        "_key": "i7",
+        "title": "Hedge and shrub pruning",
+        "text": "Shaping and pruning at the right time of year for tidy, healthy growth.",
+        "icon": null
+      },
+      {
+        "_key": "i8",
+        "title": "Leaf blowing",
+        "text": "Fast clearing of leaves and debris from lawns, beds and hard surfaces.",
+        "icon": null
+      },
+      {
+        "_key": "i9",
+        "title": "Irrigation checks",
+        "text": "Routine inspections of heads, lines and timers to keep watering efficient.",
+        "icon": null
+      },
+      {
+        "_key": "i10",
+        "title": "Sports turf upkeep",
+        "text": "Line marking, mowing and surface care for fields that stay safe and playable.",
+        "icon": null
+      },
+      {
+        "_key": "i11",
+        "title": "Hardscape upkeep",
+        "text": "Cleaning and touch-ups for patios, walkways and retaining walls.",
+        "icon": null
+      },
+      {
+        "_key": "i12",
+        "title": "Fence upkeep",
+        "text": "Inspection, cleaning and minor repairs to keep fences sturdy and presentable.",
+        "icon": null
+      }
+    ],
+    "stepsHeading": "From first walkthrough to a standing schedule.",
+    "stepsText": "Maintenance moves a little differently than a one-time build — here’s the rhythm.",
+    "steps": [
+      {
+        "_key": "s0",
+        "title": "Property Walkthrough",
+        "duration": null,
+        "text": "We assess your lawn’s condition, soil, and any problem areas before proposing a plan."
+      },
+      {
+        "_key": "s1",
+        "title": "Custom Care Plan",
+        "duration": null,
+        "text": "A visit schedule and seasonal treatment plan built around your property and budget."
+      },
+      {
+        "_key": "s2",
+        "title": "Scheduled Visits",
+        "duration": null,
+        "text": "Our crew arrives on the same rotation every time, no guessing when we’ll show up."
+      },
+      {
+        "_key": "s3",
+        "title": "Seasonal Adjustments",
+        "duration": null,
+        "text": "Mowing height, feeding, and clean-up adjust automatically with seasons."
+      }
+    ],
+    "faqs": [
+      {
+        "_id": "f1",
+        "question": "How fast can I get an estimate?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "kdv38",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "szsu9",
+                "text": "Within 24 hours of our first visit of the area",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      },
+      {
+        "_id": "f2",
+        "question": "Are you licensed and insured?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "kqibu",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "s2sv9",
+                "text": "Yes. Certificates are available on request.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      },
+      {
+        "_id": "f3",
+        "question": "Do you offer warranties?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "k1xrm",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "sa9qz",
+                "text": "Installations carry a workmanship warranty; details come with your quote.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      },
+      {
+        "_id": "f4",
+        "question": "Do you handle both residential and commercial?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "k0kv5",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "s1pt3",
+                "text": "Both — from single homes to multi-site commercial grounds.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      },
+      {
+        "_id": "f-svc",
+        "question": "Can I pause weekly visits in winter?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "fa",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "fas",
+                "text": "Yes. Weekly mowing pauses when the grass stops growing, and we can move you onto a seasonal cleanup or snow plan.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      },
+      {
+        "_id": "f6",
+        "question": "How is pricing structured?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "kl6kz",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "sgpcv",
+                "text": "Maintenance is a fixed weekly or monthly price; projects are quoted per scope.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      }
+    ],
+    "projectsHeading": "Explore our maintenance projects",
+    "projectsText": "Discover more of our case studies and see how we’ve transformed lawns with reliable maintenance, seasonal care, and healthy growth.",
+    "relatedProjects": [
+      {
+        "_id": "p-sardis",
+        "title": "Sardis Strata Grounds Program",
+        "slug": "sardis-strata-grounds-program",
+        "summary": "Weekly mowing, seasonal colour rotations, and bed care keeping a 140-unit strata looking sharp.",
+        "category": {
+          "title": "Maintenance",
+          "slug": "maintenance"
+        },
+        "location": "Sardis, Chilliwack",
+        "duration": "Ongoing",
+        "heroImage": {
+          "alt": "Sardis Strata Grounds Program",
+          "crop": null,
+          "hotspot": null,
+          "asset": null
+        }
+      },
+      {
+        "_id": "p-fraser",
+        "title": "Fraser Valley Commercial Grounds",
+        "slug": "fraser-valley-commercial-grounds",
+        "summary": "Complete grounds upkeep for commercial property, including landscaping and access routes.",
+        "category": {
+          "title": "Facility Mgmt",
+          "slug": "facility-mgmt"
+        },
+        "location": "Chilliwack, BC",
+        "duration": "Year-round",
+        "heroImage": {
+          "alt": "Fraser Valley Commercial Grounds",
+          "crop": null,
+          "hotspot": null,
+          "asset": null
+        }
+      },
+      {
+        "_id": "p-yarrow",
+        "title": "Yarrow Community Field Renewal",
+        "slug": "yarrow-community-field-renewal",
+        "summary": "A worn-out rec field rebuilt with all-weather synthetic turf and fresh line markings.",
+        "category": {
+          "title": "Sports Turf",
+          "slug": "sports-turf"
+        },
+        "location": "Yarrow, BC",
+        "duration": "Municipal",
+        "heroImage": {
+          "alt": "Yarrow Community Field Renewal",
+          "crop": null,
+          "hotspot": null,
+          "asset": null
+        }
+      }
+    ],
+    "ctaHeading": "Ready to give your lawn the care it deserves?",
+    "ctaText": "Tell us about your property and lawn care needs. Get in touch with Bakken Landscape to discuss the right approach for your outdoor space."
+  },
+  "seasonal-cleanups": {
+    "heroTrustPoints": [
+      "4.7 Google Rating",
+      "20+ years of happy customers",
+      "Fully licensed & insured"
+    ],
+    "heroNotes": [
+      "Packages starting as low as $300/month",
+      "Satisfaction guaranteed"
+    ],
+    "includedEyebrow": "What's Included",
+    "includedText": "Your exact service plan depends on your property’s needs and the agreed scope of work.",
+    "stepsEyebrow": "How It Came Together",
+    "testimonialsEyebrow": "Client Stories",
+    "testimonialsHeading": "Trusted by homeowners and property managers alike.",
+    "faqEyebrow": "Questions",
+    "faqHeading": "Answered before you ask.",
+    "exploreEyebrow": "What We Do",
+    "exploreHeading": "Explore our services",
+    "exploreText": "One team for every season, from lawns to snow removal.",
+    "areaEyebrow": "Service Area",
+    "areaHeading": "Do we cover your neighbourhood?",
+    "areaText": "We provide regular maintenance across Chilliwack and the wider Fraser Valley. If you’re nearby but don’t see your town listed, get in touch — we’re often able to help.",
+    "projectsEyebrow": "Other projects",
+    "ctaEyebrow": "Let’s talk",
+    "ctaNote": "Packages starting as low as $300/month",
+    "seo": null,
+    "hero": {
+      "alt": "Autumn leaves raked from a lawn",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "testimonials": [
+      {
+        "_id": "t1",
+        "quote": "The team at Bakken Landscape has maintained my property for over 2 years now and I am very happy with their work.",
+        "attribution": "Jordan Avery",
+        "locationOrType": "Landscape Design",
+        "rating": 4.8,
+        "verified": true,
+        "videoUrl": null,
+        "videoThumbnail": null
+      },
+      {
+        "_id": "t2",
+        "quote": "Very knowledgeable and patient with customer needs and queries. Nothing but quality work and reasonable pricing.",
+        "attribution": "Priya Natarajan",
+        "locationOrType": "Backyard Renovation",
+        "rating": 5,
+        "verified": true,
+        "videoUrl": null,
+        "videoThumbnail": null
+      },
+      {
+        "_id": "t3",
+        "quote": "We manage 12 properties — Bakken is the only crew we call. Reliable, thorough, always sharp.",
+        "attribution": "Sam Whitfield",
+        "locationOrType": "Commercial Property",
+        "rating": 4.5,
+        "verified": true,
+        "videoUrl": null,
+        "videoThumbnail": null
+      }
+    ],
+    "_id": "service-seasonal-cleanups",
+    "title": "Seasonal Cleanups",
+    "slug": "seasonal-cleanups",
+    "order": 2,
+    "eyebrow": "Seasonal Care",
+    "shortDescription": "Spring and fall cleanups that reset beds, lawns and hard surfaces.",
+    "heroAlt": "Autumn leaves raked from a lawn",
+    "heroText": "Get your property ready for every season with spring and fall cleanups, leaf and debris removal, bed cleanup, mulching, pruning, aeration, dethatching, overseeding and gutter cleaning.",
+    "includedHeading": "Everything your yard needs, season by season.",
+    "includedItems": [
+      {
+        "_key": "i0",
+        "title": "Spring cleanup",
+        "text": "Clearing winter debris and refreshing lawns and beds for the new growing season.",
+        "icon": null
+      },
+      {
+        "_key": "i1",
+        "title": "Fall cleanup",
+        "text": "Getting your property tidy and protected before winter sets in.",
+        "icon": null
+      },
+      {
+        "_key": "i2",
+        "title": "Leaf and debris removal",
+        "text": "Thorough removal of leaves, branches and debris from lawns, beds and hard surfaces.",
+        "icon": null
+      },
+      {
+        "_key": "i3",
+        "title": "Bed cleanup",
+        "text": "Weeding, edging and clearing beds so plantings are ready to grow.",
+        "icon": null
+      },
+      {
+        "_key": "i4",
+        "title": "Mulching",
+        "text": "Fresh mulch that suppresses weeds, holds moisture and sharpens bed lines.",
+        "icon": null
+      },
+      {
+        "_key": "i5",
+        "title": "Pruning",
+        "text": "Timely pruning of shrubs and small trees for healthy, well-shaped growth.",
+        "icon": null
+      },
+      {
+        "_key": "i6",
+        "title": "Aeration",
+        "text": "Core aeration to relieve compaction and help roots take in water and nutrients.",
+        "icon": null
+      },
+      {
+        "_key": "i7",
+        "title": "Dethatching",
+        "text": "Removing built-up thatch so the lawn can breathe and grow thicker.",
+        "icon": null
+      },
+      {
+        "_key": "i8",
+        "title": "Overseeding",
+        "text": "New seed over existing turf to fill thin areas and thicken the lawn.",
+        "icon": null
+      },
+      {
+        "_key": "i9",
+        "title": "Gutter cleaning",
+        "text": "Clearing gutters and downspouts so water drains away from your home.",
+        "icon": null
+      }
+    ],
+    "stepsHeading": "From first walkthrough to a season-ready property.",
+    "stepsText": "Seasonal work follows the calendar. Here’s how each clean-up comes together.",
+    "steps": [
+      {
+        "_key": "s0",
+        "title": "Property Walkthrough",
+        "duration": null,
+        "text": "We walk the property with you to note beds, lawns, trees and gutters, and agree the scope for the season."
+      },
+      {
+        "_key": "s1",
+        "title": "Seasonal Plan",
+        "duration": null,
+        "text": "A clear checklist and booking window for your spring and fall visits, with pricing up front."
+      },
+      {
+        "_key": "s2",
+        "title": "Clean-Up Day",
+        "duration": null,
+        "text": "Our crew arrives on the agreed day and handles debris, beds, mulching, pruning and lawn work in one visit."
+      },
+      {
+        "_key": "s3",
+        "title": "Final Check",
+        "duration": null,
+        "text": "We walk the finished job with you and haul away everything, so the property is ready for the season."
+      }
+    ],
+    "faqs": [
+      {
+        "_id": "f1",
+        "question": "How fast can I get an estimate?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "kdv38",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "szsu9",
+                "text": "Within 24 hours of our first visit of the area",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      },
+      {
+        "_id": "f2",
+        "question": "Are you licensed and insured?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "kqibu",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "s2sv9",
+                "text": "Yes. Certificates are available on request.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      },
+      {
+        "_id": "f3",
+        "question": "Do you offer warranties?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "k1xrm",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "sa9qz",
+                "text": "Installations carry a workmanship warranty; details come with your quote.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      },
+      {
+        "_id": "f4",
+        "question": "Do you handle both residential and commercial?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "k0kv5",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "s1pt3",
+                "text": "Both — from single homes to multi-site commercial grounds.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      },
+      {
+        "_id": "f-svc",
+        "question": "When should I book my spring and fall cleanups?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "fa",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "fas",
+                "text": "Spring bookings open in March and fall bookings in September. Booking early gets you the first choice of dates.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      },
+      {
+        "_id": "f6",
+        "question": "How is pricing structured?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "kl6kz",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "sgpcv",
+                "text": "Maintenance is a fixed weekly or monthly price; projects are quoted per scope.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      }
+    ],
+    "projectsHeading": "Explore our seasonal cleanup projects",
+    "projectsText": "See how we’ve refreshed properties through spring and fall with thorough, well-timed cleanups.",
+    "relatedProjects": [
+      {
+        "_id": "p-willow",
+        "title": "Willow Creek Retreat: A Year of Maintenance",
+        "slug": "willow-creek-retreat",
+        "summary": "A new Chilliwack backyard kept looking like the day it was finished through a 12-month care plan.",
+        "category": {
+          "title": "Maintenance",
+          "slug": "maintenance"
+        },
+        "location": "Chilliwack, BC",
+        "duration": "12 months",
+        "heroImage": {
+          "alt": "Willow Creek Retreat: A Year of Maintenance",
+          "crop": null,
+          "hotspot": null,
+          "asset": null
+        }
+      },
+      {
+        "_id": "p-cultus",
+        "title": "Cultus Lake Patio & Fire Pit",
+        "slug": "cultus-lake-patio-fire-pit",
+        "summary": "A herringbone paver patio, seat wall, and gas fire pit built for year-round lake-house entertaining.",
+        "category": {
+          "title": "Hardscapes",
+          "slug": "hardscapes"
+        },
+        "location": "Cultus Lake, BC",
+        "duration": "3-wk build",
+        "heroImage": {
+          "alt": "Cultus Lake Patio & Fire Pit",
+          "crop": null,
+          "hotspot": null,
+          "asset": null
+        }
+      },
+      {
+        "_id": "p-rosedale",
+        "title": "Rosedale Acreage Perimeter Fence",
+        "slug": "rosedale-acreage-perimeter-fence",
+        "summary": "Half a mile of cedar rail fencing replaced with a durable, low-maintenance line that still reads rural.",
+        "category": {
+          "title": "Fencing",
+          "slug": "fencing"
+        },
+        "location": "Rosedale, BC",
+        "duration": "Low Maintenance",
+        "heroImage": {
+          "alt": "Rosedale Acreage Perimeter Fence",
+          "crop": null,
+          "hotspot": null,
+          "asset": null
+        }
+      }
+    ],
+    "ctaHeading": "Ready for a yard that’s set for every season?",
+    "ctaText": "Tell us about your property and the clean-ups you need. Get in touch with Bakken Landscape to book your next seasonal visit."
+  },
+  "snow-ice-control": {
+    "heroTrustPoints": [
+      "4.7 Google Rating",
+      "20+ years of happy customers",
+      "Fully licensed & insured"
+    ],
+    "heroNotes": [
+      "Packages starting as low as $300/month",
+      "Satisfaction guaranteed"
+    ],
+    "includedEyebrow": "What's Included",
+    "includedText": "Your exact service plan depends on your property’s needs and the agreed scope of work.",
+    "stepsEyebrow": "How It Came Together",
+    "testimonialsEyebrow": "Client Stories",
+    "testimonialsHeading": "Trusted by homeowners and property managers alike.",
+    "faqEyebrow": "Questions",
+    "faqHeading": "Answered before you ask.",
+    "exploreEyebrow": "What We Do",
+    "exploreHeading": "Explore our services",
+    "exploreText": "One team for every season, from lawns to snow removal.",
+    "areaEyebrow": "Service Area",
+    "areaHeading": "Do we cover your neighbourhood?",
+    "areaText": "We provide regular maintenance across Chilliwack and the wider Fraser Valley. If you’re nearby but don’t see your town listed, get in touch — we’re often able to help.",
+    "projectsEyebrow": "Other projects",
+    "ctaEyebrow": "Let’s talk",
+    "ctaNote": "Packages starting as low as $300/month",
+    "seo": null,
+    "hero": {
+      "alt": "A cleared parking lot after a snowfall",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "testimonials": [
+      {
+        "_id": "t1",
+        "quote": "The team at Bakken Landscape has maintained my property for over 2 years now and I am very happy with their work.",
+        "attribution": "Jordan Avery",
+        "locationOrType": "Landscape Design",
+        "rating": 4.8,
+        "verified": true,
+        "videoUrl": null,
+        "videoThumbnail": null
+      },
+      {
+        "_id": "t2",
+        "quote": "Very knowledgeable and patient with customer needs and queries. Nothing but quality work and reasonable pricing.",
+        "attribution": "Priya Natarajan",
+        "locationOrType": "Backyard Renovation",
+        "rating": 5,
+        "verified": true,
+        "videoUrl": null,
+        "videoThumbnail": null
+      },
+      {
+        "_id": "t3",
+        "quote": "We manage 12 properties — Bakken is the only crew we call. Reliable, thorough, always sharp.",
+        "attribution": "Sam Whitfield",
+        "locationOrType": "Commercial Property",
+        "rating": 4.5,
+        "verified": true,
+        "videoUrl": null,
+        "videoThumbnail": null
+      }
+    ],
+    "_id": "service-snow-ice-control",
+    "title": "Snow & Ice Control",
+    "slug": "snow-ice-control",
+    "order": 3,
+    "eyebrow": "Winter Care",
+    "shortDescription": "Plowing, shovelling and de-icing to keep lots and walkways safe.",
+    "heroAlt": "A cleared parking lot after a snowfall",
+    "heroText": "Keep driveways, walkways and entrances safe and open all winter with plowing, shovelling, salting, sanding and snow hauling, on contract or per visit, day or night.",
+    "includedHeading": "Winter coverage you can count on.",
+    "includedItems": [
+      {
+        "_key": "i0",
+        "title": "Plowing",
+        "text": "Fast, reliable plowing for driveways, lots and access roads.",
+        "icon": null
+      },
+      {
+        "_key": "i1",
+        "title": "Shovelling walkways and entrances",
+        "text": "Clear, safe paths to doors, steps and entrances.",
+        "icon": null
+      },
+      {
+        "_key": "i2",
+        "title": "Salting and de-icing",
+        "text": "Ice treatment that keeps surfaces safer to walk and drive on.",
+        "icon": null
+      },
+      {
+        "_key": "i3",
+        "title": "Sanding",
+        "text": "Added traction on slick surfaces when salt alone isn’t enough.",
+        "icon": null
+      },
+      {
+        "_key": "i4",
+        "title": "Snow hauling",
+        "text": "Removing piled snow from sites that are running out of room.",
+        "icon": null
+      },
+      {
+        "_key": "i5",
+        "title": "24/7 or early-morning service",
+        "text": "Crews on call around the clock, or clearing done before you open.",
+        "icon": null
+      },
+      {
+        "_key": "i6",
+        "title": "Seasonal contracts",
+        "text": "A fixed price for the whole winter, with priority service.",
+        "icon": null
+      },
+      {
+        "_key": "i7",
+        "title": "Per-visit or on-call service",
+        "text": "Pay only when we clear, called in when you need us.",
+        "icon": null
+      }
+    ],
+    "stepsHeading": "From first call to cleared before you open.",
+    "stepsText": "Snow doesn’t wait. Here’s how we set up reliable winter coverage.",
+    "steps": [
+      {
+        "_key": "s0",
+        "title": "Site Assessment",
+        "duration": null,
+        "text": "We map driveways, walkways, entrances and drop-off areas, and note hazards and where snow can be piled."
+      },
+      {
+        "_key": "s1",
+        "title": "Service Plan",
+        "duration": null,
+        "text": "Choose a seasonal contract or per-visit service, with trigger depths and response times agreed in advance."
+      },
+      {
+        "_key": "s2",
+        "title": "Storm Response",
+        "duration": null,
+        "text": "Crews are on call 24/7 or early morning, clearing, salting and sanding before you open."
+      },
+      {
+        "_key": "s3",
+        "title": "Ongoing Care",
+        "duration": null,
+        "text": "We monitor conditions through the season, re-treat ice and haul snow when piles build up."
+      }
+    ],
+    "faqs": [
+      {
+        "_id": "f1",
+        "question": "How fast can I get an estimate?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "kdv38",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "szsu9",
+                "text": "Within 24 hours of our first visit of the area",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      },
+      {
+        "_id": "f2",
+        "question": "Are you licensed and insured?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "kqibu",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "s2sv9",
+                "text": "Yes. Certificates are available on request.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      },
+      {
+        "_id": "f3",
+        "question": "Do you offer warranties?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "k1xrm",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "sa9qz",
+                "text": "Installations carry a workmanship warranty; details come with your quote.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      },
+      {
+        "_id": "f4",
+        "question": "Do you handle both residential and commercial?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "k0kv5",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "s1pt3",
+                "text": "Both — from single homes to multi-site commercial grounds.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      },
+      {
+        "_id": "f-svc",
+        "question": "How quickly do you respond after a snowfall?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "fa",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "fas",
+                "text": "Contract sites are cleared first, usually within hours of the agreed trigger depth. Per-visit sites follow as crews become available.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      },
+      {
+        "_id": "f6",
+        "question": "How is pricing structured?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "kl6kz",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "sgpcv",
+                "text": "Maintenance is a fixed weekly or monthly price; projects are quoted per scope.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      }
+    ],
+    "projectsHeading": "Explore our winter service work",
+    "projectsText": "See how we keep sites safe and accessible through snow and ice.",
+    "relatedProjects": [
+      {
+        "_id": "p-downtown",
+        "title": "Downtown Chilliwack Retail Plaza",
+        "slug": "downtown-chilliwack-retail-plaza",
+        "summary": "24/7 winter response clearing lots and walkways for a five-tenant retail plaza.",
+        "category": {
+          "title": "Snow Removal",
+          "slug": "snow-removal"
+        },
+        "location": "Chilliwack, BC",
+        "duration": "Seasonal",
+        "heroImage": {
+          "alt": "Downtown Chilliwack Retail Plaza",
+          "crop": null,
+          "hotspot": null,
+          "asset": null
+        }
+      },
+      {
+        "_id": "p-fraser",
+        "title": "Fraser Valley Commercial Grounds",
+        "slug": "fraser-valley-commercial-grounds",
+        "summary": "Complete grounds upkeep for commercial property, including landscaping and access routes.",
+        "category": {
+          "title": "Facility Mgmt",
+          "slug": "facility-mgmt"
+        },
+        "location": "Chilliwack, BC",
+        "duration": "Year-round",
+        "heroImage": {
+          "alt": "Fraser Valley Commercial Grounds",
+          "crop": null,
+          "hotspot": null,
+          "asset": null
+        }
+      },
+      {
+        "_id": "p-sardis",
+        "title": "Sardis Strata Grounds Program",
+        "slug": "sardis-strata-grounds-program",
+        "summary": "Weekly mowing, seasonal colour rotations, and bed care keeping a 140-unit strata looking sharp.",
+        "category": {
+          "title": "Maintenance",
+          "slug": "maintenance"
+        },
+        "location": "Sardis, Chilliwack",
+        "duration": "Ongoing",
+        "heroImage": {
+          "alt": "Sardis Strata Grounds Program",
+          "crop": null,
+          "hotspot": null,
+          "asset": null
+        }
+      }
+    ],
+    "ctaHeading": "Ready to stay clear all winter?",
+    "ctaText": "Tell us about your property and winter service needs. Get in touch with Bakken Landscape to set up snow and ice coverage."
+  },
+  "service-work": {
+    "heroTrustPoints": [
+      "4.7 Google Rating",
+      "20+ years of happy customers",
+      "Fully licensed & insured"
+    ],
+    "heroNotes": [
+      "Packages starting as low as $300/month",
+      "Satisfaction guaranteed"
+    ],
+    "includedEyebrow": "What's Included",
+    "includedText": "Your exact service plan depends on your property’s needs and the agreed scope of work.",
+    "stepsEyebrow": "How It Came Together",
+    "testimonialsEyebrow": "Client Stories",
+    "testimonialsHeading": "Trusted by homeowners and property managers alike.",
+    "faqEyebrow": "Questions",
+    "faqHeading": "Answered before you ask.",
+    "exploreEyebrow": "What We Do",
+    "exploreHeading": "Explore our services",
+    "exploreText": "One team for every season, from lawns to snow removal.",
+    "areaEyebrow": "Service Area",
+    "areaHeading": "Do we cover your neighbourhood?",
+    "areaText": "We provide regular maintenance across Chilliwack and the wider Fraser Valley. If you’re nearby but don’t see your town listed, get in touch — we’re often able to help.",
+    "projectsEyebrow": "Other projects",
+    "ctaEyebrow": "Let’s talk",
+    "ctaNote": "Packages starting as low as $300/month",
+    "seo": null,
+    "hero": {
+      "alt": "A crew planting a garden bed",
+      "crop": null,
+      "hotspot": null,
+      "asset": null
+    },
+    "testimonials": [
+      {
+        "_id": "t1",
+        "quote": "The team at Bakken Landscape has maintained my property for over 2 years now and I am very happy with their work.",
+        "attribution": "Jordan Avery",
+        "locationOrType": "Landscape Design",
+        "rating": 4.8,
+        "verified": true,
+        "videoUrl": null,
+        "videoThumbnail": null
+      },
+      {
+        "_id": "t2",
+        "quote": "Very knowledgeable and patient with customer needs and queries. Nothing but quality work and reasonable pricing.",
+        "attribution": "Priya Natarajan",
+        "locationOrType": "Backyard Renovation",
+        "rating": 5,
+        "verified": true,
+        "videoUrl": null,
+        "videoThumbnail": null
+      },
+      {
+        "_id": "t3",
+        "quote": "We manage 12 properties — Bakken is the only crew we call. Reliable, thorough, always sharp.",
+        "attribution": "Sam Whitfield",
+        "locationOrType": "Commercial Property",
+        "rating": 4.5,
+        "verified": true,
+        "videoUrl": null,
+        "videoThumbnail": null
+      }
+    ],
+    "_id": "service-service-work",
+    "title": "Service Work",
+    "slug": "service-work",
+    "order": 4,
+    "eyebrow": "Repairs & Installs",
+    "shortDescription": "Planting, repairs and one-off jobs handled by the same trusted crew.",
+    "heroAlt": "A crew planting a garden bed",
+    "heroText": "Fix what’s worn and build what’s missing with irrigation repair, fence and hardscape repairs, tree work, planting, and new hardscape and fence installation.",
+    "includedHeading": "Repairs and installs, done right.",
+    "includedItems": [
+      {
+        "_key": "i0",
+        "title": "Irrigation repair",
+        "text": "Fixing leaks, broken heads and faulty lines to keep watering efficient.",
+        "icon": null
+      },
+      {
+        "_key": "i1",
+        "title": "Fence repairs",
+        "text": "Mending broken boards, posts and gates so fences stay sturdy.",
+        "icon": null
+      },
+      {
+        "_key": "i2",
+        "title": "Paver and hardscape repairs",
+        "text": "Re-levelling and repairing pavers, walls and walkways.",
+        "icon": null
+      },
+      {
+        "_key": "i3",
+        "title": "Tree work",
+        "text": "Trimming, pruning and removal handled safely by our crew.",
+        "icon": null
+      },
+      {
+        "_key": "i4",
+        "title": "Planting",
+        "text": "Trees, shrubs and flowers planted properly and set up to thrive.",
+        "icon": null
+      },
+      {
+        "_key": "i5",
+        "title": "Hardscape installation",
+        "text": "Patios, walkways and retaining walls built to last.",
+        "icon": null
+      },
+      {
+        "_key": "i6",
+        "title": "Fence installation",
+        "text": "New fences built to the right height, style and spec for your property.",
+        "icon": null
+      }
+    ],
+    "stepsHeading": "From first request to a finished repair or install.",
+    "stepsText": "Repairs and installs are quoted per job. Here’s how each one comes together.",
+    "steps": [
+      {
+        "_key": "s0",
+        "title": "Site Visit & Quote",
+        "duration": null,
+        "text": "We look at the issue or the plan, measure up and give you a clear, written quote."
+      },
+      {
+        "_key": "s1",
+        "title": "Scheduling",
+        "duration": null,
+        "text": "We book a date that suits you and order the materials ahead of time."
+      },
+      {
+        "_key": "s2",
+        "title": "The Work",
+        "duration": null,
+        "text": "Our crew completes the repair, planting or installation with the right tools and materials."
+      },
+      {
+        "_key": "s3",
+        "title": "Walkthrough & Cleanup",
+        "duration": null,
+        "text": "We check the work with you, clean up the site and stand behind the finished result."
+      }
+    ],
+    "faqs": [
+      {
+        "_id": "f1",
+        "question": "How fast can I get an estimate?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "kdv38",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "szsu9",
+                "text": "Within 24 hours of our first visit of the area",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      },
+      {
+        "_id": "f2",
+        "question": "Are you licensed and insured?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "kqibu",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "s2sv9",
+                "text": "Yes. Certificates are available on request.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      },
+      {
+        "_id": "f3",
+        "question": "Do you offer warranties?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "k1xrm",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "sa9qz",
+                "text": "Installations carry a workmanship warranty; details come with your quote.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      },
+      {
+        "_id": "f4",
+        "question": "Do you handle both residential and commercial?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "k0kv5",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "s1pt3",
+                "text": "Both — from single homes to multi-site commercial grounds.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      },
+      {
+        "_id": "f-svc",
+        "question": "Do you offer free quotes for repairs and installs?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "fa",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "fas",
+                "text": "Yes. We visit, measure up and give you a written quote at no charge and with no obligation.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      },
+      {
+        "_id": "f6",
+        "question": "How is pricing structured?",
+        "answer": [
+          {
+            "_type": "block",
+            "_key": "kl6kz",
+            "style": "normal",
+            "markDefs": [],
+            "children": [
+              {
+                "_type": "span",
+                "_key": "sgpcv",
+                "text": "Maintenance is a fixed weekly or monthly price; projects are quoted per scope.",
+                "marks": []
+              }
+            ]
+          }
+        ],
+        "tags": null
+      }
+    ],
+    "projectsHeading": "Explore our repair and install projects",
+    "projectsText": "See how we’ve fixed, planted and built across the Fraser Valley.",
+    "relatedProjects": [
+      {
+        "_id": "p-cultus",
+        "title": "Cultus Lake Patio & Fire Pit",
+        "slug": "cultus-lake-patio-fire-pit",
+        "summary": "A herringbone paver patio, seat wall, and gas fire pit built for year-round lake-house entertaining.",
+        "category": {
+          "title": "Hardscapes",
+          "slug": "hardscapes"
+        },
+        "location": "Cultus Lake, BC",
+        "duration": "3-wk build",
+        "heroImage": {
+          "alt": "Cultus Lake Patio & Fire Pit",
+          "crop": null,
+          "hotspot": null,
+          "asset": null
+        }
+      },
+      {
+        "_id": "p-rosedale",
+        "title": "Rosedale Acreage Perimeter Fence",
+        "slug": "rosedale-acreage-perimeter-fence",
+        "summary": "Half a mile of cedar rail fencing replaced with a durable, low-maintenance line that still reads rural.",
+        "category": {
+          "title": "Fencing",
+          "slug": "fencing"
+        },
+        "location": "Rosedale, BC",
+        "duration": "Low Maintenance",
+        "heroImage": {
+          "alt": "Rosedale Acreage Perimeter Fence",
+          "crop": null,
+          "hotspot": null,
+          "asset": null
+        }
+      },
+      {
+        "_id": "p-yarrow",
+        "title": "Yarrow Community Field Renewal",
+        "slug": "yarrow-community-field-renewal",
+        "summary": "A worn-out rec field rebuilt with all-weather synthetic turf and fresh line markings.",
+        "category": {
+          "title": "Sports Turf",
+          "slug": "sports-turf"
+        },
+        "location": "Yarrow, BC",
+        "duration": "Municipal",
+        "heroImage": {
+          "alt": "Yarrow Community Field Renewal",
+          "crop": null,
+          "hotspot": null,
+          "asset": null
+        }
+      }
+    ],
+    "ctaHeading": "Need a repair or a new install done right?",
+    "ctaText": "Tell us what needs fixing or building. Get in touch with Bakken Landscape for a clear quote and a firm date."
+  }
+}

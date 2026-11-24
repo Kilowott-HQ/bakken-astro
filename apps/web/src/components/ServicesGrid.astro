@@ -19,7 +19,7 @@ interface Props {
   fallbackSrc?: string;
 }
 
-const { id = 'services', eyebrow = 'What we do', heading, text, fallbackSrc } = Astro.props;
+const { id = 'services', eyebrow, heading, text, fallbackSrc } = Astro.props;
 const services = compact(Astro.props.services).filter((s) => s.slug && s.title);
 const headingId = `${id}-title`;
 ---

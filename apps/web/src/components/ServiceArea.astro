@@ -11,7 +11,7 @@ interface Props {
   text?: string | null;
 }
 
-const { id = 'service-area', eyebrow = 'Service area', heading, text } = Astro.props;
+const { id = 'service-area', eyebrow, heading, text } = Astro.props;
 const towns = compact(Astro.props.towns).filter(Boolean);
 const headingId = `${id}-title`;
 ---

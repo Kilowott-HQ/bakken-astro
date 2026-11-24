@@ -13,7 +13,7 @@ interface Props {
   tone?: Tone;
 }
 
-const { id = 'by-the-numbers', eyebrow = 'By the numbers', heading, text, tone = 'light' } = Astro.props;
+const { id = 'by-the-numbers', eyebrow, heading, text, tone = 'light' } = Astro.props;
 const stats = compact(Astro.props.stats).filter((s) => s.value);
 const headingId = `${id}-title`;
 ---

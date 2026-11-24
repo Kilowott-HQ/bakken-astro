@@ -16,7 +16,7 @@ interface Props {
   tone?: Tone;
 }
 
-const { id = 'process', eyebrow = 'How it works', heading, text, tone = 'dark' } = Astro.props;
+const { id = 'process', eyebrow, heading, text, tone = 'dark' } = Astro.props;
 const steps = compact(Astro.props.steps).filter((s) => s.title);
 const split = steps.length <= 3;
 const headingId = `${id}-title`;

@@ -13,14 +13,15 @@ interface Props {
   fallbackSrc?: string;
 }
 
-const { project, summary, headingLevel = 'h3', priority = false, fallbackSrc } = Astro.props;
+const { project, summary: summaryProp, headingLevel = 'h3', priority = false, fallbackSrc } = Astro.props;
 const Heading = headingLevel;
+const summary = summaryProp ?? project.summary;
 const href = project.slug ? `/${project.slug}/` : null;
 ---
 
 {
   href && project.title && (
-    <article class="project-card">
+    <article class="project-card" data-project-card data-category={project.category?.slug ?? undefined}>
       <div class="project-card__media media">
         <Img
           image={project.heroImage}

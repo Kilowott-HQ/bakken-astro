@@ -1,0 +1,71 @@
+---
+/** Figma: Case Study › "More Projects" (961:22650); also the service page "Other projects" block. */
+import Section, { type Tone } from '../Section.astro';
+import ProjectCard from '../ProjectCard.astro';
+import { compact } from '../../lib/content';
+import type { ProjectSummary } from '../../lib/types';
+
+interface Props {
+  projects: ReadonlyArray<ProjectSummary | null> | null | undefined;
+  id?: string;
+  eyebrow?: string | null;
+  heading?: string | null;
+  text?: string | null;
+  tone?: Tone;
+  /** Kitchen-sink / fixture builds only: local image when a project has no Sanity asset. */
+  fallbackSrc?: string;
+}
+
+const { id = 'projects', eyebrow, heading, text, tone = 'cream', fallbackSrc } = Astro.props;
+const projects = compact(Astro.props.projects).filter((p) => p.slug && p.title);
+const headingId = `${id}-title`;
+---
+
+<Section when={projects} id={id} tone={tone} labelledby={heading ? headingId : undefined}>
+  <div class="container">
+    {
+      heading && (
+        <header class="section-head section-head--center projects__head">
+          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+          <h2 id={headingId} class="section-title">{heading}</h2>
+          {text && <p class="section-lead">{text}</p>}
+        </header>
+      )
+    }
+    <ul class="projects__grid" role="list">
+      {
+        projects.map((p) => (
+          <li>
+            <ProjectCard project={p} fallbackSrc={fallbackSrc} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .projects__head {
+    margin-block-end: var(--space-12);
+  }
+
+  .projects__grid {
+    display: grid;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 640px) {
+    .projects__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .projects__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -18,7 +18,7 @@ interface Props {
   fallbackSrc?: string;
 }
 
-const { rating, id = 'reviews', eyebrow = 'Client stories', heading, tone = 'sand', fallbackSrc } = Astro.props;
+const { rating, id = 'reviews', eyebrow, heading, tone = 'sand', fallbackSrc } = Astro.props;
 const items = compact(Astro.props.testimonials).filter((t) => t.quote);
 const headingId = `${id}-title`;
 const showRating = Boolean(rating?.verified && typeof rating.value === 'number');

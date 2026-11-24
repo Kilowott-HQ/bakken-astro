@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/home/Hero.astro';
+import IncludedList from '../../components/IncludedList.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import Faq from '../../components/Faq.astro';
+import ServicesGrid from '../../components/ServicesGrid.astro';
+import ServiceArea from '../../components/ServiceArea.astro';
+import ProjectsGrid from '../../components/project/ProjectsGrid.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { sanityFetch } from '../../lib/sanity';
+import { SERVICES_QUERY, SERVICE_BY_SLUG_QUERY } from '../../lib/queries';
+import { getSiteData } from '../../lib/site';
+import { resolveSeo } from '../../lib/seo';
+import { compact } from '../../lib/content';
+import { placeholder } from '../../lib/placeholders';
+import { breadcrumbLd, faqLd, localBusinessLd, reviewsLd, serviceLd } from '../../lib/jsonld';
+import { toPlainText } from '@portabletext/toolkit';
+import type { PortableTextBlock } from '@portabletext/types';
+import type { SERVICES_QUERY_RESULT, SERVICE_BY_SLUG_QUERY_RESULT } from '../../sanity.types';
+
+export async function getStaticPaths() {
+  const services = await sanityFetch<SERVICES_QUERY_RESULT>(SERVICES_QUERY);
+  return compact(services)
+    .filter((s) => s.slug)
+    .map((s) => ({ params: { slug: s.slug as string } }));
+}
+
+const slug = Astro.params.slug as string;
+const [service, { settings, services }] = await Promise.all([
+  sanityFetch<SERVICE_BY_SLUG_QUERY_RESULT>(SERVICE_BY_SLUG_QUERY, { slug }),
+  getSiteData(),
+]);
+if (!service) throw new Error(`Service not found: ${slug}`);
+
+const seo = resolveSeo({ path: `/services/${slug}/`, title: service.title ?? undefined, seo: service.seo }, settings);
+const [lawn, garden, autumn, snow] = await Promise.all((['lawn', 'garden', 'autumn', 'snow'] as const).map(placeholder));
+const fallback = ({ 'seasonal-cleanups': autumn, 'snow-ice-control': snow, 'service-work': garden } as Record<string, string | undefined>)[slug] ?? lawn;
+
+const faqs = compact(service.faqs).filter((f) => f.question);
+const jsonLd = [
+  settings ? localBusinessLd(settings) : null,
+  serviceLd({ title: service.title, slug: service.slug, shortDescription: service.shortDescription }, settings ?? {}),
+  breadcrumbLd([
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/#services' },
+    { name: service.title ?? '', path: `/services/${slug}/` },
+  ]),
+  faqLd(faqs.map((f) => ({ question: f.question ?? '', answerText: toPlainText((f.answer ?? []) as PortableTextBlock[]) }))),
+  reviewsLd(compact(service.testimonials), settings ?? undefined),
+].filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const others = compact(services).filter((s) => s.slug !== slug);
+const heroPoints = [...compact(service.heroTrustPoints), ...compact(service.heroNotes)];
+---
+
+<BaseLayout seo={seo} jsonLd={jsonLd} businessName={settings?.businessName ?? undefined}>
+  <Hero
+    eyebrow={service.eyebrow}
+    headline={service.title ?? ''}
+    sub={service.heroText ?? service.shortDescription}
+    primaryCtaLabel="Get a quote"
+    primaryCtaHref="/contact-us/#quote"
+    secondaryCtaLabel="See what’s included"
+    secondaryCtaHref="#included"
+    image={service.hero}
+    rating={settings?.rating}
+    trustPoints={heroPoints}
+    fallbackSrc={fallback}
+  />
+  <IncludedList
+    items={service.includedItems}
+    image={service.hero}
+    eyebrow={service.includedEyebrow}
+    heading={service.includedHeading}
+    text={service.includedText}
+    fallbackSrc={fallback}
+  />
+  <HowItWorks steps={service.steps} eyebrow={service.stepsEyebrow} heading={service.stepsHeading} text={service.stepsText} />
+  <Testimonials
+    testimonials={service.testimonials}
+    rating={settings?.rating}
+    eyebrow={service.testimonialsEyebrow}
+    heading={service.testimonialsHeading}
+    fallbackSrc={garden}
+  />
+  <Faq faqs={service.faqs} eyebrow={service.faqEyebrow} heading={service.faqHeading} phone={settings?.phone} />
+  <ServicesGrid
+    services={others}
+    eyebrow={service.exploreEyebrow}
+    heading={service.exploreHeading}
+    text={service.exploreText}
+    fallbackSrc={lawn}
+  />
+  <ServiceArea towns={settings?.serviceAreaTowns} eyebrow={service.areaEyebrow} heading={service.areaHeading} text={service.areaText} />
+  <ProjectsGrid
+    projects={service.relatedProjects}
+    eyebrow={service.projectsEyebrow}
+    heading={service.projectsHeading}
+    text={service.projectsText}
+    fallbackSrc={garden}
+  />
+  <CtaBlock
+    eyebrow={service.ctaEyebrow}
+    heading={service.ctaHeading}
+    text={service.ctaText}
+    phone={settings?.phone}
+    rating={settings?.rating}
+    note={service.ctaNote}
+  />
+</BaseLayout>

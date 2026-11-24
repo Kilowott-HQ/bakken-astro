@@ -41,6 +41,7 @@ const rating = settings?.rating ?? null;
 
   <ServicesGrid
     services={services}
+    eyebrow="What we do"
     heading="Explore our services"
     text="One team for every season, from lawns to snow removal."
     fallbackSrc={lawn}
@@ -48,6 +49,7 @@ const rating = settings?.rating ?? null;
 
   <HowItWorks
     steps={data.homeSteps}
+    eyebrow="How it works"
     heading="From first call to weekly care in three steps"
     text="Here's exactly what to expect after you reach out."
   />
@@ -55,6 +57,7 @@ const rating = settings?.rating ?? null;
   <BeforeAfter
     before={data.noAsset('Overgrown backyard before the work')}
     after={data.noAsset('The same backyard with new lawn after the work')}
+    eyebrow="Our work"
     heading="See what regular care looks like"
     text="Mowing, trimming, and edging on a set schedule keeps a property looking its best all season. Drag the slider to compare before and after."
     location="Exampleville"
@@ -67,6 +70,7 @@ const rating = settings?.rating ?? null;
   <Testimonials
     testimonials={data.testimonials}
     rating={rating}
+    eyebrow="Client stories"
     heading="Trusted by homeowners and property managers alike."
     fallbackSrc={garden}
   />
@@ -75,11 +79,12 @@ const rating = settings?.rating ?? null;
 
   <ServiceArea
     towns={settings?.serviceAreaTowns}
+    eyebrow="Service area"
     heading="Do we cover your neighbourhood?"
     text="We provide regular maintenance across the valley. If you're nearby but don't see your town listed, get in touch — we're often able to help."
   />
 
-  <Faq faqs={data.faqs} phone={phone} badges={data.faqBadges} />
+  <Faq faqs={data.faqs} eyebrow="Questions" heading="Answered before you ask." phone={phone} badges={data.faqBadges} />
 
   <Section when={data.projects} id="projects" tone="light">
     <div class="container">
@@ -101,6 +106,7 @@ const rating = settings?.rating ?? null;
 
   <Stats
     stats={data.stats}
+    eyebrow="By the numbers"
     heading="This project, measured."
     text="From first site walk to final walkthrough, here's what changed."
   />
@@ -116,6 +122,7 @@ const rating = settings?.rating ?? null;
   <IncludedList
     items={data.included}
     image={data.noAsset('Lawn mower on a freshly cut lawn')}
+    eyebrow="What's included"
     heading="Complete care for your outdoor spaces."
     text="Your exact service plan depends on your property’s needs and the agreed scope of work."
     fallbackSrc={lawn}
@@ -129,6 +136,7 @@ const rating = settings?.rating ?? null;
   </Section>
 
   <CtaBlock
+    eyebrow="Let's talk"
     heading="Ready to transform your outdoor space?"
     text="Send a few details — we'll follow up within 24 hours with next steps, a walkthrough, and an on-site estimate."
     phone={phone}

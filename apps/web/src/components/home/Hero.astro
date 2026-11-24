@@ -42,7 +42,7 @@ const showStars = Boolean(rating?.verified && typeof rating.value === 'number');
 const POINTS = compact(trustPoints).filter(Boolean);
 ---
 
-<section class="hero" aria-labelledby="hero-title">
+<section id="hero" class="hero" aria-labelledby="hero-title">
   <div class="hero__media" aria-hidden="true">
     <Img image={image} alt="" priority sizes="100vw" width={1440} height={904} fallbackSrc={fallbackSrc} />
   </div>

@@ -126,6 +126,7 @@ const project = (
   _id: id,
   title,
   slug,
+  summary: null,
   category: { title: category, slug: category.toLowerCase().replace(/\W+/g, '-') },
   location,
   duration,
