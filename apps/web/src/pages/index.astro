@@ -1,16 +1,16 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sanityFetch } from '../lib/sanity';
+import { SETTINGS_QUERY } from '../lib/queries';
+import { resolveSeo } from '../lib/seo';
+import type { SETTINGS_QUERY_RESULT } from '../sanity.types';
+
+const settings = await sanityFetch<SETTINGS_QUERY_RESULT>(SETTINGS_QUERY);
+const seo = resolveSeo({ path: '/' }, settings);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout seo={seo} businessName={settings?.businessName ?? undefined}>
+  <section class="section container">
+    <h1>{settings?.businessName ?? 'Bakken Landscape'}</h1>
+  </section>
+</BaseLayout>

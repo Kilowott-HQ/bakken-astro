@@ -1,0 +1,22 @@
+{
+  "businessName": "Bakken Landscape",
+  "phone": "(555) 010-0142",
+  "email": "hello@example.com",
+  "address": { "street": "100 Example Road", "city": "Exampleville", "region": "MN", "postalCode": "55000", "country": "US" },
+  "hours": "Mon-Fri 8am-5pm",
+  "rating": { "value": 4.9, "count": 120, "verified": true },
+  "trustBadges": [],
+  "certificationLogos": [],
+  "serviceAreaTowns": ["Exampleville", "Sampleton"],
+  "socialLinks": [],
+  "footerText": "Placeholder footer text.",
+  "defaultSeo": {
+    "metaTitle": "Bakken Landscape | Landscaping Services",
+    "metaDescription": "Placeholder description for the Bakken Landscape website.",
+    "canonicalOverride": null,
+    "noindex": false,
+    "ogImage": null
+  },
+  "hubspotPortalId": null,
+  "hubspotFormGuid": null
+}

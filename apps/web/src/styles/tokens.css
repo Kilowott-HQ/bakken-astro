@@ -1,0 +1,102 @@
+/* Design tokens. All colours, font sizes, radii and shadows live here. */
+@font-face {
+  font-family: 'Google Sans Flex';
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url('../fonts/google-sans-flex-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/inter-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Colour */
+  --green-950: #0b140d;
+  --green-800: #004a00;
+  --green-700: #1f652f;
+  --green-600: #2b6b3f;
+  --green-50: #eaf2ec;
+  --cream: #fbfaf6;
+  --cream-2: #f8f6f1;
+  --grey-50: #f5f5f5;
+  --white: #ffffff;
+  --ink: #171a15;
+  --ink-2: #454a41;
+  --muted: #566158;
+  --muted-2: #767c71;
+
+  /* Breakpoints (documentation only: custom properties cannot be used in media queries) */
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+
+  /* Fonts */
+  --font-heading: 'Google Sans Flex', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Google Sans Flex', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Fluid type (clamp between 360px and 1280px viewports) */
+  --fs-display: clamp(2rem, 1.609rem + 1.739vw, 3rem); /* 32 -> 48 */
+  --fs-h2: clamp(1.75rem, 1.456rem + 1.304vw, 2.5rem); /* 28 -> 40 */
+  --fs-h3: clamp(1.25rem, 1.152rem + 0.435vw, 1.5rem); /* 20 -> 24 */
+  --fs-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem); /* 17 -> 18 */
+  --fs-body: clamp(0.9375rem, 0.913rem + 0.109vw, 1rem); /* 15 -> 16 */
+  --fs-ui: 0.875rem; /* 14, never lower */
+  --fs-label: 0.875rem; /* 14 */
+
+  --lh-display: 1.1;
+  --lh-heading: 1.2;
+  --lh-body: 1.5;
+  --lh-ui: 1.45;
+  --ls-display: -0.03em;
+  --ls-heading: -0.015em;
+  --ls-label: 0.1em;
+
+  /* Spacing (4px scale) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-11: 44px;
+  --space-12: 48px;
+  --space-13: 52px;
+  --space-14: 56px;
+  --space-15: 60px;
+  --space-16: 64px;
+
+  /* Layout */
+  --content-max: 1280px;
+  --gutter: clamp(16px, 4vw, 80px);
+  --section-space: clamp(56px, 8vw, 120px);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgb(11 20 13 / 8%);
+  --shadow-md: 0 6px 20px rgb(11 20 13 / 10%);
+  --shadow-lg: 0 16px 40px rgb(11 20 13 / 14%);
+
+  /* Focus */
+  --focus-ring: 2px solid var(--green-600);
+}

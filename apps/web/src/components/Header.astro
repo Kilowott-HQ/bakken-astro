@@ -1,0 +1,11 @@
+---
+// Placeholder: replaced in Task 6.
+interface Props {
+  businessName?: string;
+}
+const { businessName = 'Bakken Landscape' } = Astro.props;
+---
+
+<header class="container">
+  <p>{businessName}</p>
+</header>
