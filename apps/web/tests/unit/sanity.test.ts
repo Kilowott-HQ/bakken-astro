@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { SETTINGS_QUERY, SERVICE_BY_SLUG_QUERY, HOME_QUERY } from '../../src/lib/queries';
-import { sanityFetch } from '../../src/lib/sanity';
+import { resolveFixturesDir, sanityFetch } from '../../src/lib/sanity';
 
 let dir: string;
 
@@ -38,5 +38,18 @@ describe('sanityFetch fixture mode', () => {
     vi.stubEnv('FIXTURES_DIR', '');
     const r: any = await sanityFetch(SETTINGS_QUERY);
     expect(r).toHaveProperty('businessName');
+  });
+  it('refuses fixture mode on Vercel', async () => {
+    vi.stubEnv('VERCEL_ENV', 'production');
+    await expect(sanityFetch(SETTINGS_QUERY)).rejects.toThrow('USE_FIXTURES must not be set on Vercel deployments');
+  });
+  it('lists every candidate when none exist', () => {
+    const a = path.join(dir, 'nope-a');
+    const b = path.join(dir, 'nope-b');
+    let msg = '';
+    try { resolveFixturesDir([a, b]); } catch (e) { msg = (e as Error).message; }
+    expect(msg).toContain(a);
+    expect(msg).toContain(b);
+    expect(resolveFixturesDir([a, dir])).toBe(dir);
   });
 });
