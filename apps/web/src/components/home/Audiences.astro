@@ -65,32 +65,36 @@ const headingId = `${id}-title`;
 
   .aud__list {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-10) var(--space-8);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  /* Figma: no card box — a rounded, softly shadowed photo with the copy directly beneath. */
   .aud__card {
     display: grid;
     align-content: start;
-    gap: var(--space-3);
-    overflow: hidden;
-    padding: 0;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-xl);
-    background: var(--white);
+    gap: var(--space-5);
   }
 
   .aud__photo {
     aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+  }
+
+  .aud__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .aud__body {
     display: grid;
     align-content: start;
-    gap: var(--space-3);
-    padding: var(--space-6);
+    gap: var(--space-2);
   }
 
   .aud__card h3 {
