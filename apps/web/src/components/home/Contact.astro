@@ -12,12 +12,14 @@ interface Props {
   phone?: string | null;
   email?: string | null;
   rating?: Rating;
+  eyebrow?: string | null;
+  ratingLabel?: string | null;
   area?: string | null;
   note?: string | null;
   id?: string;
 }
 
-const { heading, text, phone, email, rating, area, note, id = 'contact' } = Astro.props;
+const { heading, text, phone, email, rating, eyebrow, ratingLabel, area, note, id = 'contact' } = Astro.props;
 const headingId = `${id}-title`;
 const showRating = Boolean(rating?.verified && typeof rating.value === 'number');
 ---
@@ -26,7 +28,7 @@ const showRating = Boolean(rating?.verified && typeof rating.value === 'number')
   <div class="container contact">
     <div class="contact__copy">
       <header class="section-head">
-        <p class="eyebrow">Let's talk</p>
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
         <h2 id={headingId} class="section-title">{heading}</h2>
         {text && <p class="section-lead">{text}</p>}
       </header>
@@ -63,12 +65,10 @@ const showRating = Boolean(rating?.verified && typeof rating.value === 'number')
         }
       </ul>
       {
-        showRating && rating && (
+        showRating && rating && ratingLabel && (
           <p class="contact__rating">
             <Stars value={rating.value ?? 0} showValue={false} />
-            <span>
-              {typeof rating.count === 'number' ? `${rating.count}+ 5-star reviews` : '5-star reviews'}
-            </span>
+            <span>{ratingLabel}</span>
           </p>
         )
       }

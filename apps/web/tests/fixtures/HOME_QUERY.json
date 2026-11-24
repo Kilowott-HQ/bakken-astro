@@ -143,7 +143,8 @@
       }
     ],
     "guaranteeTitle": "Full-Service Guarantee",
-    "guaranteeText": "Satisfaction guaranteed on every project we complete."
+    "guaranteeText": "Satisfaction guaranteed on every project we complete.",
+    "eyebrow": "Why Bakken"
   },
   "ourWorkHeading": "See what regular care looks like",
   "ourWorkProject": {
@@ -392,5 +393,15 @@
     "No Hidden Fees"
   ],
   "contactArea": "Serving the Fraser Valley area",
-  "contactNote": "Packages starting as low as $300/month · Satisfaction guaranteed"
+  "contactNote": "Packages starting as low as $300/month · Satisfaction guaranteed",
+  "servicesEyebrow": "What We Do",
+  "audiencesEyebrow": "What We Do",
+  "stepsEyebrow": "How it works",
+  "ourWorkEyebrow": "Our work",
+  "testimonialsEyebrow": "Client Stories",
+  "serviceAreaEyebrow": "Service Area",
+  "faqEyebrow": "Questions",
+  "faqHeading": "Answered before you ask.",
+  "contactEyebrow": "Let's talk",
+  "contactRatingLabel": "480+ 5-star reviews"
 }

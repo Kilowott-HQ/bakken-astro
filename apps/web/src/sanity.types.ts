@@ -148,6 +148,7 @@ export type HomePage = {
     image?: ImageWithAlt;
     trustPoints?: Array<string>;
   };
+  servicesEyebrow?: string;
   servicesHeading?: string;
   servicesText?: string;
   services?: Array<
@@ -155,21 +156,16 @@ export type HomePage = {
       _key: string;
     } & ServiceReference
   >;
+  audiencesEyebrow?: string;
   audienceHeading?: string;
   audiences?: Array<{
     eyebrow?: string;
     title?: string;
     text?: string;
-    icon?: {
-      asset?: SanityImageAssetReference;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      _type: "image";
-    };
     _type: "audience";
     _key: string;
   }>;
+  stepsEyebrow?: string;
   stepsHeading?: string;
   stepsText?: string;
   steps?: Array<
@@ -178,6 +174,7 @@ export type HomePage = {
     } & Step
   >;
   about?: {
+    eyebrow?: string;
     heading?: string;
     text?: Array<{
       children?: Array<{
@@ -206,10 +203,12 @@ export type HomePage = {
     guaranteeTitle?: string;
     guaranteeText?: string;
   };
+  ourWorkEyebrow?: string;
   ourWorkHeading?: string;
   ourWorkText?: string;
   ourWorkServices?: Array<string>;
   ourWorkProject?: ProjectReference;
+  testimonialsEyebrow?: string;
   testimonialsHeading?: string;
   testimonials?: Array<
     {
@@ -221,6 +220,7 @@ export type HomePage = {
       _key: string;
     } & Badge
   >;
+  serviceAreaEyebrow?: string;
   serviceAreaHeading?: string;
   serviceAreaText?: string;
   faqs?: Array<
@@ -228,28 +228,16 @@ export type HomePage = {
       _key: string;
     } & FaqReference
   >;
+  faqEyebrow?: string;
+  faqHeading?: string;
   faqBadges?: Array<string>;
+  contactEyebrow?: string;
   contactHeading?: string;
   contactText?: string;
   contactArea?: string;
+  contactRatingLabel?: string;
   contactNote?: string;
   seo?: Seo;
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top?: number;
-  bottom?: number;
-  left?: number;
-  right?: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x?: number;
-  y?: number;
-  height?: number;
-  width?: number;
 };
 
 export type SiteSettings = {
@@ -501,6 +489,22 @@ export type Badge = {
   };
 };
 
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top?: number;
+  bottom?: number;
+  left?: number;
+  right?: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x?: number;
+  y?: number;
+  height?: number;
+  width?: number;
+};
+
 export type IncludedItem = {
   _type: "includedItem";
   title?: string;
@@ -635,8 +639,6 @@ export type AllSanitySchemaTypes =
   | ProjectReference
   | TestimonialReference
   | HomePage
-  | SanityImageCrop
-  | SanityImageHotspot
   | SiteSettings
   | Page
   | Slug
@@ -647,6 +649,8 @@ export type AllSanitySchemaTypes =
   | ProjectCategory
   | Service
   | Badge
+  | SanityImageCrop
+  | SanityImageHotspot
   | IncludedItem
   | Stat
   | Step
@@ -741,7 +745,7 @@ export type SETTINGS_QUERY_RESULT = {
 
 // Source: ../web/src/lib/queries.ts
 // Variable: HOME_QUERY
-// Query: *[_type == "homePage"][0]{ trustBar[]{ _key, label, icon{ asset->{ _id, url } } }, hero{ eyebrow, headline, sub, primaryCtaLabel, primaryCtaHref, secondaryCtaLabel, secondaryCtaHref, trustPoints, image{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, servicesHeading, servicesText, services[]->{ _id, title, "slug": slug.current, eyebrow, shortDescription, hero{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, audienceHeading, audiences[]{ _key, eyebrow, title, text, icon{ asset->{ _id, url } } }, stepsHeading, stepsText, steps[]{ _key, title, duration, text }, about{ heading, text, reasons[]{ _key, title, text }, guaranteeTitle, guaranteeText, image{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, ourWorkHeading, ourWorkText, ourWorkServices, ourWorkProject->{ _id, title, "slug": slug.current, category->{ title, "slug": slug.current }, location, duration, heroImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, beforeImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, afterImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, testimonialsHeading, testimonials[]->{ _id, quote, attribution, locationOrType, rating, verified, videoUrl, videoThumbnail{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, badgeStrip[]{ _key, label, icon{ asset->{ _id, url } } }, serviceAreaHeading, serviceAreaText, faqs[]->{ _id, question, answer, tags }, faqBadges, contactHeading, contactText, contactArea, contactNote, seo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } } }
+// Query: *[_type == "homePage"][0]{ trustBar[]{ _key, label, icon{ asset->{ _id, url } } }, hero{ eyebrow, headline, sub, primaryCtaLabel, primaryCtaHref, secondaryCtaLabel, secondaryCtaHref, trustPoints, image{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, servicesEyebrow, servicesHeading, servicesText, services[]->{ _id, title, "slug": slug.current, eyebrow, shortDescription, hero{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, audiencesEyebrow, audienceHeading, audiences[]{ _key, eyebrow, title, text }, stepsEyebrow, stepsHeading, stepsText, steps[]{ _key, title, duration, text }, about{ eyebrow, heading, text, reasons[]{ _key, title, text }, guaranteeTitle, guaranteeText, image{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, ourWorkEyebrow, ourWorkHeading, ourWorkText, ourWorkServices, ourWorkProject->{ _id, title, "slug": slug.current, category->{ title, "slug": slug.current }, location, duration, heroImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, beforeImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, afterImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, testimonialsEyebrow, testimonialsHeading, testimonials[]->{ _id, quote, attribution, locationOrType, rating, verified, videoUrl, videoThumbnail{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, badgeStrip[]{ _key, label, icon{ asset->{ _id, url } } }, serviceAreaEyebrow, serviceAreaHeading, serviceAreaText, faqs[]->{ _id, question, answer, tags }, faqEyebrow, faqHeading, faqBadges, contactEyebrow, contactHeading, contactText, contactArea, contactNote, contactRatingLabel, seo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } } }
 export type HOME_QUERY_RESULT = {
   trustBar: Array<{
     _key: string;
@@ -779,6 +783,7 @@ export type HOME_QUERY_RESULT = {
       } | null;
     } | null;
   } | null;
+  servicesEyebrow: string | null;
   servicesHeading: string | null;
   servicesText: string | null;
   services: Array<{
@@ -804,19 +809,15 @@ export type HOME_QUERY_RESULT = {
       } | null;
     } | null;
   }> | null;
+  audiencesEyebrow: string | null;
   audienceHeading: string | null;
   audiences: Array<{
     _key: string;
     eyebrow: string | null;
     title: string | null;
     text: string | null;
-    icon: {
-      asset: {
-        _id: string;
-        url: string | null;
-      } | null;
-    } | null;
   }> | null;
+  stepsEyebrow: string | null;
   stepsHeading: string | null;
   stepsText: string | null;
   steps: Array<{
@@ -826,6 +827,7 @@ export type HOME_QUERY_RESULT = {
     text: string | null;
   }> | null;
   about: {
+    eyebrow: string | null;
     heading: string | null;
     text: Array<{
       children?: Array<{
@@ -869,6 +871,7 @@ export type HOME_QUERY_RESULT = {
       } | null;
     } | null;
   } | null;
+  ourWorkEyebrow: string | null;
   ourWorkHeading: string | null;
   ourWorkText: string | null;
   ourWorkServices: Array<string> | null;
@@ -931,6 +934,7 @@ export type HOME_QUERY_RESULT = {
       } | null;
     } | null;
   } | null;
+  testimonialsEyebrow: string | null;
   testimonialsHeading: string | null;
   testimonials: Array<{
     _id: string;
@@ -967,6 +971,7 @@ export type HOME_QUERY_RESULT = {
       } | null;
     } | null;
   }> | null;
+  serviceAreaEyebrow: string | null;
   serviceAreaHeading: string | null;
   serviceAreaText: string | null;
   faqs: Array<{
@@ -992,11 +997,15 @@ export type HOME_QUERY_RESULT = {
     }> | null;
     tags: Array<string> | null;
   }> | null;
+  faqEyebrow: string | null;
+  faqHeading: string | null;
   faqBadges: Array<string> | null;
+  contactEyebrow: string | null;
   contactHeading: string | null;
   contactText: string | null;
   contactArea: string | null;
   contactNote: string | null;
+  contactRatingLabel: string | null;
   seo: {
     metaTitle: string | null;
     metaDescription: string | null;
@@ -1614,7 +1623,7 @@ export type ALL_ROOT_SLUGS_QUERY_RESULT = Array<
 declare global {
   interface SanityQueries {
     '*[_type == "siteSettings"][0]{ businessName, phone, email, address, hours, rating, trustBadges[]{ _key, label, icon{ asset->{ _id, url } } }, certificationLogos[]{ _key, alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, serviceAreaTowns, socialLinks[]{ _key, label, url }, footerText, defaultSeo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, hubspotPortalId, hubspotFormGuid }': SETTINGS_QUERY_RESULT;
-    '*[_type == "homePage"][0]{ trustBar[]{ _key, label, icon{ asset->{ _id, url } } }, hero{ eyebrow, headline, sub, primaryCtaLabel, primaryCtaHref, secondaryCtaLabel, secondaryCtaHref, trustPoints, image{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, servicesHeading, servicesText, services[]->{ _id, title, "slug": slug.current, eyebrow, shortDescription, hero{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, audienceHeading, audiences[]{ _key, eyebrow, title, text, icon{ asset->{ _id, url } } }, stepsHeading, stepsText, steps[]{ _key, title, duration, text }, about{ heading, text, reasons[]{ _key, title, text }, guaranteeTitle, guaranteeText, image{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, ourWorkHeading, ourWorkText, ourWorkServices, ourWorkProject->{ _id, title, "slug": slug.current, category->{ title, "slug": slug.current }, location, duration, heroImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, beforeImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, afterImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, testimonialsHeading, testimonials[]->{ _id, quote, attribution, locationOrType, rating, verified, videoUrl, videoThumbnail{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, badgeStrip[]{ _key, label, icon{ asset->{ _id, url } } }, serviceAreaHeading, serviceAreaText, faqs[]->{ _id, question, answer, tags }, faqBadges, contactHeading, contactText, contactArea, contactNote, seo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } } }': HOME_QUERY_RESULT;
+    '*[_type == "homePage"][0]{ trustBar[]{ _key, label, icon{ asset->{ _id, url } } }, hero{ eyebrow, headline, sub, primaryCtaLabel, primaryCtaHref, secondaryCtaLabel, secondaryCtaHref, trustPoints, image{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, servicesEyebrow, servicesHeading, servicesText, services[]->{ _id, title, "slug": slug.current, eyebrow, shortDescription, hero{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, audiencesEyebrow, audienceHeading, audiences[]{ _key, eyebrow, title, text }, stepsEyebrow, stepsHeading, stepsText, steps[]{ _key, title, duration, text }, about{ eyebrow, heading, text, reasons[]{ _key, title, text }, guaranteeTitle, guaranteeText, image{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, ourWorkEyebrow, ourWorkHeading, ourWorkText, ourWorkServices, ourWorkProject->{ _id, title, "slug": slug.current, category->{ title, "slug": slug.current }, location, duration, heroImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, beforeImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, afterImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, testimonialsEyebrow, testimonialsHeading, testimonials[]->{ _id, quote, attribution, locationOrType, rating, verified, videoUrl, videoThumbnail{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, badgeStrip[]{ _key, label, icon{ asset->{ _id, url } } }, serviceAreaEyebrow, serviceAreaHeading, serviceAreaText, faqs[]->{ _id, question, answer, tags }, faqEyebrow, faqHeading, faqBadges, contactEyebrow, contactHeading, contactText, contactArea, contactNote, contactRatingLabel, seo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } } }': HOME_QUERY_RESULT;
     '*[_type == "service"] | order(order asc){ _id, title, "slug": slug.current, order, eyebrow, shortDescription, hero{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }': SERVICES_QUERY_RESULT;
     '*[_type == "service" && slug.current == $slug][0]{ _id, title, "slug": slug.current, order, eyebrow, shortDescription, hero{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, includedItems[]{ _key, title, text, icon{ asset->{ _id, url } } }, steps[]{ _key, title, duration, text }, testimonials[]->{ _id, quote, attribution, locationOrType, rating, verified, videoUrl, videoThumbnail{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, faqs[]->{ _id, question, answer, tags }, projectsHeading, projectsText, relatedProjects[]->{ _id, title, "slug": slug.current, category->{ title, "slug": slug.current }, location, duration, heroImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, ctaHeading, ctaText, seo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } } }': SERVICE_BY_SLUG_QUERY_RESULT;
     '*[_type == "project"] | order(_createdAt desc){ _id, title, "slug": slug.current, category->{ title, "slug": slug.current }, location, duration, heroImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }': PROJECTS_QUERY_RESULT;

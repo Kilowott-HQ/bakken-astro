@@ -3,7 +3,7 @@
 import Img from '../Img.astro';
 import Stars from '../Stars.astro';
 import { compact, telHref } from '../../lib/content';
-import type { ImageWithAlt } from '../../lib/types';
+import type { ImageWithAlt, Rating } from '../../lib/types';
 
 interface Props {
   eyebrow?: string | null;
@@ -15,6 +15,8 @@ interface Props {
   secondaryCtaHref?: string | null;
   image?: ImageWithAlt | null;
   phone?: string | null;
+  /** Site rating; the stars show only when verified. */
+  rating?: Rating;
   trustPoints?: ReadonlyArray<string | null> | null;
   /** Local image when the content has no Sanity asset (fixtures / dev). */
   fallbackSrc?: string;
@@ -30,11 +32,13 @@ const {
   secondaryCtaHref,
   image,
   phone,
+  rating,
   trustPoints,
   fallbackSrc,
 } = Astro.props;
 
 const callHref = secondaryCtaHref || (phone ? telHref(phone) : null);
+const showStars = Boolean(rating?.verified && typeof rating.value === 'number');
 const POINTS = compact(trustPoints).filter(Boolean);
 ---
 
@@ -68,7 +72,7 @@ const POINTS = compact(trustPoints).filter(Boolean);
       {
         POINTS.map((p, i) => (
           <li>
-            {i === 0 && <Stars value={5} showValue={false} />}
+            {i === 0 && showStars && rating && <Stars value={rating.value ?? 0} showValue={false} />}
             <span>{p}</span>
           </li>
         ))

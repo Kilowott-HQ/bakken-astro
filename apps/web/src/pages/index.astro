@@ -56,6 +56,7 @@ const faqBadges = compact(home?.faqBadges).map((label, i) => ({ _key: `fb${i}`, 
         secondaryCtaHref={home.hero.secondaryCtaHref}
         image={home.hero.image}
         phone={settings?.phone}
+        rating={settings?.rating}
         trustPoints={home.hero.trustPoints}
         fallbackSrc={heroFallback}
       />
@@ -63,13 +64,14 @@ const faqBadges = compact(home?.faqBadges).map((label, i) => ({ _key: `fb${i}`, 
   }
   <ServicesGrid
     services={home?.services}
+    eyebrow={home?.servicesEyebrow ?? null}
     heading={home?.servicesHeading}
     text={home?.servicesText}
     fallbackSrc={heroFallback}
   />
-  <Audiences items={home?.audiences} heading={home?.audienceHeading} />
-  <HowItWorks steps={home?.steps} heading={home?.stepsHeading} text={home?.stepsText} />
-  <WhyBakken heading={home?.about?.heading} text={home?.about?.text} image={home?.about?.image}
+  <Audiences items={home?.audiences} eyebrow={home?.audiencesEyebrow} heading={home?.audienceHeading} />
+  <HowItWorks steps={home?.steps} eyebrow={home?.stepsEyebrow ?? null} heading={home?.stepsHeading} text={home?.stepsText} />
+  <WhyBakken eyebrow={home?.about?.eyebrow} heading={home?.about?.heading} text={home?.about?.text} image={home?.about?.image}
     reasons={home?.about?.reasons}
     guaranteeTitle={home?.about?.guaranteeTitle}
     guaranteeText={home?.about?.guaranteeText}
@@ -79,6 +81,7 @@ const faqBadges = compact(home?.faqBadges).map((label, i) => ({ _key: `fb${i}`, 
       <BeforeAfter
         before={project.beforeImage}
         after={project.afterImage}
+        eyebrow={home?.ourWorkEyebrow ?? null}
         heading={home?.ourWorkHeading}
         text={home?.ourWorkText}
         location={project.location}
@@ -92,18 +95,21 @@ const faqBadges = compact(home?.faqBadges).map((label, i) => ({ _key: `fb${i}`, 
   <Testimonials
     testimonials={home?.testimonials}
     rating={settings?.rating}
+    eyebrow={home?.testimonialsEyebrow ?? null}
     heading={home?.testimonialsHeading}
     fallbackSrc={whyFallback}
   />
   <BadgeStrip items={home?.badgeStrip} />
-  <ServiceArea towns={settings?.serviceAreaTowns} heading={home?.serviceAreaHeading} text={home?.serviceAreaText} />
-  <Faq faqs={home?.faqs} phone={settings?.phone} badges={faqBadges} />
+  <ServiceArea towns={settings?.serviceAreaTowns} eyebrow={home?.serviceAreaEyebrow ?? null} heading={home?.serviceAreaHeading} text={home?.serviceAreaText} />
+  <Faq faqs={home?.faqs} eyebrow={home?.faqEyebrow ?? null} heading={home?.faqHeading ?? null} phone={settings?.phone} badges={faqBadges} />
   <Contact
     heading={home?.contactHeading}
     text={home?.contactText}
     phone={settings?.phone}
     email={settings?.email}
     rating={settings?.rating}
+    eyebrow={home?.contactEyebrow}
+    ratingLabel={home?.contactRatingLabel}
     area={home?.contactArea}
     note={home?.contactNote}
   />

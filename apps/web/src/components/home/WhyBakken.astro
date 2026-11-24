@@ -1,7 +1,7 @@
 ---
 /**
  * Figma: Homepage › why Bakken (961:21439). Photo left, heading + six reason rows right, guarantee card.
- * The reason rows are fixed Figma copy (the homePage schema only carries heading, text and image).
+ * All copy (eyebrow, heading, reasons, guarantee) comes from the homePage document.
  */
 import { compact } from '../../lib/content';
 import Section from '../Section.astro';
@@ -23,7 +23,7 @@ interface Props {
   fallbackSrc?: string;
 }
 
-const { heading, text, image, reasons: rawReasons, guaranteeTitle, guaranteeText, id = 'why-us', eyebrow = 'Why Bakken', fallbackSrc } = Astro.props;
+const { heading, text, image, reasons: rawReasons, guaranteeTitle, guaranteeText, id = 'why-us', eyebrow, fallbackSrc } = Astro.props;
 const headingId = `${id}-title`;
 
 const reasons = compact(rawReasons).filter((r) => r.title);
