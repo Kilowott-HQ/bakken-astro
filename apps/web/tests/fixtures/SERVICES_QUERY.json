@@ -1,0 +1,38 @@
+[
+  {
+    "_id": "service-weekly-maintenance",
+    "title": "Weekly Maintenance",
+    "slug": "weekly-maintenance",
+    "order": 1,
+    "eyebrow": "Maintenance",
+    "shortDescription": "Weekly mowing, edging, and trimming through the growing season.",
+    "hero": null
+  },
+  {
+    "_id": "service-seasonal-cleanups",
+    "title": "Seasonal Cleanups",
+    "slug": "seasonal-cleanups",
+    "order": 2,
+    "eyebrow": "Cleanups",
+    "shortDescription": "Spring and fall cleanups that reset beds, lawns and hard surfaces.",
+    "hero": null
+  },
+  {
+    "_id": "service-snow-ice-control",
+    "title": "Snow & Ice Control",
+    "slug": "snow-ice-control",
+    "order": 3,
+    "eyebrow": "Winter",
+    "shortDescription": "Plowing, shovelling and de-icing to keep lots and walkways safe.",
+    "hero": null
+  },
+  {
+    "_id": "service-service-work",
+    "title": "Service Work",
+    "slug": "service-work",
+    "order": 4,
+    "eyebrow": "Projects",
+    "shortDescription": "Planting, repairs and one-off jobs handled by the same trusted crew.",
+    "hero": null
+  }
+]

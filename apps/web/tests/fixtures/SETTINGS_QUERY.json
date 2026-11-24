@@ -2,14 +2,80 @@
   "businessName": "Bakken Landscape",
   "phone": "(555) 010-0142",
   "email": "hello@example.com",
-  "address": { "street": "100 Example Road", "city": "Exampleville", "region": "MN", "postalCode": "55000", "country": "US" },
+  "address": {
+    "street": "100 Example Road",
+    "city": "Exampleville",
+    "region": "MN",
+    "postalCode": "55000",
+    "country": "US"
+  },
   "hours": "Mon-Fri 8am-5pm",
-  "rating": { "value": 4.9, "count": 120, "verified": true },
-  "trustBadges": [],
+  "rating": {
+    "value": 4.9,
+    "count": 120,
+    "verified": true
+  },
+  "trustBadges": [
+    {
+      "_key": "tb1",
+      "label": "4.9★ Google Rating",
+      "icon": null
+    },
+    {
+      "_key": "tb2",
+      "label": "BBB A+ Accredited",
+      "icon": null
+    },
+    {
+      "_key": "tb3",
+      "label": "Fully Licensed & Insured",
+      "icon": null
+    },
+    {
+      "_key": "tb4",
+      "label": "Same-Day Estimates",
+      "icon": null
+    },
+    {
+      "_key": "tb5",
+      "label": "1,200+ Projects Completed",
+      "icon": null
+    },
+    {
+      "_key": "tb6",
+      "label": "Satisfaction Guaranteed",
+      "icon": null
+    },
+    {
+      "_key": "tb7",
+      "label": "Commercial & Residential",
+      "icon": null
+    }
+  ],
   "certificationLogos": [],
-  "serviceAreaTowns": ["Exampleville", "Sampleton"],
-  "socialLinks": [],
-  "footerText": "Placeholder footer text.",
+  "serviceAreaTowns": [
+    "Exampleville",
+    "Sampleton",
+    "Lakeview",
+    "Rivermouth",
+    "Hillcrest",
+    "Oakdale",
+    "Pine Hollow",
+    "Greater Example Valley"
+  ],
+  "socialLinks": [
+    {
+      "_key": "s1",
+      "label": "Facebook",
+      "url": "https://www.facebook.com/example"
+    },
+    {
+      "_key": "s2",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/example"
+    }
+  ],
+  "footerText": "Fully licensed and insured, with 20+ years of happy customers and satisfaction guaranteed.",
   "defaultSeo": {
     "metaTitle": "Bakken Landscape | Landscaping Services",
     "metaDescription": "Placeholder description for the Bakken Landscape website.",
