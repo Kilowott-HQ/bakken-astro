@@ -4,6 +4,7 @@
  * The quote card is a placeholder: Task 11 mounts the HubSpot form inside #quote.
  */
 import Icon from '../Icon.astro';
+import QuoteForm from '../QuoteForm.astro';
 import Stars from '../Stars.astro';
 import { compact, telHref } from '../../lib/content';
 import type { Rating } from '../../lib/types';
@@ -94,6 +95,7 @@ const showRating = Boolean(rating?.verified && typeof rating.value === 'number')
     <div id="quote" class="contact-intro__quote">
       {formHeading && <h2 class="contact-intro__quote-title">{formHeading}</h2>}
       {formNote && <p class="contact-intro__quote-note">{formNote}</p>}
+      <QuoteForm idPrefix="contact-qf" pageName="Contact" />
       {
         phone && (
           <a class="btn btn--primary contact-intro__quote-call" href={telHref(phone)}>

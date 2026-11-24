@@ -65,6 +65,15 @@ export const siteSettings = defineType({
         defineField({ name: 'clientLabel', title: 'Client label', type: 'string', description: 'e.g. "Client"' }),
       ],
     }),
+    defineField({
+      name: 'formMessages',
+      title: 'Quote form messages',
+      type: 'object',
+      fields: [
+        defineField({ name: 'success', type: 'text', rows: 2 }),
+        defineField({ name: 'error', type: 'text', rows: 2, description: 'Use {phone} where the phone number should appear.' }),
+      ],
+    }),
     defineField({ name: 'footerText', type: 'text', rows: 3 }),
     defineField({ name: 'defaultSeo', title: 'Default SEO', type: 'seo' }),
     defineField({ name: 'hubspotPortalId', title: 'HubSpot portal ID', type: 'string' }),

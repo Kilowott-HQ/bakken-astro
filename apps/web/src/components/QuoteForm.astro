@@ -1,0 +1,143 @@
+---
+/**
+ * Quote request form. Progressive enhancement: posts to /api/quote (303 round trip) without JS;
+ * <quote-form> upgrades it to a fetch submit and lazy-loads Cloudflare Turnstile near the viewport.
+ */
+import { getSiteData } from '../lib/site';
+
+interface Props {
+  /** Unique id prefix so the form can appear once per page without id clashes. */
+  idPrefix?: string;
+  pageName?: string;
+}
+
+const { idPrefix = 'qf', pageName = 'Website' } = Astro.props;
+const { settings, services } = await getSiteData();
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+const phone = settings?.phone || '';
+const success = settings?.formMessages?.success || 'Thanks, your request is in. We will be in touch shortly.';
+const errorTpl =
+  settings?.formMessages?.error ||
+  'Something went wrong sending your request. Please call us at {phone} or try again.';
+const errorMsg = errorTpl.replace('{phone}', phone);
+const submitLabel = settings?.ctaLabels?.quote || 'Get a free quote';
+const options = [...services.map((s) => s.title).filter(Boolean), 'Not sure yet'];
+const id = (n: string) => `${idPrefix}-${n}`;
+---
+
+<quote-form data-sitekey={siteKey} data-success={success} data-error={errorMsg} class="qf">
+  <form method="post" action="/api/quote/" novalidate>
+    <div class="qf__field">
+      <label for={id('fullName')}>Full name</label>
+      <input id={id('fullName')} name="fullName" type="text" autocomplete="name" required aria-describedby={id('fullName-err')} />
+      <p class="qf__err" id={id('fullName-err')} hidden>Please enter your name.</p>
+    </div>
+    <div class="qf__field">
+      <label for={id('phone')}>Phone</label>
+      <input id={id('phone')} name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby={id('phone-err')} />
+      <p class="qf__err" id={id('phone-err')} hidden>Please enter a valid phone number.</p>
+    </div>
+    <div class="qf__field">
+      <label for={id('email')}>Email</label>
+      <input id={id('email')} name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby={id('email-err')} />
+      <p class="qf__err" id={id('email-err')} hidden>Please enter a valid email address.</p>
+    </div>
+    <div class="qf__field">
+      <label for={id('service')}>Service</label>
+      <select id={id('service')} name="service" autocomplete="off">
+        {options.map((o, i) => <option value={o} selected={i === options.length - 1}>{o}</option>)}
+      </select>
+    </div>
+    <div class="qf__field">
+      <label for={id('message')}>Message <span class="qf__opt">(optional)</span></label>
+      <textarea id={id('message')} name="message" rows="4" placeholder="Property size, goals, timing..." autocomplete="off"></textarea>
+    </div>
+    <div class="qf__hp" aria-hidden="true">
+      <label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+    </div>
+    <input type="hidden" name="pageUri" value={Astro.url.href} />
+    <input type="hidden" name="pageName" value={pageName} />
+    <div class="qf__ts" data-turnstile></div>
+    <button type="submit" class="btn btn--primary qf__submit">{submitLabel}</button>
+  </form>
+  <div class="qf__status" role="status" aria-live="polite" tabindex="-1" data-status></div>
+</quote-form>
+
+<script>
+  import '../elements/quote-form';
+</script>
+
+<style>
+  .qf form {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .qf form[hidden] {
+    display: none;
+  }
+  .qf__field {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .qf label {
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .qf__opt {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .qf input:not([type='hidden']),
+  .qf select,
+  .qf textarea {
+    width: 100%;
+    min-height: var(--tap);
+    padding: var(--space-2) var(--space-3);
+    font: inherit;
+    font-size: 1rem; /* 16px: prevents iOS zoom on focus */
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--muted);
+    border-radius: var(--radius-md);
+  }
+  .qf textarea {
+    resize: vertical;
+  }
+  .qf input[aria-invalid='true'] {
+    border-color: #b3261e;
+  }
+  .qf__err {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    color: #b3261e;
+  }
+  .qf__hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .qf__submit {
+    min-height: var(--tap);
+    justify-self: start;
+  }
+  .qf__submit[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .qf__status {
+    font-family: var(--font-ui);
+    font-size: var(--fs-body);
+    color: var(--ink);
+  }
+  .qf__status:not(:empty) {
+    margin-block-start: var(--space-4);
+  }
+  .qf__status[data-kind='error'] {
+    color: #b3261e;
+  }
+</style>
