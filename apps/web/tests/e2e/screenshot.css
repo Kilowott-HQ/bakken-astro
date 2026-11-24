@@ -1,0 +1,5 @@
+/* Injected only while taking full-page snapshots: the fixed mobile quote bar would otherwise be
+   painted mid-page in a full-page capture. Its behaviour is covered by components.spec.ts. */
+.sticky-cta {
+  visibility: hidden !important;
+}

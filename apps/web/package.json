@@ -13,7 +13,9 @@
     "astro": "astro",
     "typecheck": "astro check",
     "test": "vitest run --passWithNoTests",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "build:e2e": "cross-env USE_FIXTURES=1 PUBLIC_KITCHEN_SINK=1 astro build",
+    "serve:e2e": "sirv .vercel/output/static --port 4321 --host localhost"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
@@ -26,7 +28,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.0",
     "@playwright/test": "1.65.1",
+    "cross-env": "10.1.0",
+    "sirv-cli": "3.0.1",
     "typescript": "6.0.3",
     "vitest": "5.1.1"
   }
