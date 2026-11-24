@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    { "source": "/our-work/", "destination": "/projects/", "permanent": true },
+    { "source": "/category/:slug/", "destination": "/projects/?category=:slug", "permanent": true },
+    { "source": "/services/", "destination": "/#services", "permanent": true },
+    { "source": "/feed/", "destination": "/", "permanent": true },
+    { "source": "/:path*/feed/", "destination": "/", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/wp-admin/:path*", "destination": "/410/" },
+    { "source": "/wp-login.php", "destination": "/410/" },
+    { "source": "/xmlrpc.php", "destination": "/410/" }
+  ]
+}

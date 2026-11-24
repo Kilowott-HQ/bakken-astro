@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteData } from '../lib/site';
+import { resolveSeo } from '../lib/seo';
+
+// Target of the vercel.json rewrites for legacy WordPress endpoints (wp-admin, wp-login.php, xmlrpc.php).
+const { settings } = await getSiteData();
+const seo = { ...resolveSeo({ path: '/410/', title: 'Gone', seo: { noindex: true } }, settings), noindex: true };
+---
+
+<BaseLayout seo={seo} businessName={settings?.businessName ?? undefined}>
+  <section class="container" style="padding-block: var(--space-16)">
+    <p class="eyebrow">410</p>
+    <h1>This page is gone</h1>
+    <p class="section-lead">This address no longer exists. <a href="/">Back to home</a>.</p>
+  </section>
+</BaseLayout>

@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
+import { sitemapFilter } from './src/lib/sitemap';
 
 /**
  * Dev-only component gallery at /_dev/kitchen-sink/. The route exists only when the build or dev
@@ -26,5 +27,5 @@ export default defineConfig({
   trailingSlash: 'always',
   output: 'static',
   adapter: vercel(),
-  integrations: [kitchenSink(), sitemap({ filter: (page) => !page.includes('/_dev/') })],
+  integrations: [kitchenSink(), sitemap({ filter: sitemapFilter })],
 });
