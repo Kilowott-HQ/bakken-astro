@@ -3,14 +3,17 @@
   "private": true,
   "version": "0.0.1",
   "workspaces": [
-    "apps/*"
+    "apps/*",
+    "scripts/*"
   ],
   "scripts": {
     "dev:web": "npm run dev -w apps/web",
     "dev:studio": "npm run dev -w apps/studio",
     "build": "npm run build -w apps/web -w apps/studio",
-    "test": "npm run test -w apps/web -w apps/studio",
-    "typecheck": "npm run typecheck -w apps/web -w apps/studio",
-    "typegen": "npm run typegen -w apps/studio"
+    "test": "npm run test -w apps/web -w apps/studio -w scripts/migrate",
+    "typecheck": "npm run typecheck -w apps/web -w apps/studio -w scripts/migrate",
+    "typegen": "npm run typegen -w apps/studio",
+    "migrate:import": "npm run import -w scripts/migrate --",
+    "migrate:seed": "npm run seed -w scripts/migrate --"
   }
 }

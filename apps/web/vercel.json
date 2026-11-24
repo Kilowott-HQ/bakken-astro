@@ -1,14 +1,199 @@
 {
   "redirects": [
-    { "source": "/our-work/", "destination": "/projects/", "permanent": true },
-    { "source": "/category/:slug/", "destination": "/projects/?category=:slug", "permanent": true },
-    { "source": "/services/", "destination": "/#services", "permanent": true },
-    { "source": "/feed/", "destination": "/", "permanent": true },
-    { "source": "/:path*/feed/", "destination": "/", "permanent": true }
+    {
+      "source": "/our-work/",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/category/:slug/",
+      "destination": "/projects/?category=:slug",
+      "permanent": true
+    },
+    {
+      "source": "/services/",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/feed/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*/feed/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "43"
+        }
+      ],
+      "destination": "/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "56"
+        }
+      ],
+      "destination": "/cultus-lake-patio-fire-pit/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "57"
+        }
+      ],
+      "destination": "/rosedale-acreage-perimeter-fence/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "58"
+        }
+      ],
+      "destination": "/yarrow-community-field-renewal/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "59"
+        }
+      ],
+      "destination": "/sardis-strata-grounds-program/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "60"
+        }
+      ],
+      "destination": "/downtown-chilliwack-retail-plaza/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "61"
+        }
+      ],
+      "destination": "/fraser-valley-commercial-grounds/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "64"
+        }
+      ],
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "70"
+        }
+      ],
+      "destination": "/willow-creek-retreat/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "92"
+        }
+      ],
+      "destination": "/services/weekly-maintenance/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "93"
+        }
+      ],
+      "destination": "/services/seasonal-cleanups/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "94"
+        }
+      ],
+      "destination": "/services/snow-ice-control/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "95"
+        }
+      ],
+      "destination": "/services/service-work/",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/wp-admin/:path*", "destination": "/410/" },
-    { "source": "/wp-login.php", "destination": "/410/" },
-    { "source": "/xmlrpc.php", "destination": "/410/" }
+    {
+      "source": "/wp-admin/:path*",
+      "destination": "/410/"
+    },
+    {
+      "source": "/wp-login.php",
+      "destination": "/410/"
+    },
+    {
+      "source": "/xmlrpc.php",
+      "destination": "/410/"
+    }
   ]
 }

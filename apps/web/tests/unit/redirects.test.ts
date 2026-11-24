@@ -31,6 +31,24 @@ describe('vercel.json redirects', () => {
   });
 });
 
+describe('legacy /?p=ID redirects', () => {
+  const ids: { id: number; path: string }[] = JSON.parse(
+    readFileSync(new URL('../../../../scripts/migrate/seed-data/wp-id-redirects.json', import.meta.url), 'utf8'),
+  );
+  it('covers every WP id', () => expect(ids.length).toBeGreaterThanOrEqual(13));
+  for (const { id, path } of ids) {
+    it('/?p=' + id + ' -> ' + path + ' (permanent)', () => {
+      const r = cfg.redirects.find(
+        (x: { source: string; has?: { type: string; key: string; value: string }[] }) =>
+          x.source === '/' && x.has?.some((h) => h.type === 'query' && h.key === 'p' && h.value === String(id)),
+      );
+      expect(r, 'missing redirect for ?p=' + id).toBeDefined();
+      expect(r.destination).toBe(path);
+      expect(r.permanent).toBe(true);
+    });
+  }
+});
+
 describe('sitemap filter', () => {
   it('excludes 404, 410, api and dev routes', () => {
     for (const p of ['/404/', '/410/', '/api/quote/', '/_dev/kitchen-sink/']) {
