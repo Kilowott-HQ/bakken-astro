@@ -245,11 +245,18 @@ const NOTE_ICONS = ['dollar', 'shield'] as const;
   @media (min-width: 1024px) {
     .contact-intro {
       grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
-      gap: var(--space-16);
+      gap: var(--space-12);
     }
 
     .contact-intro__quote {
       padding: var(--space-10);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    /* Figma: form card ≈576px wide at 1440 (copy column takes the rest). */
+    .contact-intro {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
     }
   }
 </style>
