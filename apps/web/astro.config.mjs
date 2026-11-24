@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
+import { fileURLToPath } from 'node:url';
 import { sitemapFilter } from './src/lib/sitemap';
 
 /**
@@ -27,5 +28,7 @@ export default defineConfig({
   trailingSlash: 'always',
   output: 'static',
   adapter: vercel(),
+  // read the monorepo-root .env for local dev/build (Vercel injects real env vars)
+  vite: { envDir: fileURLToPath(new URL('../../', import.meta.url)) },
   integrations: [kitchenSink(), sitemap({ filter: sitemapFilter })],
 });

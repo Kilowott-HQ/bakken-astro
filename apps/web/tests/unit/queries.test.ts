@@ -13,4 +13,9 @@ describe('queries', () => {
     expect(queries.QUERY_NAMES.size).toBe(exported.length);
     expect(exported.length).toBe(10);
   });
+  it('drops unresolved (weak/unpublished) testimonial references', () => {
+    const withTestimonials = exported.map(([, v]) => v as string).filter((q) => q.includes('testimonials[]->'));
+    expect(withTestimonials.length).toBe(3);
+    for (const q of withTestimonials) expect(q.split('}[defined(_id)]').length - 1).toBe(q.split('testimonials[]->').length - 1);
+  });
 });

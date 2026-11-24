@@ -7,13 +7,14 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { makeClient, parseArgs } from './lib.ts';
+import { makeClient, mediaCachePath, parseArgs } from './lib.ts';
 import { wpCategoryToCategory, wpPostToProject, wpServiceToService, type WpCategory, type WpMediaInfo, type WpPost, type WpService } from './transform.ts';
 
 const WP = 'https://bakken-29225.roald-dfw.servebolt.cloud';
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
-const CACHE = here('.cache/media-map.json');
 const { dataset, dryRun } = parseArgs(process.argv.slice(2));
+// assets live per dataset, so the wpMediaId -> asset id cache is per dataset too
+const CACHE = here(mediaCachePath(dataset));
 
 const json = async <T>(url: string): Promise<T> => {
   const r = await fetch(url);
@@ -75,7 +76,9 @@ if (client) {
 // legacy URL inventory (WP sitemaps + /?p=ID shortlinks) and id -> path map used by vercel.json redirects
 const sitemapUrls: string[] = [];
 for (const s of ['posts-post-1', 'posts-page-1', 'posts-service-1', 'taxonomies-category-1']) {
-  const xml = await (await fetch(`${WP}/wp-sitemap-${s}.xml`)).text();
+  const res = await fetch(`${WP}/wp-sitemap-${s}.xml`);
+  if (!res.ok) throw new Error(`sitemap ${s} -> ${res.status}; aborting before overwriting legacy-urls.json`);
+  const xml = await res.text();
   for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) sitemapUrls.push(m[1]);
 }
 const idMap = [

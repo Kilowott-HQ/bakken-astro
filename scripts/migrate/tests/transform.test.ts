@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { mediaCachePath, parseArgs } from '../lib.ts';
 import { wpCategoryToCategory, wpPostToProject, wpServiceToService, type WpCategory, type WpPost } from '../transform.ts';
 
 const cats: WpCategory[] = [
@@ -58,5 +59,17 @@ describe('wpServiceToService / wpCategoryToCategory', () => {
   it('builds a category and skips uncategorized', () => {
     expect(wpCategoryToCategory(cats[1])).toMatchObject({ _id: 'category-hardscapes', _type: 'projectCategory', title: 'Hardscapes' });
     expect(wpCategoryToCategory(cats[0])).toBeNull();
+  });
+});
+
+describe('lib', () => {
+  it('keys the media cache by dataset', () => {
+    expect(mediaCachePath('development')).not.toBe(mediaCachePath('production'));
+    expect(mediaCachePath('development')).toContain('development');
+  });
+  it('rejects a missing or flag-like dataset value', () => {
+    expect(() => parseArgs(['--dataset', '--dry-run'])).toThrow();
+    expect(() => parseArgs(['--dry-run'])).toThrow();
+    expect(parseArgs(['--dataset', 'development', '--dry-run'])).toEqual({ dataset: 'development', dryRun: true });
   });
 });

@@ -43,7 +43,7 @@ function register(map: Map<string, Doc>, id: string, d: Doc, what: string) {
 function toRef(o: any, type: string): Record<string, unknown> {
   if (type === 'testimonial') {
     const id = `testimonial-${h(o.quote + o.attribution)}`;
-    register(testimonials, id, { _id: `drafts.${id}`, _type: 'testimonial', ...clean(pick(o, ['quote', 'attribution', 'locationOrType', 'rating', 'verified'])) }, 'testimonial');
+    register(testimonials, id, { _id: `drafts.${id}`, _type: 'testimonial', ...clean(pick(o, ['quote', 'locationOrType', 'rating', 'verified']) /* attribution left blank for editors */) }, 'testimonial');
     return { _type: 'reference', _ref: id, _weak: true, _strengthenOnPublish: { type: 'testimonial' } };
   }
   if (type === 'faq') {
@@ -114,7 +114,7 @@ published.push(doc('projectsPage', 'projectsPage', ppRest));
 statsDrafts.push({ id: 'projectsPage', stats: clean(ppStats, 'stats') });
 
 for (const [slug, p] of Object.entries<any>(fx('PROJECT_BY_SLUG'))) {
-  const { _id, stats, ...rest } = p;
+  const { _id, stats, client: _client, ...rest } = p; // client name left blank for editors
   published.push(doc(`project-${slug}`, 'project', rest));
   statsDrafts.push({ id: `project-${slug}`, stats: clean(stats, 'stats') });
 }
@@ -147,10 +147,21 @@ if (client) {
   // draft copies carrying the stats: copy the (merged) published doc and add stats; createIfNotExists keeps re-runs safe
   for (const { id, stats } of statsDrafts) {
     if (!stats) continue;
-    const pub = await client.getDocument(id);
+    const pub: any = await client.getDocument(id);
     if (!pub) throw new Error(`published ${id} missing`);
+    // never resurrect stats an editor already published or has a draft for
+    if (pub.stats?.length || (await client.getDocument(`drafts.${id}`))) { statsDraftCount--; continue; }
     await client.createIfNotExists({ ...pub, _id: `drafts.${id}`, stats } as any);
   }
+}
+
+if (client && process.argv.includes('--clear-placeholder-names')) {
+  // one-off: unset the invented names seeded by earlier runs (setIfMissing cannot remove them)
+  const ids: string[] = await client.fetch(`*[_type in ["testimonial","project"]]._id`);
+  const tx = client.transaction();
+  for (const id of ids) tx.patch(id, (p) => p.unset(id.includes('testimonial-') ? ['attribution'] : ['client']));
+  await tx.commit();
+  console.log(`cleared placeholder names on ${ids.length} docs`);
 }
 
 const by = (t: string) => writes.filter((d) => d._type === t).length;
