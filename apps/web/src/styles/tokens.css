@@ -49,6 +49,8 @@
   --on-dark-line: rgb(255 255 255 / 18%);
   --scrim: linear-gradient(180deg, rgb(11 20 13 / 0%) 45%, rgb(11 20 13 / 72%) 100%);
   --scrim-strong: rgb(11 20 13 / 55%);
+  --hero-shade: rgb(17 17 17 / 70%);
+  --field-bg: #ececec;
 
   /* Breakpoints (documentation only: custom properties cannot be used in media queries) */
   --bp-sm: 640px;

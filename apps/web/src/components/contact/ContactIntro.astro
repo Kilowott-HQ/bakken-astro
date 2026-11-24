@@ -28,7 +28,8 @@ interface Props {
 
 const { eyebrow, heading, text, phone, email, area, rating, image, avatars, pullQuote, formHeading, formNote } = Astro.props;
 const notes = compact(Astro.props.notes).filter(Boolean);
-const footnote = notes.slice(0, 2).join(' \u00b7 ');
+// Figma (Contact): the selling points are outlined pills with icons, pinned under the copy.
+const NOTE_ICONS = ['dollar', 'shield'] as const;
 ---
 
 <section id="contact" class="section tone-dark contact-intro-wrap" aria-labelledby="contact-title">
@@ -73,7 +74,18 @@ const footnote = notes.slice(0, 2).join(' \u00b7 ');
         }
       </ul>
       <ReviewPill avatars={avatars} count={rating?.count} quote={pullQuote} />
-      {footnote && <p class="contact-intro__note">{footnote}</p>}
+      {
+        notes.length > 0 && (
+          <ul class="contact-intro__pills" role="list">
+            {notes.slice(0, 2).map((n, i) => (
+              <li class="contact-intro__pill">
+                <Icon name={NOTE_ICONS[i] ?? 'check'} size={16} />
+                <span>{n}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
     </div>
 
     <div id="quote" class="contact-intro__quote">
@@ -102,7 +114,37 @@ const footnote = notes.slice(0, 2).join(' \u00b7 ');
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(90deg, rgb(11 20 13 / 88%), rgb(11 20 13 / 55%));
+    /* Figma: photo stays visible; only a soft dark wash behind the copy. */
+    background: linear-gradient(90deg, rgb(11 20 13 / 72%), rgb(11 20 13 / 30%) 70%, rgb(11 20 13 / 15%));
+  }
+
+  .contact-intro__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contact-intro__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--on-dark-faint);
+    border-radius: var(--radius-pill);
+    background: var(--on-dark-line);
+    font-family: var(--font-ui);
+    font-size: var(--fs-trust);
+    font-weight: 600;
+    color: var(--on-dark);
+  }
+
+  /* Figma: compact brand-green review pill, hugging its content. */
+  .contact-intro__copy :global(.rpill) {
+    justify-self: start;
+    background: var(--green-800);
   }
 
   .contact-intro {
@@ -127,7 +169,7 @@ const footnote = notes.slice(0, 2).join(' \u00b7 ');
     padding: 0;
     list-style: none;
     font-family: var(--font-ui);
-    font-size: var(--fs-lead);
+    font-size: var(--fs-ui);
   }
 
   .contact-intro__details a,
@@ -137,6 +179,7 @@ const footnote = notes.slice(0, 2).join(' \u00b7 ');
     gap: var(--space-3);
     min-height: var(--tap);
     color: var(--on-dark);
+    text-decoration: none;
   }
 
   .contact-intro__proof {

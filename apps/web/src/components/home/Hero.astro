@@ -1,6 +1,7 @@
 ---
 /** Figma: Homepage › hero (961:21325). Full-bleed photo, left-aligned copy, two CTAs and three trust points. */
 import Img from '../Img.astro';
+import Icon from '../Icon.astro';
 import Stars from '../Stars.astro';
 import { compact, telHref } from '../../lib/content';
 import type { ImageWithAlt, Rating } from '../../lib/types';
@@ -56,14 +57,14 @@ const POINTS = compact(trustPoints).filter(Boolean);
       {
         primaryCtaLabel && (
           <a class="btn btn--light" href={primaryCtaHref || '/contact-us/#quote'}>
-            {primaryCtaLabel} <span class="btn__arrow" aria-hidden="true">→</span>
+            {primaryCtaLabel} <Icon name="arrow-right" size={16} />
           </a>
         )
       }
       {
         secondaryCtaLabel && callHref && (
           <a class="btn btn--outline-light" href={callHref}>
-            {secondaryCtaLabel}
+            <Icon name="phone" size={16} /> {secondaryCtaLabel}
           </a>
         )
       }
@@ -73,6 +74,8 @@ const POINTS = compact(trustPoints).filter(Boolean);
         POINTS.map((p, i) => (
           <li>
             {i === 0 && showStars && rating && <Stars value={rating.value ?? 0} showValue={false} />}
+            {i === 1 && <Icon name="award" size={16} />}
+            {i === 2 && <Icon name="shield" size={16} />}
             <span>{p}</span>
           </li>
         ))
@@ -86,8 +89,9 @@ const POINTS = compact(trustPoints).filter(Boolean);
     position: relative;
     isolation: isolate;
     display: grid;
-    align-items: center;
-    min-height: min(56rem, 90svh);
+    /* Figma: copy sits top-left (107px into a 904px hero) so the photo's subject stays clear. */
+    align-items: start;
+    min-height: min(56.5rem, 90svh);
     background: var(--green-950);
     color: var(--on-dark);
   }
@@ -102,19 +106,35 @@ const POINTS = compact(trustPoints).filter(Boolean);
     width: 100%;
     height: 100%;
     object-fit: cover;
+    /* Keep the right/bottom of the photo (truck, house) in frame on narrower screens. */
+    object-position: 70% 60%;
   }
 
+  /* Figma: 40% linear scrim plus a large dark ellipse behind the copy (top-left). */
   .hero__media::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: var(--scrim-strong);
+    background:
+      radial-gradient(ellipse 60% 55% at 18% 30%, var(--hero-shade), transparent 72%),
+      linear-gradient(90deg, var(--scrim-strong), transparent 75%);
   }
 
   .hero__inner {
     display: grid;
     gap: var(--space-8);
-    padding-block: var(--space-14);
+    padding-block: clamp(var(--space-10), 7.4vw, 6.7rem) var(--space-14);
+  }
+
+  .hero__actions :global(.btn) {
+    gap: var(--space-2);
+  }
+
+  @media (max-width: 767.98px) {
+    /* On phones the copy fills the frame; a fuller scrim keeps text legible. */
+    .hero__media::after {
+      background: linear-gradient(180deg, var(--scrim-strong), var(--scrim-strong));
+    }
   }
 
   .hero__copy {

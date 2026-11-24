@@ -194,11 +194,22 @@ const id = (n: string) => `${idPrefix}-${n}`;
     font-size: var(--fs-ui);
     color: var(--green-800);
   }
+  /* Figma: filled grey fields with no visible border; focus shows the brand ring. */
   .qf input:not([type='hidden']),
   .qf select,
   .qf textarea {
-    background: var(--cream);
-    border-color: var(--line);
+    background: var(--field-bg);
+    border-color: transparent;
+    border-radius: var(--radius-md);
+  }
+  .qf input:not([type='hidden'])::placeholder,
+  .qf textarea::placeholder {
+    color: var(--muted-2);
+  }
+  .qf input:not([type='hidden']):focus-visible,
+  .qf select:focus-visible,
+  .qf textarea:focus-visible {
+    border-color: var(--green-600);
   }
   .qf__submit[disabled] {
     opacity: 0.6;
