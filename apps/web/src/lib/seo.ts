@@ -20,11 +20,16 @@ export interface ResolvedSeo {
 
 const FALLBACK_NAME = 'Bakken Landscape';
 
+/** Site origin without trailing slash, from PUBLIC_SITE_URL. */
+export function siteUrl(): string {
+  return (import.meta.env.PUBLIC_SITE_URL || 'https://www.bakkenlandscape.com').replace(/\/+$/, '');
+}
+
 export function resolveSeo(
   input: { seo?: SeoInput | null; title?: string; path: string },
   settings: Partial<Settings> | null,
 ): ResolvedSeo {
-  const site = (import.meta.env.PUBLIC_SITE_URL || 'https://www.bakkenlandscape.com').replace(/\/+$/, '');
+  const site = siteUrl();
   const name = settings?.businessName || FALLBACK_NAME;
   const def = settings?.defaultSeo;
   const seo = input.seo;

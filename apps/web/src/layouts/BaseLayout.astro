@@ -4,6 +4,7 @@ import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import type { ResolvedSeo } from '../lib/seo';
+import { serializeJsonLd } from '../lib/jsonld';
 import flexFont from '../fonts/google-sans-flex-latin-wght-normal.woff2?url';
 import interFont from '../fonts/inter-latin-wght-normal.woff2?url';
 
@@ -36,7 +37,7 @@ const { seo, jsonLd = [], businessName } = Astro.props;
     <meta property="og:url" content={seo.canonical} />
     {seo.ogImage && <meta property="og:image" content={seo.ogImage} />}
     <meta name="twitter:card" content={seo.ogImage ? 'summary_large_image' : 'summary'} />
-    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={serializeJsonLd(data)} />)}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>

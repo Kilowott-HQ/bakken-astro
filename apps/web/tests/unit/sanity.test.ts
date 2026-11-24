@@ -1,38 +1,42 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { SETTINGS_QUERY, SERVICE_BY_SLUG_QUERY } from '../../src/lib/queries';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { SETTINGS_QUERY, SERVICE_BY_SLUG_QUERY, HOME_QUERY } from '../../src/lib/queries';
 import { sanityFetch } from '../../src/lib/sanity';
+
+let dir: string;
+
+beforeEach(() => {
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fixtures-'));
+  vi.stubEnv('USE_FIXTURES', '1');
+  vi.stubEnv('FIXTURES_DIR', dir);
+});
 
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.restoreAllMocks();
+  fs.rmSync(dir, { recursive: true, force: true });
 });
 
 describe('sanityFetch fixture mode', () => {
   it('returns unkeyed fixture', async () => {
-    vi.stubEnv('USE_FIXTURES', '1');
+    fs.writeFileSync(path.join(dir, 'SETTINGS_QUERY.json'), JSON.stringify({ businessName: 'Test Co' }));
     const r: any = await sanityFetch(SETTINGS_QUERY);
-    expect(r.businessName).toBe('Bakken Landscape');
+    expect(r.businessName).toBe('Test Co');
   });
   it('returns keyed entry or null', async () => {
-    vi.stubEnv('USE_FIXTURES', '1');
-    const fs = await import('node:fs');
-    const path = await import('node:path');
-    const file = path.resolve(__dirname, '../fixtures/SERVICE_BY_SLUG_QUERY.json');
-    const existed = fs.existsSync(file);
-    const prev = existed ? fs.readFileSync(file, 'utf8') : null;
-    fs.writeFileSync(file, JSON.stringify({ lawn: { title: 'Lawn' } }));
-    try {
-      expect(await sanityFetch(SERVICE_BY_SLUG_QUERY, { slug: 'lawn' })).toEqual({ title: 'Lawn' });
-      expect(await sanityFetch(SERVICE_BY_SLUG_QUERY, { slug: 'nope' })).toBeNull();
-    } finally {
-      if (prev !== null) fs.writeFileSync(file, prev);
-      else fs.rmSync(file);
-    }
+    fs.writeFileSync(path.join(dir, 'SERVICE_BY_SLUG_QUERY.json'), JSON.stringify({ lawn: { title: 'Lawn' } }));
+    expect(await sanityFetch(SERVICE_BY_SLUG_QUERY, { slug: 'lawn' })).toEqual({ title: 'Lawn' });
+    expect(await sanityFetch(SERVICE_BY_SLUG_QUERY, { slug: 'nope' })).toBeNull();
   });
-  it('throws a clear error when the fixture file is missing', async () => {
-    vi.stubEnv('USE_FIXTURES', '1');
+  it('throws a clear error when the query is unregistered or fixture missing', async () => {
     await expect(sanityFetch('*[_type == "unknown"]')).rejects.toThrow(/fixture/i);
-    const { HOME_QUERY } = await import('../../src/lib/queries');
     await expect(sanityFetch(HOME_QUERY)).rejects.toThrow(/HOME_QUERY\.json/);
+  });
+  it('defaults to the repo fixtures dir when FIXTURES_DIR is unset', async () => {
+    vi.stubEnv('FIXTURES_DIR', '');
+    const r: any = await sanityFetch(SETTINGS_QUERY);
+    expect(r).toHaveProperty('businessName');
   });
 });
