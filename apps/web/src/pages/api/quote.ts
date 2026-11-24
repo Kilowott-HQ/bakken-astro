@@ -75,7 +75,7 @@ function hutkFrom(request: Request): string | undefined {
   return m ? decodeURIComponent(m[1]) : undefined;
 }
 
-async function submitToHubSpot(request: Request, f: Fields): Promise<boolean> {
+async function submitToHubSpot(request: Request, f: Fields, ip: string | null): Promise<boolean> {
   // Env wins; the siteSettings values (hubspotPortalId/hubspotFormGuid) are display/override
   // data for the CMS and are intentionally not read by this server route.
   const portal = env('HUBSPOT_PORTAL_ID');
@@ -85,6 +85,8 @@ async function submitToHubSpot(request: Request, f: Fields): Promise<boolean> {
     pageUri: f.pageUri || request.headers.get('referer') || '',
     pageName: f.pageName || '',
     hutk: hutkFrom(request),
+    // The visitor's IP lets HubSpot's spam filter tell real people from server-side bots.
+    ipAddress: ip ?? undefined,
   });
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), HUBSPOT_TIMEOUT_MS);
@@ -127,6 +129,6 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const captcha = await verifyTurnstile(fields['cf-turnstile-response'], ip);
   if (captcha === 'fail') return fail('captcha', 403);
   if (captcha === 'error') return fail('upstream', 502);
-  if (!(await submitToHubSpot(request, fields))) return fail('upstream', 502);
+  if (!(await submitToHubSpot(request, fields, ip))) return fail('upstream', 502);
   return isForm ? redirect('sent') : json({ ok: true }, 200);
 };

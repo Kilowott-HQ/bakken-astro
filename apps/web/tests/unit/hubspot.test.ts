@@ -22,6 +22,12 @@ describe('toHubSpotPayload', () => {
     expect(val(p, 'message')).toBe('hi');
     expect(p.context).toEqual({ pageUri: ctx.pageUri, pageName: ctx.pageName, hutk: 'tok' });
   });
+  it('passes the visitor IP in context when known', () => {
+    const p = toHubSpotPayload(base, { ...ctx, ipAddress: '203.0.113.7' });
+    expect(p.context.ipAddress).toBe('203.0.113.7');
+    expect('ipAddress' in toHubSpotPayload(base, ctx).context).toBe(false);
+  });
+
   it('omits hutk when absent', () => {
     expect(toHubSpotPayload(base, ctx).context).not.toHaveProperty('hutk');
   });

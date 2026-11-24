@@ -10,11 +10,12 @@ export interface HubSpotContext {
   pageUri: string;
   pageName: string;
   hutk?: string;
+  ipAddress?: string;
 }
 
 export interface HubSpotPayload {
   fields: { objectTypeId: string; name: string; value: string }[];
-  context: { pageUri: string; pageName: string; hutk?: string };
+  context: { pageUri: string; pageName: string; hutk?: string; ipAddress?: string };
 }
 
 const env = (key: string): string | undefined =>
@@ -38,6 +39,11 @@ export function toHubSpotPayload(input: QuoteInput, ctx: HubSpotContext): HubSpo
       f(prop('SERVICE', 'service_of_interest'), input.service ?? ''),
       f(prop('MESSAGE', 'message'), input.message ?? ''),
     ],
-    context: { pageUri: ctx.pageUri, pageName: ctx.pageName, ...(ctx.hutk ? { hutk: ctx.hutk } : {}) },
+    context: {
+      pageUri: ctx.pageUri,
+      pageName: ctx.pageName,
+      ...(ctx.hutk ? { hutk: ctx.hutk } : {}),
+      ...(ctx.ipAddress ? { ipAddress: ctx.ipAddress } : {}),
+    },
   };
 }
