@@ -51,6 +51,7 @@
   --scrim-strong: rgb(11 20 13 / 55%);
   --hero-shade: rgb(17 17 17 / 70%);
   --field-bg: #ececec;
+  --green-800-85: rgb(0 74 0 / 85%);
 
   /* Breakpoints (documentation only: custom properties cannot be used in media queries) */
   --bp-sm: 640px;
