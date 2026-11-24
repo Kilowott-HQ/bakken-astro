@@ -211,8 +211,15 @@ const socialIcon = (label: string | null) => {
     align-items: center;
     gap: var(--space-2);
     min-height: var(--tap);
+    max-width: 100%;
     color: var(--ink);
     text-decoration: none;
+  }
+
+  /* Long email/address lines must wrap inside narrow columns instead of overflowing. */
+  .site-footer__contact :is(a, li) > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .site-footer__address {
