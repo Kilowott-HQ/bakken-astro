@@ -1,11 +1,11 @@
 ---
 /**
  * Figma: Homepage › "Frame 427319557" › Background (961:21299). 11px Inter on green-950.
- * Static centred row from 768px up (as in the desktop frame); a looping marquee below 768px with a
- * visible pause/play toggle (WCAG 2.2.2). It also pauses on hover and keyboard focus, and is
- * static under prefers-reduced-motion.
+ * Static centred row from 768px up (as in the desktop frame); below 768px a looping marquee with a
+ * pause/play toggle (see Marquee.astro).
  */
 import Icon from './Icon.astro';
+import Marquee from './Marquee.astro';
 import { compact } from '../lib/content';
 import type { Badge } from '../lib/types';
 
@@ -19,48 +19,29 @@ const items = compact(Astro.props.items).filter((i) => i.label);
 {
   items.length > 0 && (
     <div class="trust-bar" aria-label="Why customers choose us" role="region">
-      <div class="marquee marquee--mobile-only">
-        <div class="marquee__track">
-          {[false, true].map((clone) => (
-            <ul class="marquee__list" aria-hidden={clone ? 'true' : undefined}>
-              {items.map((item) => (
-                <li class="trust-bar__item">
-                  {item.icon?.asset?.url ? (
-                    <img src={item.icon.asset.url} width="12" height="12" alt="" loading="lazy" />
-                  ) : (
-                    <Icon name="check" size={12} />
-                  )}
-                  <span>{item.label}</span>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
-      <button type="button" class="trust-bar__toggle" aria-pressed="false" aria-label="Pause announcements">
-        <Icon name="pause" size={14} class="trust-bar__icon-pause" />
-        <Icon name="play" size={14} class="trust-bar__icon-play" />
-      </button>
+      <Marquee subject="announcements">
+        {items.map((item) => (
+          <li class="trust-bar__item">
+            {item.icon?.asset?.url ? (
+              <img src={item.icon.asset.url} width="12" height="12" alt="" loading="lazy" />
+            ) : (
+              <Icon name="check" size={12} />
+            )}
+            <span>{item.label}</span>
+          </li>
+        ))}
+      </Marquee>
     </div>
   )
 }
 
-<script>
-  for (const bar of document.querySelectorAll<HTMLElement>('.trust-bar')) {
-    const button = bar.querySelector<HTMLButtonElement>('.trust-bar__toggle');
-    button?.addEventListener('click', () => {
-      const paused = button.getAttribute('aria-pressed') !== 'true';
-      button.setAttribute('aria-pressed', String(paused));
-      button.setAttribute('aria-label', paused ? 'Play announcements' : 'Pause announcements');
-      bar.toggleAttribute('data-marquee-paused', paused);
-    });
-  }
-</script>
-
 <style>
   .trust-bar {
-    display: flex;
-    align-items: center;
+    /* Tight static gap so the seven Figma badges sit on one row at 1440. */
+    --marquee-gap: var(--space-10);
+    --marquee-pad-block: var(--space-2);
+    --marquee-static-gap: var(--space-1) var(--space-6);
+    --marquee-static-pad: var(--space-4);
     background: var(--green-950);
     color: var(--cream);
     font-family: var(--font-ui);
@@ -69,17 +50,6 @@ const items = compact(Astro.props.items).filter((i) => i.label);
     line-height: 1.5;
     letter-spacing: var(--ls-trust);
     text-transform: uppercase;
-  }
-
-  .marquee {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .marquee__list {
-    gap: var(--space-10);
-    padding-block: var(--space-2);
-    padding-inline-end: var(--space-10);
   }
 
   .trust-bar__item {
@@ -93,59 +63,5 @@ const items = compact(Astro.props.items).filter((i) => i.label);
   .trust-bar__item :global(:is(svg, img)) {
     flex: none;
     color: var(--green-400);
-  }
-
-  /* Focusing the toggle (or anything in the bar) pauses the marquee too. */
-  .trust-bar:focus-within .marquee__track {
-    animation-play-state: paused;
-  }
-
-  .trust-bar__toggle {
-    display: none;
-    flex: none;
-    place-items: center;
-    width: var(--tap);
-    height: var(--tap);
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--cream);
-    cursor: pointer;
-  }
-
-  .trust-bar__toggle:focus-visible {
-    outline-color: var(--cream);
-    outline-offset: -4px;
-  }
-
-  .trust-bar__toggle :global(.trust-bar__icon-play),
-  .trust-bar__toggle[aria-pressed='true'] :global(.trust-bar__icon-pause) {
-    display: none;
-  }
-
-  .trust-bar__toggle[aria-pressed='true'] :global(.trust-bar__icon-play) {
-    display: block;
-  }
-
-  /* The toggle exists only while the marquee animates. */
-  @media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
-    .trust-bar__toggle {
-      display: grid;
-    }
-  }
-
-  @media (min-width: 768px) {
-    .marquee__list {
-      /* Tight enough that the seven Figma badges sit on one row at 1440. */
-      gap: var(--space-1) var(--space-6);
-      padding-inline: var(--space-4);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .marquee__list {
-      gap: var(--space-1) var(--space-6);
-      padding-inline: var(--gutter);
-    }
   }
 </style>

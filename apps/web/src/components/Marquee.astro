@@ -1,0 +1,44 @@
+---
+/**
+ * Shared marquee (TrustBar, BadgeStrip). Pass <li> items in the default slot; they are rendered
+ * twice (second copy aria-hidden) for a seamless loop. Styles live in styles/ui.css (.marquee*).
+ * Below 768px with motion allowed it animates and shows a 44px pause/play toggle (WCAG 2.2.2);
+ * otherwise it is a static, wrapping row and the toggle is hidden.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Noun used in the toggle's accessible name: "Pause {subject}" / "Play {subject}". */
+  subject: string;
+  class?: string;
+}
+
+const { subject, class: className } = Astro.props;
+const items = await Astro.slots.render('default');
+---
+
+<div class:list={['marquee-bar', className]} data-marquee-subject={subject}>
+  <div class="marquee">
+    <div class="marquee__track">
+      <ul class="marquee__list" set:html={items} />
+      <ul class="marquee__list" aria-hidden="true" set:html={items} />
+    </div>
+  </div>
+  <button type="button" class="marquee-toggle" aria-pressed="false" aria-label={`Pause ${subject}`}>
+    <Icon name="pause" size={14} class="marquee-toggle__pause" />
+    <Icon name="play" size={14} class="marquee-toggle__play" />
+  </button>
+</div>
+
+<script>
+  for (const bar of document.querySelectorAll<HTMLElement>('.marquee-bar')) {
+    const button = bar.querySelector<HTMLButtonElement>('.marquee-toggle');
+    const subject = bar.dataset.marqueeSubject ?? 'animation';
+    button?.addEventListener('click', () => {
+      const paused = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(paused));
+      button.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} ${subject}`);
+      bar.toggleAttribute('data-marquee-paused', paused);
+    });
+  }
+</script>

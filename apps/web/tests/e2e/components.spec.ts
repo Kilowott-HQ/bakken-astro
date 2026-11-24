@@ -67,7 +67,7 @@ test('Section with when=[] renders no <section>', async ({ page }) => {
   await expect(page.getByTestId('empty-states').locator('section')).toHaveCount(0);
 });
 
-test.describe('trust bar marquee', () => {
+test.describe('marquees (trust bar, badge strip)', () => {
   test('animates on mobile by default', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto(SINK);
@@ -75,50 +75,61 @@ test.describe('trust bar marquee', () => {
     expect(name).not.toBe('none');
   });
 
-  test('is a static row (no animation, no toggle) at 768px and up', async ({ page }) => {
-    for (const width of [768, 1440]) {
-      await page.setViewportSize({ width, height: 900 });
+  for (const bar of [
+    { root: '.trust-bar', subject: 'announcements' },
+    { root: '.badge-strip', subject: 'credentials' },
+  ]) {
+    test(`${bar.root}: static row (no animation, no toggle) at 768px and up`, async ({ page }) => {
+      for (const width of [768, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(SINK);
+        const track = page.locator(`${bar.root} .marquee__track`);
+        expect(await track.evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
+        await expect(page.locator(`${bar.root} .marquee-toggle`)).toBeHidden();
+      }
+    });
+
+    test(`${bar.root}: pause/play toggle stops and resumes the marquee (mouse)`, async ({ page }) => {
+      await page.setViewportSize({ width: 360, height: 800 });
       await page.goto(SINK);
-      const track = page.locator('.trust-bar .marquee__track');
-      expect(await track.evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
-      await expect(page.locator('.trust-bar__toggle')).toBeHidden();
-    }
-  });
+      const root = page.locator(bar.root);
+      const track = root.locator('.marquee__track');
+      const playState = () => track.evaluate((el) => getComputedStyle(el).animationPlayState);
+      const toggle = root.getByRole('button', { name: `Pause ${bar.subject}` });
+      await toggle.scrollIntoViewIfNeeded();
+      await expect(toggle).toBeVisible();
+      await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+      const box = await toggle.boundingBox();
+      expect(box!.height).toBeGreaterThanOrEqual(44);
+      expect(box!.width).toBeGreaterThanOrEqual(44);
+      expect(await playState()).toBe('running');
 
-  test('pause/play toggle on mobile stops and restarts the marquee', async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 800 });
-    await page.goto(SINK);
-    const track = page.locator('.trust-bar .marquee__track');
-    const playState = () => track.evaluate((el) => getComputedStyle(el).animationPlayState);
-    const toggle = page.getByRole('button', { name: 'Pause announcements' });
-    await expect(toggle).toBeVisible();
-    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-    const box = await toggle.boundingBox();
-    expect(box!.height).toBeGreaterThanOrEqual(44);
-    expect(box!.width).toBeGreaterThanOrEqual(44);
-    expect(await playState()).toBe('running');
+      await toggle.click();
+      const play = root.getByRole('button', { name: `Play ${bar.subject}` });
+      await expect(play).toHaveAttribute('aria-pressed', 'true');
+      expect(await playState()).toBe('paused');
 
-    await toggle.click();
-    const play = page.getByRole('button', { name: 'Play announcements' });
-    await expect(play).toHaveAttribute('aria-pressed', 'true');
-    // Paused by the toggle itself, not merely by focus-within.
-    await play.evaluate((el) => (el as HTMLElement).blur());
-    expect(await playState()).toBe('paused');
+      // A plain click on Play resumes immediately, even though the toggle keeps focus.
+      await play.click();
+      await expect(root.getByRole('button', { name: `Pause ${bar.subject}` })).toHaveAttribute('aria-pressed', 'false');
+      expect(await playState()).toBe('running');
+    });
 
-    await play.click();
-    await page.getByRole('button', { name: 'Pause announcements' }).evaluate((el) => (el as HTMLElement).blur());
-    expect(await playState()).toBe('running');
-  });
-
-  test('pauses while the bar has keyboard focus', async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 800 });
-    await page.goto(SINK);
-    await page.getByRole('button', { name: 'Pause announcements' }).focus();
-    const state = await page
-      .locator('.trust-bar .marquee__track')
-      .evaluate((el) => getComputedStyle(el).animationPlayState);
-    expect(state).toBe('paused');
-  });
+    test(`${bar.root}: toggle works from the keyboard and its own focus does not pause`, async ({ page }) => {
+      await page.setViewportSize({ width: 360, height: 800 });
+      await page.goto(SINK);
+      const root = page.locator(bar.root);
+      const track = root.locator('.marquee__track');
+      const playState = () => track.evaluate((el) => getComputedStyle(el).animationPlayState);
+      const toggle = root.locator('.marquee-toggle');
+      await toggle.focus();
+      expect(await playState()).toBe('running');
+      await page.keyboard.press('Enter');
+      expect(await playState()).toBe('paused');
+      await page.keyboard.press('Enter');
+      expect(await playState()).toBe('running');
+    });
+  }
 
   test('stops under prefers-reduced-motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });

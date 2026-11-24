@@ -175,8 +175,20 @@
   list-style: none;
 }
 
-/* ---------- Marquee (trust bar, badge strip) ---------- */
+/* ---------- Marquee (trust bar, badge strip) ----------
+   Shared by Marquee.astro. Animates only below 768px with motion allowed; a static, centred,
+   wrapping row otherwise. WCAG 2.2.2: a visible pause/play toggle while animating, plus pause
+   on hover and on keyboard focus of any other control in the bar.
+   Per-instance knobs: --marquee-gap, --marquee-pad-block, --marquee-static-gap,
+   --marquee-static-pad, --marquee-duration. */
+.marquee-bar {
+  display: flex;
+  align-items: center;
+}
+
 .marquee {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   /* mask uses alpha only */
   mask-image: linear-gradient(90deg, transparent, var(--ink) var(--space-8), var(--ink) calc(100% - var(--space-8)), transparent);
@@ -192,8 +204,10 @@
   display: flex;
   flex: none;
   align-items: center;
+  gap: var(--marquee-gap, var(--space-10));
   margin: 0;
-  padding: 0;
+  padding: var(--marquee-pad-block, var(--space-2)) var(--marquee-gap, var(--space-10))
+    var(--marquee-pad-block, var(--space-2)) 0;
   list-style: none;
 }
 
@@ -203,33 +217,9 @@
   }
 }
 
-/* WCAG 2.2.2: moving content pauses on keyboard focus and via an explicit toggle. */
-[data-marquee-paused] .marquee__track,
-.marquee:focus-within .marquee__track {
+.marquee-bar[data-marquee-paused] .marquee__track,
+.marquee-bar:has(:focus-visible:not(.marquee-toggle)) .marquee__track {
   animation-play-state: paused;
-}
-
-/* Mobile-only marquee: a static, centred, wrapping row from 768px up (clones hidden). */
-@media (min-width: 768px) {
-  .marquee--mobile-only {
-    mask-image: none;
-  }
-
-  .marquee--mobile-only .marquee__track {
-    width: auto;
-    justify-content: center;
-    animation: none;
-  }
-
-  .marquee--mobile-only .marquee__list {
-    flex: 1 1 auto;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .marquee--mobile-only .marquee__list[aria-hidden='true'] {
-    display: none;
-  }
 }
 
 @keyframes marquee {
@@ -239,6 +229,64 @@
 
   to {
     transform: translateX(-50%);
+  }
+}
+
+.marquee-toggle {
+  display: none;
+  flex: none;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.marquee-toggle:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -4px;
+}
+
+.marquee-toggle .marquee-toggle__play,
+.marquee-toggle[aria-pressed='true'] .marquee-toggle__pause {
+  display: none;
+}
+
+.marquee-toggle[aria-pressed='true'] .marquee-toggle__play {
+  display: block;
+}
+
+@media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
+  .marquee-toggle {
+    display: grid;
+  }
+}
+
+/* Static row: from 768px up, and always under reduced motion. */
+@media (min-width: 768px) {
+  .marquee {
+    mask-image: none;
+  }
+
+  .marquee__track {
+    width: auto;
+    justify-content: center;
+    animation: none;
+  }
+
+  .marquee__list {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--marquee-static-gap, var(--space-2) var(--space-8));
+    padding-inline: var(--marquee-static-pad, var(--gutter));
+  }
+
+  .marquee__list[aria-hidden='true'] {
+    display: none;
   }
 }
 
@@ -257,6 +305,8 @@
     flex: 1 1 auto;
     flex-wrap: wrap;
     justify-content: center;
+    gap: var(--marquee-static-gap, var(--space-2) var(--space-8));
+    padding-inline: var(--gutter);
   }
 
   .marquee__list[aria-hidden='true'] {

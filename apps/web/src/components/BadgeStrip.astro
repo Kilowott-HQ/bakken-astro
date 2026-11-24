@@ -1,6 +1,11 @@
 ---
-/** Figma: Homepage › "Overlay+Border" credentials strip (961:21633). Looping marquee, ✦ separators. */
+/**
+ * Figma: Homepage › "Overlay+Border" credentials strip (961:21633). ✦ separators.
+ * Static wrapping row from 768px up; below 768px a looping marquee with a pause/play toggle
+ * (see Marquee.astro).
+ */
 import Icon from './Icon.astro';
+import Marquee from './Marquee.astro';
 import { compact } from '../lib/content';
 import type { Badge } from '../lib/types';
 
@@ -16,24 +21,18 @@ const items = compact(Astro.props.items).filter((i) => i.label);
 {
   items.length > 0 && (
     <section class="badge-strip" aria-label={label}>
-      <div class="marquee">
-        <div class="marquee__track">
-          {[false, true].map((clone) => (
-            <ul class="marquee__list" aria-hidden={clone ? 'true' : undefined}>
-              {items.map((item) => (
-                <li class="badge-strip__item">
-                  {item.icon?.asset?.url ? (
-                    <img src={item.icon.asset.url} width="14" height="14" alt="" loading="lazy" />
-                  ) : (
-                    <Icon name="sparkle" size={13} />
-                  )}
-                  <span>{item.label}</span>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
+      <Marquee subject="credentials">
+        {items.map((item) => (
+          <li class="badge-strip__item">
+            {item.icon?.asset?.url ? (
+              <img src={item.icon.asset.url} width="14" height="14" alt="" loading="lazy" />
+            ) : (
+              <Icon name="sparkle" size={13} />
+            )}
+            <span>{item.label}</span>
+          </li>
+        ))}
+      </Marquee>
     </section>
   )
 }
@@ -41,6 +40,10 @@ const items = compact(Astro.props.items).filter((i) => i.label);
 <style>
   .badge-strip {
     --marquee-duration: 50s;
+    --marquee-gap: var(--space-12);
+    --marquee-pad-block: var(--space-5);
+    --marquee-static-gap: var(--space-2) var(--space-8);
+    --marquee-static-pad: var(--space-4);
     border-block: 1px solid var(--line);
     background: var(--sand);
     font-family: var(--font-ui);
@@ -50,12 +53,6 @@ const items = compact(Astro.props.items).filter((i) => i.label);
     letter-spacing: var(--ls-label);
     text-transform: uppercase;
     color: var(--muted);
-  }
-
-  .marquee__list {
-    gap: var(--space-12);
-    padding-block: var(--space-5);
-    padding-inline-end: var(--space-12);
   }
 
   .badge-strip__item {
@@ -69,12 +66,5 @@ const items = compact(Astro.props.items).filter((i) => i.label);
   .badge-strip__item :global(:is(svg, img)) {
     flex: none;
     color: var(--green-700);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .marquee__list {
-      gap: var(--space-2) var(--space-8);
-      padding-inline: var(--gutter);
-    }
   }
 </style>
