@@ -50,16 +50,5 @@ const jsonLd = [
     heading={page?.stepsHeading}
     text={page?.stepsText}
   />
-  <Faq faqs={page?.faqs} eyebrow={page?.faqEyebrow} heading={page?.faqHeading} phone={settings?.phone} badges={faqBadges} tone="cream" />
-  {page?.footnote && <p class="container contact-footnote">{page?.footnote}</p>}
+  <Faq faqs={page?.faqs} eyebrow={page?.faqEyebrow} heading={page?.faqHeading} phone={settings?.phone} badges={faqBadges} tone="cream" note={page?.footnote} />
 </BaseLayout>
-
-<style>
-  .contact-footnote {
-    padding-block: var(--space-8);
-    font-family: var(--font-ui);
-    font-size: var(--fs-ui);
-    color: var(--muted);
-    text-align: center;
-  }
-</style>

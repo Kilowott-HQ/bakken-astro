@@ -74,6 +74,7 @@
   --fs-label: 0.875rem; /* 14 */
   --fs-trust: 0.6875rem; /* 11, trust bar only (scrolls as a marquee on mobile) */
   --fs-card-title: 1.125rem; /* 18 */
+  --fs-faq-q: clamp(1.0625rem, 0.9rem + 0.45vw, 1.25rem); /* 17 → 20 */
   --fs-step: clamp(2.5rem, 2.01rem + 2.17vw, 4rem); /* 40 -> 64, decorative step numbers */
   --fs-stat: clamp(2.25rem, 1.96rem + 1.3vw, 3rem); /* 36 -> 48 */
   --fs-wordmark: 1.625rem; /* 26 */

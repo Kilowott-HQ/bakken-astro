@@ -14,9 +14,11 @@ interface Props {
   phone?: string | null;
   badges?: ReadonlyArray<Badge | null> | null;
   tone?: Tone;
+  /** Figma (Contact): small always-visible note under the question list. */
+  note?: string | null;
 }
 
-const { id = 'faq', eyebrow, heading, phone, tone = 'light' } = Astro.props;
+const { id = 'faq', eyebrow, heading, phone, tone = 'light', note } = Astro.props;
 const faqs = compact(Astro.props.faqs).filter((f) => f.question);
 const badges = compact(Astro.props.badges)
   .filter((b) => b.label)
@@ -34,7 +36,7 @@ const headingId = `${id}-title`;
         {
           phone && (
             <p class="section-lead faq__call">
-              Still curious? <a href={telHref(phone)}>Call us at {phone}</a>
+              Still curious? Call us at <a href={telHref(phone)}>{phone}</a>
             </p>
           )
         }
@@ -65,6 +67,7 @@ const headingId = `${id}-title`;
           </details>
         ))
       }
+      {note && <p class="faq__note">{note}</p>}
     </div>
   </div>
 </Section>
@@ -79,13 +82,6 @@ const headingId = `${id}-title`;
     display: grid;
     align-content: space-between;
     gap: var(--space-8);
-  }
-
-  .faq__eyebrow {
-    letter-spacing: 0;
-    text-transform: none;
-    font-family: var(--font-ui);
-    font-weight: 500;
   }
 
   .faq__call {
@@ -117,6 +113,16 @@ const headingId = `${id}-title`;
     color: var(--green-950);
   }
 
+  .faq__note {
+    margin: 0;
+    padding-block: var(--space-4);
+    border-block-end: 1px solid var(--line);
+    font-family: var(--font-ui);
+    font-size: var(--fs-trust);
+    line-height: var(--lh-body);
+    color: var(--muted-2);
+  }
+
   .faq__list details {
     border-block-end: 1px solid var(--line);
   }
@@ -138,8 +144,8 @@ const headingId = `${id}-title`;
 
   .faq__q {
     font-family: var(--font-ui);
-    font-size: var(--fs-body);
-    font-weight: 400;
+    font-size: var(--fs-faq-q);
+    font-weight: 400; /* Figma: ~20px questions */
     line-height: var(--lh-body);
     letter-spacing: 0;
     color: var(--green-950);
