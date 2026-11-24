@@ -17,9 +17,18 @@ export const RESERVED_SLUGS: readonly string[] = [
   '404',
 ];
 
-/** Pure check, no Sanity client needed. Case-insensitive. */
-export function isReservedSlug(slug: string): boolean {
-  return RESERVED_SLUGS.includes(slug.trim().toLowerCase());
+/** Reserved slugs that are legitimately served by generic `page` docs. */
+export const PAGE_OWNED_SLUGS: readonly string[] = ['privacy', 'terms'];
+
+/**
+ * Pure check, no Sanity client needed. Case-insensitive.
+ * With no docType (or 'project') every reserved slug is blocked; `page` docs
+ * may use PAGE_OWNED_SLUGS.
+ */
+export function isReservedSlug(slug: string, docType?: 'project' | 'page'): boolean {
+  const s = slug.trim().toLowerCase();
+  if (docType === 'page' && PAGE_OWNED_SLUGS.includes(s)) return false;
+  return RESERVED_SLUGS.includes(s);
 }
 
 /** Pure alt-text validation used by the imageWithAlt type. */
@@ -40,7 +49,8 @@ export async function reservedSlugValidator(
 ): Promise<true | string> {
   const slug = value?.current;
   if (!slug) return true; // required() handles emptiness
-  if (isReservedSlug(slug)) return `"${slug}" is reserved for a site route. Choose another slug.`;
+  const docType = context.document?._type === 'page' ? 'page' : 'project';
+  if (isReservedSlug(slug, docType)) return `"${slug}" is reserved for a site route. Choose another slug.`;
   const id = context.document?._id;
   if (!id) return true;
   const published = id.replace(/^drafts\./, '');
