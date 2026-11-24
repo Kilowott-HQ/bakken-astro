@@ -8,7 +8,7 @@
     "build": "sanity build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "typegen": "sanity schema extract && sanity typegen generate"
+    "typegen": "sanity schema extract --force && sanity typegen generate"
   },
   "dependencies": {
     "react": "19.3.1",
