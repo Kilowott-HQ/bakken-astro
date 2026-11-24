@@ -1,0 +1,70 @@
+---
+/** Figma: Homepage › "Section" service area (961:21655). Towns render as pills over a soft map wash. */
+import Section from './Section.astro';
+import { compact } from '../lib/content';
+
+interface Props {
+  towns: ReadonlyArray<string | null> | null | undefined;
+  id?: string;
+  eyebrow?: string | null;
+  heading?: string | null;
+  text?: string | null;
+}
+
+const { id = 'service-area', eyebrow = 'Service area', heading, text } = Astro.props;
+const towns = compact(Astro.props.towns).filter(Boolean);
+const headingId = `${id}-title`;
+---
+
+<Section when={towns} id={id} tone="cream" labelledby={heading ? headingId : undefined} class="area">
+  <div class="area__wash">
+    <div class="container area__inner">
+      {
+        heading && (
+          <header class="section-head section-head--center">
+            {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+            <h2 id={headingId} class="section-title">
+              {heading}
+            </h2>
+            {text && <p class="section-lead">{text}</p>}
+          </header>
+        )
+      }
+      <ul class="pill-list area__towns" aria-label="Towns we serve">
+        {towns.map((t) => <li class="pill">{t}</li>)}
+      </ul>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .area__wash {
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* Abstract "map" wash standing in for the Figma map bitmap (no CMS asset). */
+  .area__wash::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--section-space)) 0;
+    z-index: -1;
+    background:
+      radial-gradient(60% 50% at 50% 50%, var(--cream) 0 55%, transparent 100%),
+      radial-gradient(35% 40% at 12% 20%, var(--green-50), transparent 70%),
+      radial-gradient(30% 35% at 88% 75%, var(--green-50), transparent 70%),
+      repeating-linear-gradient(-28deg, transparent 0 46px, var(--line-soft) 46px 48px);
+    opacity: 0.9;
+  }
+
+  .area__inner {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-8);
+    max-width: calc(40rem + 2 * var(--gutter));
+  }
+
+  .area__towns {
+    justify-content: center;
+  }
+</style>

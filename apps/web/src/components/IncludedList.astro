@@ -1,0 +1,215 @@
+---
+/** Figma: Service details/Weekly Maintenance › "Container:margin" What's Included (961:23649). */
+import Section, { type Tone } from './Section.astro';
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+import { compact } from '../lib/content';
+import type { ImageWithAlt, IncludedItem } from '../lib/types';
+
+interface Props {
+  items: ReadonlyArray<IncludedItem | null> | null | undefined;
+  image?: ImageWithAlt | null;
+  /** Caption chip on the image (defaults to the first item's title). */
+  caption?: string | null;
+  id?: string;
+  eyebrow?: string | null;
+  heading?: string | null;
+  text?: string | null;
+  tone?: Tone;
+  fallbackSrc?: string;
+}
+
+const {
+  image,
+  id = 'included',
+  eyebrow = "What's included",
+  heading,
+  text,
+  tone = 'light',
+  fallbackSrc,
+} = Astro.props;
+const items = compact(Astro.props.items).filter((i) => i.title);
+const caption = Astro.props.caption ?? items[0]?.title;
+const hasImage = Boolean(image?.asset || fallbackSrc);
+const headingId = `${id}-title`;
+---
+
+<Section when={items} id={id} tone={tone} labelledby={heading ? headingId : undefined}>
+  <div class="container">
+    {
+      heading && (
+        <header class="section-head section-head--center included__head">
+          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+          <h2 id={headingId} class="section-title">
+            {heading}
+          </h2>
+          {text && <p class="section-lead">{text}</p>}
+        </header>
+      )
+    }
+    <div class:list={['included', hasImage && 'included--with-image']}>
+      {
+        hasImage && (
+          <div class="included__figure">
+            <figure class="included__media media">
+              <Img
+                image={image}
+                sizes="(min-width: 1024px) 500px, 92vw"
+                width={1000}
+                height={1040}
+                fallbackSrc={fallbackSrc}
+              />
+              {caption && (
+                <figcaption class="included__caption">
+                  <span class="included__dot" aria-hidden="true" />
+                  {caption}
+                </figcaption>
+              )}
+            </figure>
+          </div>
+        )
+      }
+      <ul class="included__list" role="list">
+        {
+          items.map((item, i) => (
+            <li class:list={['included__item', i === 0 && 'is-active']}>
+              <span class="included__check" aria-hidden="true">
+                {item.icon?.asset?.url ? (
+                  <img src={item.icon.asset.url} width="14" height="14" alt="" loading="lazy" />
+                ) : (
+                  <Icon name="check" size={14} />
+                )}
+              </span>
+              <div>
+                <h3 class="included__title">{item.title}</h3>
+                {item.text && <p class="included__text">{item.text}</p>}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .included__head {
+    margin-block-end: var(--space-12);
+  }
+
+  .included {
+    display: grid;
+    gap: var(--space-10);
+  }
+
+  .included__figure {
+    width: 100%;
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+
+  .included__media {
+    margin: 0;
+    aspect-ratio: 500 / 520;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-feature);
+  }
+
+  .included__caption {
+    position: absolute;
+    bottom: var(--space-5);
+    left: var(--space-5);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-card);
+    background: var(--green-950);
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .included__dot {
+    width: var(--space-2);
+    height: var(--space-2);
+    border-radius: 50%;
+    background: var(--mint);
+  }
+
+  .included__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .included__item {
+    display: flex;
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    border-block-end: 1px solid var(--line-soft);
+  }
+
+  .included__item:last-child {
+    border-block-end: 0;
+  }
+
+  .included__check {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--space-7);
+    height: var(--space-7);
+    border-radius: 50%;
+    background: var(--green-50);
+    color: var(--green-600);
+  }
+
+  .is-active .included__check {
+    background: var(--green-600);
+    color: var(--white);
+  }
+
+  .included__title {
+    font-family: var(--font-ui);
+    font-size: var(--fs-body);
+    font-weight: 500;
+    line-height: var(--lh-body);
+    letter-spacing: 0;
+    color: var(--ink-2);
+  }
+
+  .is-active .included__title {
+    color: var(--ink);
+  }
+
+  .included__text {
+    margin-block-start: var(--space-1);
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    line-height: var(--lh-ui);
+    color: var(--muted);
+  }
+
+  @media (min-width: 1024px) {
+    .included--with-image {
+      grid-template-columns: minmax(0, 500fr) minmax(0, 612fr);
+      gap: var(--space-16);
+      align-items: start;
+      padding-inline: var(--space-8);
+    }
+
+    .included__figure {
+      max-width: none;
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-16));
+      padding-block-start: var(--space-10);
+    }
+
+    .included:not(.included--with-image) .included__list {
+      max-width: 48rem;
+      margin-inline: auto;
+    }
+  }
+</style>

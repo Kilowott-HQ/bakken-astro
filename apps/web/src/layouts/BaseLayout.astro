@@ -1,8 +1,12 @@
 ---
 import '../styles/tokens.css';
 import '../styles/base.css';
+import '../styles/ui.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import TrustBar from '../components/TrustBar.astro';
+import StickyQuoteCta from '../components/StickyQuoteCta.astro';
+import { getSiteData } from '../lib/site';
 import type { ResolvedSeo } from '../lib/seo';
 import { serializeJsonLd } from '../lib/jsonld';
 import flexFont from '../fonts/google-sans-flex-latin-wght-normal.woff2?url';
@@ -12,9 +16,13 @@ interface Props {
   seo: ResolvedSeo;
   jsonLd?: object[];
   businessName?: string;
+  /** Hide the mobile sticky quote bar (e.g. on the page that hosts the quote form). */
+  hideStickyCta?: boolean;
 }
 
-const { seo, jsonLd = [], businessName } = Astro.props;
+const { seo, jsonLd = [], hideStickyCta = false } = Astro.props;
+const { settings, services } = await getSiteData();
+const businessName = Astro.props.businessName || settings?.businessName || 'Bakken Landscape';
 ---
 
 <!doctype html>
@@ -41,10 +49,12 @@ const { seo, jsonLd = [], businessName } = Astro.props;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
-    <Header businessName={businessName} />
+    <TrustBar items={settings?.trustBadges} />
+    <Header businessName={businessName} phone={settings?.phone} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer businessName={businessName} />
+    <Footer businessName={businessName} settings={settings} services={services} />
+    {!hideStickyCta && <StickyQuoteCta phone={settings?.phone} />}
   </body>
 </html>

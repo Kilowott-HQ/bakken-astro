@@ -1,0 +1,14 @@
+---
+/** Renders Portable Text blocks as escaped HTML inside a `.prose` wrapper (see lib/portable-text). */
+import { portableTextToHtml, type PtBlock } from '../lib/portable-text';
+
+interface Props {
+  value: ReadonlyArray<PtBlock> | null | undefined;
+  class?: string;
+}
+
+const { value, class: className } = Astro.props;
+const html = portableTextToHtml(value);
+---
+
+{html && <div class:list={['prose', className]} set:html={html} />}

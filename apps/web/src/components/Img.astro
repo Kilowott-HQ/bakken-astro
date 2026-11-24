@@ -1,0 +1,76 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { buildSrcSet, DEFAULT_WIDTHS, urlFor } from '../lib/image';
+import type { ImageWithAlt } from '../lib/types';
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'sizes' | 'width' | 'height' | 'loading'> {
+  image: ImageWithAlt | null | undefined;
+  sizes: string;
+  priority?: boolean;
+  /** Override alt (otherwise image.alt; decorative images pass ''). */
+  alt?: string;
+  /** Intrinsic ratio used when the asset has no dimensions (and for fallbackSrc). */
+  width?: number;
+  height?: number;
+  widths?: number[];
+  /**
+   * Dev/fixture escape hatch: a local URL rendered when the image has no Sanity asset
+   * (used by the kitchen sink; production data always has assets).
+   */
+  fallbackSrc?: string;
+}
+
+const {
+  image,
+  sizes,
+  priority = false,
+  alt,
+  width: fallbackW = 1600,
+  height: fallbackH = 1067,
+  widths = DEFAULT_WIDTHS,
+  fallbackSrc,
+  ...rest
+} = Astro.props;
+
+const asset = image?.asset;
+const dims = asset?.metadata?.dimensions;
+const width = dims?.width ?? fallbackW;
+const height = dims?.height ?? fallbackH;
+const altText = alt ?? image?.alt ?? '';
+const hotspot = image?.hotspot;
+const objectPosition =
+  hotspot && typeof hotspot.x === 'number' && typeof hotspot.y === 'number'
+    ? `${(hotspot.x * 100).toFixed(1)}% ${(hotspot.y * 100).toFixed(1)}%`
+    : undefined;
+
+const loading = priority ? 'eager' : 'lazy';
+const fetchpriority = priority ? 'high' : undefined;
+
+let src: string | undefined;
+let srcset: string | undefined;
+if (asset?._id) {
+  const source = { asset: { _ref: asset._id }, crop: image?.crop ?? undefined, hotspot: image?.hotspot ?? undefined };
+  src = urlFor(source).width(1024).url();
+  srcset = buildSrcSet(source, widths);
+} else if (fallbackSrc) {
+  src = fallbackSrc;
+}
+---
+
+{
+  src && (
+    <img
+      src={src}
+      srcset={srcset}
+      sizes={srcset ? sizes : undefined}
+      width={width}
+      height={height}
+      alt={altText}
+      loading={loading}
+      fetchpriority={fetchpriority}
+      decoding={priority ? 'sync' : 'async'}
+      style={objectPosition ? `object-position:${objectPosition}` : undefined}
+      {...rest}
+    />
+  )
+}

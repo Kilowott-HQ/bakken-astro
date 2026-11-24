@@ -1,0 +1,194 @@
+---
+/**
+ * Dev-only gallery of every shared section component, rendered from fixtures.
+ * Injected by astro.config.mjs only when PUBLIC_KITCHEN_SINK=1 (never in normal builds).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import Testimonials from '../components/Testimonials.astro';
+import BadgeStrip from '../components/BadgeStrip.astro';
+import ServiceArea from '../components/ServiceArea.astro';
+import Faq from '../components/Faq.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Stats from '../components/Stats.astro';
+import IncludedList from '../components/IncludedList.astro';
+import PortableText from '../components/PortableText.astro';
+import { getSiteData } from '../lib/site';
+import { resolveSeo } from '../lib/seo';
+import * as data from './kitchen-sink-data';
+import lawn from './placeholders/lawn.svg?url';
+import autumn from './placeholders/autumn.svg?url';
+import garden from './placeholders/garden.svg?url';
+import before from './placeholders/before.svg?url';
+import after from './placeholders/after.svg?url';
+
+const { settings, services } = await getSiteData();
+const seo = { ...resolveSeo({ path: '/_dev/kitchen-sink/', title: 'Kitchen sink' }, settings), noindex: true };
+const phone = settings?.phone;
+const rating = settings?.rating ?? null;
+---
+
+<BaseLayout seo={seo}>
+  <div class="container ks-intro">
+    <p class="eyebrow">Dev only</p>
+    <h1>Component kitchen sink</h1>
+    <p class="section-lead">Every shared section rendered from fixture data. Not part of production builds.</p>
+  </div>
+
+  <ServicesGrid
+    services={services}
+    heading="Explore our services"
+    text="One team for every season, from lawns to snow removal."
+    fallbackSrc={lawn}
+  />
+
+  <HowItWorks
+    steps={data.homeSteps}
+    heading="From first call to weekly care in three steps"
+    text="Here's exactly what to expect after you reach out."
+  />
+
+  <BeforeAfter
+    before={data.noAsset('Overgrown backyard before the work')}
+    after={data.noAsset('The same backyard with new lawn after the work')}
+    heading="See what regular care looks like"
+    text="Mowing, trimming, and edging on a set schedule keeps a property looking its best all season. Drag the slider to compare before and after."
+    location="Exampleville"
+    duration="6 weeks"
+    services={['Hardscapes', 'Fencing', 'Maintenance']}
+    fallbackBefore={before}
+    fallbackAfter={after}
+  />
+
+  <Testimonials
+    testimonials={data.testimonials}
+    rating={rating}
+    heading="Trusted by homeowners and property managers alike."
+    fallbackSrc={garden}
+  />
+
+  <BadgeStrip items={data.badges} />
+
+  <ServiceArea
+    towns={settings?.serviceAreaTowns}
+    heading="Do we cover your neighbourhood?"
+    text="We provide regular maintenance across the valley. If you're nearby but don't see your town listed, get in touch — we're often able to help."
+  />
+
+  <Faq faqs={data.faqs} phone={phone} badges={data.faqBadges} />
+
+  <Section when={data.projects} id="projects" tone="light">
+    <div class="container">
+      <header class="section-head ks-head">
+        <p class="eyebrow">Case studies</p>
+        <h2 class="section-title">Recent projects</h2>
+      </header>
+      <ul class="ks-projects snap-row" role="list" aria-label="Projects" tabindex="0">
+        {
+          data.projects.map(({ project, summary }) => (
+            <li>
+              <ProjectCard project={project} summary={summary} fallbackSrc={autumn} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Section>
+
+  <Stats
+    stats={data.stats}
+    heading="This project, measured."
+    text="From first site walk to final walkthrough, here's what changed."
+  />
+
+  <HowItWorks
+    id="phases"
+    eyebrow="How it came together"
+    steps={data.projectPhases}
+    heading="Six weeks, four phases."
+    text="The same path we walk every client through — here's how it played out on this project."
+  />
+
+  <IncludedList
+    items={data.included}
+    image={data.noAsset('Lawn mower on a freshly cut lawn')}
+    heading="Complete care for your outdoor spaces."
+    text="Your exact service plan depends on your property’s needs and the agreed scope of work."
+    fallbackSrc={lawn}
+  />
+
+  <Section when={data.richText} id="rich-text" tone="cream">
+    <div class="container ks-prose">
+      <h2 class="section-title">Rich text</h2>
+      <PortableText value={data.richText} />
+    </div>
+  </Section>
+
+  <CtaBlock
+    heading="Ready to transform your outdoor space?"
+    text="Send a few details — we'll follow up within 24 hours with next steps, a walkthrough, and an on-site estimate."
+    phone={phone}
+    rating={rating}
+    note="Packages starting as low as $300/month · Satisfaction guaranteed"
+  />
+
+  <!-- Empty states: every optional component given empty data must render nothing. -->
+  <div data-testid="empty-states" hidden>
+    <div data-testid="empty-section">
+      <Section when={[]}><p>never rendered</p></Section>
+    </div>
+    <ServicesGrid services={[]} heading="x" />
+    <HowItWorks steps={[]} heading="x" />
+    <BeforeAfter before={null} after={null} heading="x" />
+    <Testimonials testimonials={[]} heading="x" />
+    <BadgeStrip items={[]} />
+    <ServiceArea towns={[]} heading="x" />
+    <Faq faqs={[]} />
+    <Stats stats={null} heading="x" />
+    <IncludedList items={[]} heading="x" />
+    <CtaBlock heading={null} />
+    <PortableText value={[]} />
+  </div>
+</BaseLayout>
+
+<style>
+  .ks-intro {
+    display: grid;
+    gap: var(--space-3);
+    padding-block: var(--space-12);
+  }
+
+  .ks-head {
+    margin-block-end: var(--space-10);
+  }
+
+  .ks-projects {
+    display: grid;
+    gap: var(--space-7);
+    margin-block: 0;
+    list-style: none;
+  }
+
+  .ks-prose {
+    display: grid;
+    gap: var(--space-6);
+    max-width: calc(46rem + 2 * var(--gutter));
+  }
+
+  @media (min-width: 768px) {
+    .ks-projects {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 0;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .ks-projects {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

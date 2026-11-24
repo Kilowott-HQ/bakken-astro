@@ -1,0 +1,108 @@
+---
+/** Figma: Case Study / project › "Section" By The Numbers (961:22585). */
+import Section, { type Tone } from './Section.astro';
+import { compact } from '../lib/content';
+import type { Stat } from '../lib/types';
+
+interface Props {
+  stats: ReadonlyArray<Stat | null> | null | undefined;
+  id?: string;
+  eyebrow?: string | null;
+  heading?: string | null;
+  text?: string | null;
+  tone?: Tone;
+}
+
+const { id = 'by-the-numbers', eyebrow = 'By the numbers', heading, text, tone = 'light' } = Astro.props;
+const stats = compact(Astro.props.stats).filter((s) => s.value);
+const headingId = `${id}-title`;
+---
+
+<Section when={stats} id={id} tone={tone} labelledby={heading ? headingId : undefined}>
+  <div class="container stats">
+    {
+      heading && (
+        <header class="section-head stats__head">
+          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+          <h2 id={headingId} class="section-title">
+            {heading}
+          </h2>
+          {text && <p class="section-lead">{text}</p>}
+        </header>
+      )
+    }
+    <dl class="stats__list">
+      {
+        stats.map((s) => (
+          <div class="stats__item">
+            <dt class="stats__label">{s.label}</dt>
+            <dd class="stats__value">{s.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</Section>
+
+<style>
+  .stats__head {
+    max-width: 35rem;
+    margin-block-end: var(--space-12);
+  }
+
+  .stats__list {
+    display: grid;
+    gap: var(--space-8);
+    margin: 0;
+  }
+
+  .stats__item {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    padding-inline-start: var(--space-6);
+    border-inline-start: 1px solid var(--green-800);
+  }
+
+  .stats__value {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--fs-stat);
+    font-weight: 500;
+    line-height: var(--lh-display);
+    letter-spacing: var(--ls-h2);
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  .stats__label {
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    font-weight: 500;
+    line-height: var(--lh-ui);
+    color: var(--ink-2);
+  }
+
+  :global(.tone-dark) .stats__item {
+    border-color: var(--on-dark-line);
+  }
+
+  :global(.tone-dark) :is(.stats__value, .stats__label) {
+    color: var(--on-dark);
+  }
+
+  @media (min-width: 640px) {
+    .stats__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .stats__list {
+      grid-template-columns: none;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+    }
+  }
+</style>

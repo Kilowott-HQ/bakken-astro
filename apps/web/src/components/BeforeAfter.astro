@@ -1,0 +1,247 @@
+---
+/**
+ * Figma: Homepage › "Section" Our work (961:21507), slider instance "Deagabble" (961:21516).
+ * <before-after> custom element: range 0-100 (step 5) drives --pos; "before" is clipped to the left.
+ */
+import Section, { type Tone } from './Section.astro';
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+import { compact } from '../lib/content';
+import type { ImageWithAlt } from '../lib/types';
+
+interface Props {
+  before: ImageWithAlt | null | undefined;
+  after: ImageWithAlt | null | undefined;
+  id?: string;
+  eyebrow?: string | null;
+  heading?: string | null;
+  text?: string | null;
+  location?: string | null;
+  duration?: string | null;
+  services?: ReadonlyArray<string | null> | null;
+  tone?: Tone;
+  /** Kitchen-sink only: local images when the fixtures carry no Sanity assets. */
+  fallbackBefore?: string;
+  fallbackAfter?: string;
+}
+
+const {
+  before,
+  after,
+  id = 'our-work',
+  eyebrow = 'Our work',
+  heading,
+  text,
+  location,
+  duration,
+  tone = 'cream',
+  fallbackBefore,
+  fallbackAfter,
+} = Astro.props;
+const services = compact(Astro.props.services);
+const hasBefore = Boolean(before?.asset || fallbackBefore);
+const hasAfter = Boolean(after?.asset || fallbackAfter);
+const ready = hasBefore && hasAfter;
+const headingId = `${id}-title`;
+const sizes = '(min-width: 1280px) 1220px, 94vw';
+---
+
+<Section when={ready} id={id} tone={tone} labelledby={heading ? headingId : undefined} class="ba-section">
+  <div class="container">
+    {
+      heading && (
+        <header class="section-head ba-section__head">
+          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+          <h2 id={headingId} class="section-title">
+            {heading}
+          </h2>
+          {text && <p class="section-lead">{text}</p>}
+        </header>
+      )
+    }
+
+    <before-after class="ba" style="--pos: 50%">
+      <div class="ba__frame media">
+        <Img
+          class="ba__img ba__img--after"
+          image={after}
+          alt={after?.alt ?? 'After'}
+          sizes={sizes}
+          width={1220}
+          height={610}
+          fallbackSrc={fallbackAfter}
+        />
+        <Img
+          class="ba__img ba__img--before"
+          image={before}
+          alt={before?.alt ?? 'Before'}
+          sizes={sizes}
+          width={1220}
+          height={610}
+          fallbackSrc={fallbackBefore}
+        />
+        <span class="ba__tag ba__tag--before" aria-hidden="true">Before</span>
+        <span class="ba__tag ba__tag--after" aria-hidden="true">After</span>
+        <span class="ba__divider" aria-hidden="true">
+          <span class="ba__handle">Drag</span>
+        </span>
+        <input
+          class="ba__range"
+          type="range"
+          min="0"
+          max="100"
+          step="5"
+          value="50"
+          aria-label="Before and after comparison"
+        />
+      </div>
+    </before-after>
+
+    {
+      (location || duration || services.length > 0) && (
+        <ul class="pill-list ba__meta">
+          {location && (
+            <li class="pill">
+              <Icon name="map-pin" />
+              <span class="ba__meta-key">Location:</span> {location}
+            </li>
+          )}
+          {duration && (
+            <li class="pill">
+              <Icon name="clock" />
+              <span class="ba__meta-key">Duration:</span> {duration}
+            </li>
+          )}
+          {services.length > 0 && (
+            <li class="pill">
+              <Icon name="check" />
+              <span class="ba__meta-key">Services:</span> {services.join(' · ')}
+            </li>
+          )}
+        </ul>
+      )
+    }
+  </div>
+</Section>
+
+<script>
+  import '../elements/before-after';
+</script>
+
+<style>
+  .ba-section__head {
+    margin-block-end: var(--space-12);
+  }
+
+  .ba {
+    display: block;
+    max-width: 76.25rem;
+    margin-inline: auto;
+  }
+
+  .ba__frame {
+    aspect-ratio: 2 / 1;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-photo);
+    touch-action: pan-y;
+  }
+
+  .ba__frame :global(.ba__img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ba__frame :global(.ba__img--before) {
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+
+  .ba__tag {
+    position: absolute;
+    top: var(--space-4);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--white);
+    font-family: var(--font-ui);
+    font-size: var(--fs-trust);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+    pointer-events: none;
+  }
+
+  .ba__tag--before {
+    left: var(--space-4);
+  }
+
+  .ba__tag--after {
+    right: var(--space-4);
+  }
+
+  .ba__divider {
+    position: absolute;
+    inset-block: 0;
+    left: var(--pos);
+    width: 2px;
+    margin-inline-start: -1px;
+    background: var(--white);
+    pointer-events: none;
+  }
+
+  .ba__handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
+    border-radius: 50%;
+    background: var(--white);
+    font-family: var(--font-ui);
+    font-size: var(--fs-trust);
+    letter-spacing: var(--ls-trust);
+    text-transform: uppercase;
+    color: var(--green-700);
+    box-shadow: var(--shadow-md);
+    transform: translate(-50%, -50%);
+  }
+
+  /* Native range covers the whole frame: drag anywhere, keyboard via arrows (step 5). */
+  .ba__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+
+  .ba__frame:has(.ba__range:focus-visible) .ba__handle {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .ba__meta {
+    justify-content: center;
+    margin-block-start: var(--space-8);
+  }
+
+  .ba__meta .pill {
+    color: var(--ink);
+  }
+
+  .ba__meta-key {
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 639.98px) {
+    .ba__frame {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

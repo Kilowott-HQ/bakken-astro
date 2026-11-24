@@ -1,0 +1,32 @@
+---
+import { hasContent } from '../lib/content';
+
+export type Tone = 'light' | 'cream' | 'sand' | 'dark';
+
+interface Props {
+  /** Render guard: nothing is output when falsy or an empty array. */
+  when: unknown;
+  id?: string;
+  tone?: Tone;
+  class?: string;
+  /** id of the heading that labels this region. */
+  labelledby?: string;
+  /** Skip the default vertical section padding (component handles its own). */
+  flush?: boolean;
+}
+
+const { when, id, tone = 'light', class: className, labelledby, flush = false } = Astro.props;
+const show = hasContent(when);
+---
+
+{
+  show && (
+    <section
+      id={id}
+      class:list={[!flush && 'section', `tone-${tone}`, className]}
+      aria-labelledby={labelledby}
+    >
+      <slot />
+    </section>
+  )
+}

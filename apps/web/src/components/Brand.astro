@@ -1,0 +1,44 @@
+---
+/** Text wordmark standing in for the Figma logo image ("image 2"), which has no CMS asset yet. */
+interface Props {
+  name?: string | null;
+}
+const name = Astro.props.name || 'Bakken Landscape';
+const [first, ...rest] = name.split(/\s+/);
+const second = rest.join(' ');
+---
+
+<a class="brand" href="/">
+  <span class="brand__main">{first}</span>
+  {second && <span class="brand__sub">{second}</span>}
+</a>
+
+<style>
+  .brand {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--tap);
+    color: var(--ink);
+    text-decoration: none;
+    line-height: 1;
+  }
+
+  .brand__main {
+    font-family: var(--font-heading);
+    font-size: var(--fs-wordmark);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  .brand__sub {
+    margin-block-start: var(--space-1);
+    font-family: var(--font-ui);
+    font-size: var(--fs-wordmark-sub);
+    font-weight: 500;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--green-700);
+  }
+</style>

@@ -1,0 +1,178 @@
+---
+/** Figma: Homepage › "Container:margin" FAQ (961:21692). Native <details> accordion (no JS). */
+import Section, { type Tone } from './Section.astro';
+import Icon, { type IconName } from './Icon.astro';
+import PortableText from './PortableText.astro';
+import { compact, telHref } from '../lib/content';
+import type { Badge, FaqItem } from '../lib/types';
+
+interface Props {
+  faqs: ReadonlyArray<FaqItem | null> | null | undefined;
+  id?: string;
+  eyebrow?: string | null;
+  heading?: string | null;
+  phone?: string | null;
+  badges?: ReadonlyArray<Badge | null> | null;
+  tone?: Tone;
+}
+
+const { id = 'faq', eyebrow = 'Questions', heading = 'Answered before you ask.', phone, tone = 'light' } = Astro.props;
+const faqs = compact(Astro.props.faqs).filter((f) => f.question);
+const badges = compact(Astro.props.badges)
+  .filter((b) => b.label)
+  .slice(0, 4);
+const BADGE_ICONS: IconName[] = ['shield', 'award', 'clock', 'check'];
+const headingId = `${id}-title`;
+---
+
+<Section when={faqs} id={id} tone={tone} labelledby={headingId} class="faq">
+  <div class="container faq__grid">
+    <div class="faq__aside">
+      <header class="section-head">
+        {eyebrow && <p class="eyebrow faq__eyebrow">{eyebrow}</p>}
+        <h2 id={headingId} class="section-title">{heading}</h2>
+        {
+          phone && (
+            <p class="section-lead faq__call">
+              Still curious? <a href={telHref(phone)}>Call us at {phone}</a>
+            </p>
+          )
+        }
+      </header>
+      {
+        badges.length > 0 && (
+          <ul class="faq__badges" role="list">
+            {badges.map((b, i) => (
+              <li class="pill">
+                <Icon name={BADGE_ICONS[i % BADGE_ICONS.length]} />
+                {b.label}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+
+    <div class="faq__list">
+      {
+        faqs.map((f, i) => (
+          <details name={`${id}-accordion`} open={i === 0}>
+            <summary>
+              <h3 class="faq__q">{f.question}</h3>
+              <Icon name="chevron-down" class="faq__chev" />
+            </summary>
+            <PortableText value={f.answer} class="faq__a" />
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</Section>
+
+<style>
+  .faq__grid {
+    display: grid;
+    gap: var(--space-10);
+  }
+
+  .faq__aside {
+    display: grid;
+    align-content: space-between;
+    gap: var(--space-8);
+  }
+
+  .faq__eyebrow {
+    letter-spacing: 0;
+    text-transform: none;
+    font-family: var(--font-ui);
+    font-weight: 500;
+  }
+
+  .faq__call {
+    color: var(--muted);
+  }
+
+  .faq__call a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    color: var(--green-800);
+    text-underline-offset: 3px;
+  }
+
+  .faq__badges {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .faq__badges .pill {
+    min-height: var(--space-12);
+    padding-inline: var(--space-3);
+    border-color: var(--line);
+    background: transparent;
+    color: var(--green-950);
+  }
+
+  .faq__list details {
+    border-block-end: 1px solid var(--line);
+  }
+
+  .faq__list summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--space-15);
+    padding-block: var(--space-3);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq__list summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__q {
+    font-family: var(--font-ui);
+    font-size: var(--fs-body);
+    font-weight: 400;
+    line-height: var(--lh-body);
+    letter-spacing: 0;
+    color: var(--green-950);
+  }
+
+  .faq__list :global(.faq__chev) {
+    flex: none;
+    color: var(--ink-2);
+    transition: transform var(--dur-med) var(--ease-out);
+  }
+
+  .faq__list details[open] :global(.faq__chev) {
+    transform: rotate(180deg);
+  }
+
+  .faq__list :global(.faq__a) {
+    padding-block-end: var(--space-4);
+    font-size: var(--fs-ui);
+    font-weight: 500;
+    line-height: var(--lh-ui);
+    color: var(--muted);
+  }
+
+  @media (hover: hover) {
+    .faq__list summary:hover .faq__q {
+      color: var(--green-700);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .faq__grid {
+      grid-template-columns: minmax(0, 444fr) minmax(0, 681fr);
+      gap: var(--space-16) clamp(var(--space-16), 8vw, 107px);
+    }
+  }
+</style>

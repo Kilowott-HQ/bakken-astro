@@ -1,0 +1,148 @@
+---
+/**
+ * Figma: Homepage › "Section" how-it-works (961:21412, 3 steps, split layout);
+ * Case Study › "Section" phases (961:22553, 4 steps, stacked layout).
+ */
+import Section, { type Tone } from './Section.astro';
+import { compact } from '../lib/content';
+import type { Step } from '../lib/types';
+
+interface Props {
+  steps: ReadonlyArray<Omit<Step, '_key'> & { _key?: string } | null> | null | undefined;
+  id?: string;
+  eyebrow?: string | null;
+  heading?: string | null;
+  text?: string | null;
+  tone?: Tone;
+}
+
+const { id = 'process', eyebrow = 'How it works', heading, text, tone = 'dark' } = Astro.props;
+const steps = compact(Astro.props.steps).filter((s) => s.title);
+const split = steps.length <= 3;
+const headingId = `${id}-title`;
+---
+
+<Section when={steps} id={id} tone={tone} labelledby={heading ? headingId : undefined}>
+  <div class:list={['container how', split ? 'how--split' : 'how--stacked']}>
+    {
+      heading && (
+        <header class="section-head how__head">
+          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+          <h2 id={headingId} class="section-title">
+            {heading}
+          </h2>
+          {text && <p class="section-lead">{text}</p>}
+        </header>
+      )
+    }
+    <ol class="how__steps" role="list" style={`--cols:${steps.length}`}>
+      {
+        steps.map((s) => (
+          <li class="how__step">
+            <h3 class="how__title">{s.title}</h3>
+            {s.duration && <p class="how__duration">{s.duration}</p>}
+            {s.text && <p class="how__text">{s.text}</p>}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</Section>
+
+<style>
+  .how {
+    display: grid;
+    gap: var(--space-10);
+  }
+
+  .how__steps {
+    display: grid;
+    gap: var(--space-8) var(--space-10);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .how__step {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    counter-increment: step;
+  }
+
+  /* Decorative step number (generated content: not read twice, not part of contrast checks). */
+  .how__step::before {
+    content: counter(step, decimal-leading-zero);
+    margin-block-end: var(--space-4);
+    font-family: var(--font-heading);
+    font-size: var(--fs-step);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--on-dark-faint);
+  }
+
+  :global(.tone-light) .how__step::before,
+  :global(.tone-cream) .how__step::before,
+  :global(.tone-sand) .how__step::before {
+    color: var(--green-50);
+  }
+
+  .how__title {
+    font-size: var(--fs-card-title);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  .how__duration {
+    justify-self: start;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--on-dark-line);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    line-height: 1.75;
+    color: var(--lead-color, var(--muted));
+  }
+
+  .how__text {
+    max-width: 30ch;
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    font-weight: 500;
+    line-height: var(--lh-ui);
+    color: var(--lead-color, var(--ink-2));
+  }
+
+  @media (min-width: 640px) {
+    .how__steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .how--split {
+      grid-template-columns: minmax(0, 494fr) minmax(0, 702fr);
+      gap: var(--space-16);
+      align-items: start;
+    }
+
+    .how--split .how__steps {
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    }
+
+    .how--stacked {
+      gap: var(--space-16);
+    }
+
+    .how--stacked .how__steps {
+      grid-template-columns: repeat(min(var(--cols), 4), minmax(0, 1fr));
+    }
+
+    .how--stacked .how__head {
+      max-width: 32rem;
+    }
+  }
+</style>

@@ -1,0 +1,52 @@
+---
+/** Five decorative stars plus the numeric value (fill rounded to the nearest half star). */
+interface Props {
+  value: number;
+  size?: 'sm' | 'md';
+  showValue?: boolean;
+}
+const { value, size = 'sm', showValue = true } = Astro.props;
+const clamped = Math.max(0, Math.min(5, value));
+const pct = (Math.round(clamped * 2) / 2 / 5) * 100;
+---
+
+<span class:list={['stars', `stars--${size}`]}>
+  <span class="stars__glyphs" aria-hidden="true" style={`--fill:${pct}%`}>★★★★★</span>
+  {showValue && <span class="stars__value" aria-hidden="true">{clamped.toFixed(1)}</span>}
+  <span class="visually-hidden">Rated {clamped.toFixed(1)} out of 5</span>
+</span>
+
+<style>
+  .stars {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .stars__glyphs {
+    font-family: var(--font-ui);
+    letter-spacing: 0.08em;
+    line-height: 1;
+    background: linear-gradient(90deg, var(--star) var(--fill), var(--line) var(--fill));
+    background-clip: text;
+    color: transparent;
+  }
+
+  .stars--sm .stars__glyphs {
+    font-size: var(--fs-body);
+  }
+
+  .stars--md .stars__glyphs {
+    font-size: var(--fs-h3);
+  }
+
+  .stars__value {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .stars--md .stars__value {
+    font-size: var(--fs-h3);
+  }
+</style>

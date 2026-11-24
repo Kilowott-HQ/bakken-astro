@@ -1,11 +1,277 @@
 ---
-// Placeholder: replaced in Task 6.
+/** Figma: Homepage › "Frame 427319557" › "Header - NAV" (961:21300). */
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+import { telHref } from '../lib/content';
+
 interface Props {
-  businessName?: string;
+  businessName?: string | null;
+  phone?: string | null;
 }
-const { businessName = 'Bakken Landscape' } = Astro.props;
+
+const { businessName, phone } = Astro.props;
+const name = businessName || 'Bakken Landscape';
+
+const NAV_LINKS = [
+  { label: 'Services', href: '/#services' },
+  { label: 'Why Us', href: '/#why-us' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Process', href: '/#process' },
+  { label: 'Contact', href: '/contact-us/' },
+];
+const QUOTE_HREF = '/contact-us/#quote';
+const current = Astro.url.pathname;
+const isCurrent = (href: string) => !href.includes('#') && current === href;
 ---
 
-<header class="container">
-  <p>{businessName}</p>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <div class="site-header__brand"><Brand name={name} /></div>
+
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        {
+          NAV_LINKS.map((l) => (
+            <li>
+              <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      {
+        phone && (
+          <a class="btn btn--outline header-phone" href={telHref(phone)} aria-label={`Call ${phone}`}>
+            <Icon name="phone" />
+            <span>{phone}</span>
+          </a>
+        )
+      }
+      <a class="btn btn--primary header-quote" href={QUOTE_HREF}>
+        Get a Quote <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <mobile-nav class="mnav">
+      <button type="button" class="mnav__toggle" aria-expanded="false" aria-controls="mobile-menu">
+        <Icon name="menu" size={24} class="mnav__icon-open" />
+        <Icon name="x" size={24} class="mnav__icon-close" />
+        <span class="visually-hidden">Menu</span>
+      </button>
+      <div id="mobile-menu" class="mnav__panel" hidden>
+        <nav aria-label="Mobile">
+          <ul>
+            {
+              NAV_LINKS.map((l) => (
+                <li>
+                  <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+                    {l.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <div class="mnav__actions">
+          {
+            phone && (
+              <a class="btn btn--outline" href={telHref(phone)}>
+                <Icon name="phone" />
+                <span>{phone}</span>
+              </a>
+            )
+          }
+          <a class="btn btn--primary" href={QUOTE_HREF}>
+            Get a Quote <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </mobile-nav>
+  </div>
 </header>
+
+<script>
+  import '../elements/mobile-nav';
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    background: var(--white);
+    box-shadow: var(--shadow-hairline);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: var(--header-h);
+  }
+
+
+  .site-header__brand {
+    margin-inline-end: auto;
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .site-nav ul {
+    display: flex;
+    gap: var(--space-9);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    font-family: var(--font-ui);
+    font-size: var(--fs-body);
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .site-nav a[aria-current='page'] {
+    color: var(--green-800);
+    font-weight: 600;
+  }
+
+  @media (hover: hover) {
+    .site-nav a:hover {
+      color: var(--green-800);
+    }
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .header-phone,
+  .header-quote {
+    display: none;
+  }
+
+  /* Mobile drawer */
+  .mnav__toggle {
+    display: inline-grid;
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
+    margin-inline-end: calc(-1 * var(--space-2));
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .mnav :global(.mnav__icon-close),
+  .mnav[open] :global(.mnav__icon-open) {
+    display: none;
+  }
+
+  .mnav[open] :global(.mnav__icon-close) {
+    display: block;
+  }
+
+  .mnav__panel {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    z-index: var(--z-drawer);
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    padding: var(--space-2) var(--gutter) var(--space-6);
+    background: var(--white);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .mnav__panel[hidden] {
+    display: none;
+  }
+
+  .mnav__panel ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mnav__panel li + li {
+    border-block-start: 1px solid var(--line-soft);
+  }
+
+  .mnav__panel nav a {
+    display: flex;
+    align-items: center;
+    min-height: var(--space-14);
+    font-family: var(--font-heading);
+    font-size: var(--fs-lead);
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .mnav__panel nav a[aria-current='page'] {
+    color: var(--green-800);
+  }
+
+  .mnav__actions {
+    display: grid;
+    gap: var(--space-3);
+    margin-block-start: var(--space-4);
+  }
+
+  @media (min-width: 640px) {
+    .header-quote {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-header__inner {
+      min-height: calc(var(--header-h) + var(--space-3));
+    }
+
+    .site-nav {
+      display: block;
+      margin-inline-end: auto;
+    }
+
+    .header-phone {
+      display: inline-flex;
+    }
+
+    .mnav {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1279.98px) {
+    .site-nav ul {
+      gap: var(--space-6);
+    }
+
+    .header-phone span {
+      display: none;
+    }
+
+    .header-phone {
+      width: var(--tap);
+      padding: 0;
+    }
+  }
+</style>

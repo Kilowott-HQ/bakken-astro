@@ -1,0 +1,210 @@
+---
+/** Figma: Homepage › "Section - SERVICES" (961:21357); card instance "Lawn" (961:21370). */
+import Section from './Section.astro';
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+import { compact } from '../lib/content';
+import type { ServiceSummary } from '../lib/types';
+
+type Card = Pick<ServiceSummary, '_id' | 'title' | 'slug' | 'shortDescription' | 'hero'>;
+
+interface Props {
+  services: ReadonlyArray<Card | null> | null | undefined;
+  id?: string;
+  eyebrow?: string | null;
+  heading?: string | null;
+  text?: string | null;
+  headingLevel?: 'h2' | 'h3';
+  /** Kitchen-sink only: local image for services without a Sanity asset. */
+  fallbackSrc?: string;
+}
+
+const { id = 'services', eyebrow = 'What we do', heading, text, fallbackSrc } = Astro.props;
+const services = compact(Astro.props.services).filter((s) => s.slug && s.title);
+const headingId = `${id}-title`;
+---
+
+<Section when={services} id={id} tone="light" labelledby={heading ? headingId : undefined} class="services">
+  <div class="container">
+    {
+      heading && (
+        <header class="section-head section-head--center services__head">
+          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+          <h2 id={headingId} class="section-title">
+            {heading}
+          </h2>
+          {text && <p class="section-lead">{text}</p>}
+        </header>
+      )
+    }
+    <ul class="services__grid" role="list">
+      {
+        services.map((s) => (
+          <li class="service-card">
+            <div class="service-card__media media">
+              <Img
+                image={s.hero}
+                alt=""
+                sizes="(min-width: 1280px) 303px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, 92vw"
+                width={606}
+                height={680}
+                fallbackSrc={fallbackSrc}
+              />
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__title">
+                <a href={`/services/${s.slug}/`}>{s.title}</a>
+                <Icon name="arrow-right" size={20} />
+              </h3>
+              {s.shortDescription && <p class="service-card__text">{s.shortDescription}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .services__head {
+    margin-block-end: var(--space-10);
+  }
+
+  .services__grid {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .service-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    isolation: isolate;
+  }
+
+  .service-card__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .service-card__media :global(img) {
+    transition: transform var(--dur-med) var(--ease-out);
+  }
+
+  .service-card__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--scrim);
+  }
+
+  .service-card__body {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5) var(--space-5) var(--space-4);
+    color: var(--on-dark);
+  }
+
+  .service-card__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-size: var(--fs-card-title);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--on-dark);
+  }
+
+  .service-card__title a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Whole card is the link target. */
+  .service-card__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .service-card__title :global(svg) {
+    flex: none;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .service-card__text {
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    font-weight: 500;
+    line-height: var(--lh-ui);
+  }
+
+  .service-card:focus-within {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .service-card :global(a:focus-visible) {
+    outline: none;
+  }
+
+  @media (min-width: 640px) {
+    .services__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .service-card__media {
+      aspect-ratio: 303 / 340;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .services__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    /* Desktop: description reveals on hover/focus, as in the Figma card. */
+    .service-card__text {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition:
+        max-height var(--dur-med) var(--ease-out),
+        opacity var(--dur-med) var(--ease-out);
+    }
+
+    .service-card:focus-within .service-card__text {
+      max-height: 6lh;
+      opacity: 1;
+    }
+  }
+
+  @media (hover: hover) and (min-width: 1024px) {
+    .service-card:hover .service-card__text {
+      max-height: 6lh;
+      opacity: 1;
+    }
+  }
+
+  @media (hover: hover) {
+    .service-card:hover .service-card__media :global(img) {
+      transform: scale(1.04);
+    }
+
+    .service-card:hover .service-card__title :global(svg) {
+      transform: translateX(4px);
+    }
+  }
+</style>

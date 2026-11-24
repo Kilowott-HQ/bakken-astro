@@ -1,0 +1,186 @@
+---
+/** Figma: Case study / project collection › card "Link" (961:22950). Whole card links to /{slug}/. */
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+import type { ProjectSummary } from '../lib/types';
+
+interface Props {
+  project: ProjectSummary;
+  /** Optional one-line summary (projects have no summary field yet; pages may pass one). */
+  summary?: string | null;
+  headingLevel?: 'h2' | 'h3';
+  priority?: boolean;
+  fallbackSrc?: string;
+}
+
+const { project, summary, headingLevel = 'h3', priority = false, fallbackSrc } = Astro.props;
+const Heading = headingLevel;
+const href = project.slug ? `/${project.slug}/` : null;
+---
+
+{
+  href && project.title && (
+    <article class="project-card">
+      <div class="project-card__media media">
+        <Img
+          image={project.heroImage}
+          alt=""
+          sizes="(min-width: 1280px) 402px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 85vw"
+          width={804}
+          height={560}
+          priority={priority}
+          fallbackSrc={fallbackSrc}
+        />
+        {project.category?.title && <span class="project-card__tag project-card__tag--dark">{project.category.title}</span>}
+        {project.duration && <span class="project-card__tag project-card__tag--light">{project.duration}</span>}
+      </div>
+      <div class="project-card__body">
+        {project.location && (
+          <p class="project-card__loc">
+            <Icon name="map-pin" size={13} />
+            {project.location}
+          </p>
+        )}
+        <Heading class="project-card__title">
+          <a href={href}>{project.title}</a>
+        </Heading>
+        {summary && <p class="project-card__text">{summary}</p>}
+        <span class="project-card__more" aria-hidden="true">
+          View Case Study <Icon name="arrow-right" size={14} />
+        </span>
+      </div>
+    </article>
+  )
+}
+
+<style>
+  .project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: var(--radius-card);
+    background: var(--white);
+  }
+
+  .project-card:focus-within {
+    outline: var(--focus-ring);
+    outline-offset: 4px;
+  }
+
+  .project-card :global(a:focus-visible) {
+    outline: none;
+  }
+
+  .project-card__media {
+    aspect-ratio: 402 / 280;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-photo);
+  }
+
+  .project-card__media :global(img) {
+    transition: transform var(--dur-med) var(--ease-out);
+  }
+
+  .project-card__tag {
+    position: absolute;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    font-weight: 500;
+    line-height: var(--lh-ui);
+  }
+
+  .project-card__tag--dark {
+    bottom: var(--space-4);
+    left: var(--space-4);
+    background: var(--green-950);
+    color: var(--white);
+  }
+
+  .project-card__tag--light {
+    top: var(--space-4);
+    right: var(--space-4);
+    background: var(--white);
+    color: var(--ink);
+  }
+
+  .project-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-5) var(--space-1) 0;
+  }
+
+  .project-card__loc {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .project-card__title {
+    font-size: var(--fs-card-title);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  .project-card__title a {
+    display: flex;
+    align-items: center;
+    min-height: var(--tap);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .project-card__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .project-card__text {
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    font-weight: 500;
+    line-height: var(--lh-ui);
+    color: var(--ink-2);
+  }
+
+  .project-card__more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block-start: auto;
+    padding-block: var(--space-4) var(--space-1);
+    border-block-start: 1px solid var(--line-soft);
+    font-family: var(--font-ui);
+    font-size: var(--fs-body);
+    color: var(--green-700);
+  }
+
+  .project-card__more :global(svg) {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .project-card:hover .project-card__media :global(img) {
+      transform: scale(1.04);
+    }
+
+    .project-card:hover .project-card__more :global(svg) {
+      transform: translateX(4px);
+    }
+
+    .project-card:hover .project-card__title a {
+      color: var(--green-700);
+    }
+  }
+</style>

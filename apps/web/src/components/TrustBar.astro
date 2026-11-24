@@ -1,0 +1,76 @@
+---
+/** Figma: Homepage › "Frame 427319557" › Background (961:21299). 11px Inter on green-950, looping marquee. */
+import Icon from './Icon.astro';
+import { compact } from '../lib/content';
+import type { Badge } from '../lib/types';
+
+interface Props {
+  items: ReadonlyArray<Badge | null> | null | undefined;
+}
+
+const items = compact(Astro.props.items).filter((i) => i.label);
+---
+
+{
+  items.length > 0 && (
+    <div class="trust-bar" aria-label="Why customers choose us" role="region">
+      <div class="marquee">
+        <div class="marquee__track">
+          {[false, true].map((clone) => (
+            <ul class="marquee__list" aria-hidden={clone ? 'true' : undefined}>
+              {items.map((item) => (
+                <li class="trust-bar__item">
+                  {item.icon?.asset?.url ? (
+                    <img src={item.icon.asset.url} width="12" height="12" alt="" loading="lazy" />
+                  ) : (
+                    <Icon name="check" size={12} />
+                  )}
+                  <span>{item.label}</span>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .trust-bar {
+    background: var(--green-950);
+    color: var(--cream);
+    font-family: var(--font-ui);
+    font-size: var(--fs-trust);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: var(--ls-trust);
+    text-transform: uppercase;
+  }
+
+  .marquee__list {
+    gap: var(--space-10);
+    padding-block: var(--space-2);
+    padding-inline-end: var(--space-10);
+  }
+
+  .trust-bar__item {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: calc(var(--space-1) * 1.5);
+    white-space: nowrap;
+  }
+
+  .trust-bar__item :global(:is(svg, img)) {
+    flex: none;
+    color: var(--green-400);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__list {
+      gap: var(--space-1) var(--space-6);
+      padding-inline: var(--gutter);
+    }
+  }
+</style>

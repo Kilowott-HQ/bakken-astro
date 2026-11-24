@@ -1,0 +1,61 @@
+---
+/** Mobile-only fixed quote bar (< 768px). Body gets matching bottom padding so it never covers content. */
+import Icon from './Icon.astro';
+import { telHref } from '../lib/content';
+
+interface Props {
+  phone?: string | null;
+}
+const { phone } = Astro.props;
+---
+
+<div class="sticky-cta">
+  <div class="sticky-cta__inner">
+    {
+      phone && (
+        <a class="btn btn--outline sticky-cta__call" href={telHref(phone)} aria-label={`Call ${phone}`}>
+          <Icon name="phone" />
+          <span>Call</span>
+        </a>
+      )
+    }
+    <a class="btn btn--primary sticky-cta__quote" href="/contact-us/#quote">
+      Get a Quote <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</div>
+
+<style>
+  .sticky-cta {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: var(--z-sticky);
+    padding: var(--space-3) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom));
+    background: var(--white);
+    box-shadow: var(--shadow-up);
+  }
+
+  .sticky-cta__inner {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .sticky-cta__quote {
+    flex: 1;
+  }
+
+  :global(body:has(.sticky-cta)) {
+    padding-block-end: calc(var(--sticky-cta-h) + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 768px) {
+    .sticky-cta {
+      display: none;
+    }
+
+    :global(body:has(.sticky-cta)) {
+      padding-block-end: 0;
+    }
+  }
+</style>

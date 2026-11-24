@@ -1,0 +1,134 @@
+---
+/** Figma: Case Study › "CTA" (961:22685). Dark green rounded panel, centred copy, two actions. */
+import Section from './Section.astro';
+import Stars from './Stars.astro';
+import { telHref } from '../lib/content';
+import type { Rating } from '../lib/types';
+
+interface Props {
+  heading?: string | null;
+  text?: string | null;
+  eyebrow?: string | null;
+  ctaLabel?: string;
+  ctaHref?: string;
+  phone?: string | null;
+  /** Shown as "★★★★★ 5-star reviews (480+)" only when verified. */
+  rating?: Rating;
+  note?: string | null;
+  id?: string;
+}
+
+const {
+  heading,
+  text,
+  eyebrow = "Let's talk",
+  ctaLabel = 'Request My Quote',
+  ctaHref = '/contact-us/#quote',
+  phone,
+  rating,
+  note,
+  id = 'get-started',
+} = Astro.props;
+const headingId = `${id}-title`;
+const showRating = Boolean(rating?.verified && typeof rating.value === 'number');
+---
+
+<Section when={heading} id={id} tone="light" labelledby={headingId} class="cta">
+  <div class="container">
+    <div class="cta__panel">
+      <header class="section-head section-head--center">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h2 id={headingId} class="section-title">{heading}</h2>
+        {text && <p class="section-lead">{text}</p>}
+      </header>
+      <div class="cta__actions">
+        <a class="btn btn--light" href={ctaHref}>
+          {ctaLabel} <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+        {
+          phone && (
+            <a class="btn btn--outline-light" href={telHref(phone)}>
+              {phone}
+            </a>
+          )
+        }
+      </div>
+      {
+        showRating && rating && (
+          <p class="cta__rating">
+            <Stars value={rating.value ?? 0} showValue={false} />
+            <span>
+              {Math.round(rating.value ?? 0)}-star reviews
+              {typeof rating.count === 'number' && ` (${rating.count}+)`}
+            </span>
+          </p>
+        )
+      }
+      {note && <p class="cta__note">{note}</p>}
+    </div>
+  </div>
+</Section>
+
+<style>
+  .cta__panel {
+    --eyebrow-color: var(--mint);
+    --lead-color: var(--on-dark-muted);
+    display: grid;
+    justify-items: center;
+    gap: var(--space-6);
+    max-width: 75rem;
+    margin-inline: auto;
+    padding: var(--space-14) var(--space-6);
+    border-radius: var(--radius-2xl);
+    background: var(--green-800);
+    color: var(--on-dark);
+    text-align: center;
+    box-shadow: var(--shadow-cta);
+  }
+
+  .cta__panel h2 {
+    max-width: 18ch;
+    color: var(--on-dark);
+  }
+
+  .cta__panel .section-lead {
+    max-width: 34rem;
+    font-family: var(--font-heading);
+  }
+
+  .cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+
+  .cta__actions .btn {
+    min-width: 12.5rem;
+    font-size: var(--fs-ui);
+  }
+
+  .cta__rating,
+  .cta__note {
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    color: var(--on-dark-muted);
+  }
+
+  .cta__rating {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+
+  .cta__rating :global(.stars__glyphs) {
+    font-size: var(--fs-ui);
+  }
+
+  @media (min-width: 768px) {
+    .cta__panel {
+      padding: var(--space-14) var(--space-12) var(--space-12);
+    }
+  }
+</style>

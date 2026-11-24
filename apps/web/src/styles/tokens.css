@@ -34,6 +34,21 @@
   --ink-2: #454a41;
   --muted: #566158;
   --muted-2: #767c71;
+  /* Figma accents (Design 13/10/2026) */
+  --green-900: #083313; /* header CTA */
+  --green-400: #409d48; /* trust-bar icons */
+  --mint: #5ee9b5; /* eyebrows on dark green */
+  --sand: #f2eee3; /* testimonials / badge strip background */
+  --line: #dfded7; /* hairlines and pill borders */
+  --line-2: #e7e4da; /* meta pill borders */
+  --line-soft: #efede5; /* card dividers */
+  --star: #ffb400; /* rating stars (decorative, paired with a numeric rating) */
+  --on-dark: #ffffff;
+  --on-dark-muted: rgb(255 255 255 / 78%);
+  --on-dark-faint: rgb(255 255 255 / 22%);
+  --on-dark-line: rgb(255 255 255 / 18%);
+  --scrim: linear-gradient(180deg, rgb(11 20 13 / 0%) 45%, rgb(11 20 13 / 72%) 100%);
+  --scrim-strong: rgb(11 20 13 / 55%);
 
   /* Breakpoints (documentation only: custom properties cannot be used in media queries) */
   --bp-sm: 640px;
@@ -54,6 +69,12 @@
   --fs-body: clamp(0.9375rem, 0.913rem + 0.109vw, 1rem); /* 15 -> 16 */
   --fs-ui: 0.875rem; /* 14, never lower */
   --fs-label: 0.875rem; /* 14 */
+  --fs-trust: 0.6875rem; /* 11, trust bar only (scrolls as a marquee on mobile) */
+  --fs-card-title: 1.125rem; /* 18 */
+  --fs-step: clamp(2.5rem, 2.01rem + 2.17vw, 4rem); /* 40 -> 64, decorative step numbers */
+  --fs-stat: clamp(2.25rem, 1.96rem + 1.3vw, 3rem); /* 36 -> 48 */
+  --fs-wordmark: 1.625rem; /* 26 */
+  --fs-wordmark-sub: 0.6875rem; /* 11, logo sub-line (decorative wordmark part) */
 
   --lh-display: 1.1;
   --lh-heading: 1.2;
@@ -62,6 +83,9 @@
   --ls-display: -0.03em;
   --ls-heading: -0.015em;
   --ls-label: 0.1em;
+  --ls-eyebrow: 0.2em;
+  --ls-trust: 0.05em;
+  --ls-h2: -0.031em; /* -1.5px at 48px */
 
   /* Spacing (4px scale) */
   --space-1: 4px;
@@ -91,11 +115,37 @@
   --radius-md: 12px;
   --radius-lg: 20px;
   --radius-pill: 999px;
+  --radius-card: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
 
   /* Shadows */
   --shadow-sm: 0 1px 2px rgb(11 20 13 / 8%);
   --shadow-md: 0 6px 20px rgb(11 20 13 / 10%);
   --shadow-lg: 0 16px 40px rgb(11 20 13 / 14%);
+  --shadow-hairline: 0 1px 0 rgb(83 68 69 / 9%);
+  --shadow-card: 0 0 60px rgb(0 0 0 / 5%);
+  --shadow-photo: 0 16px 32px -18px rgb(20 30 20 / 18%);
+  --shadow-feature: 0 20px 50px -18px rgb(8 30 16 / 35%);
+  --shadow-cta: 0 20px 60px -20px rgb(2 28 9 / 25%);
+  --shadow-play: 0 5px 20px -5px rgb(24 136 58 / 40%);
+  --shadow-up: 0 -8px 24px rgb(11 20 13 / 10%);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 240ms;
+  --marquee-duration: 40s;
+
+  /* Layers */
+  --z-header: 50;
+  --z-sticky: 60;
+  --z-drawer: 70;
+
+  /* Component sizes */
+  --header-h: 72px;
+  --tap: 44px;
+  --sticky-cta-h: 72px;
 
   /* Focus */
   --focus-ring: 2px solid var(--green-600);
