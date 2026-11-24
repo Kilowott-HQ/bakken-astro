@@ -124,7 +124,8 @@ for (const [slug, s] of Object.entries<any>(fx('SERVICE_BY_SLUG'))) {
 }
 for (const [slug, p] of Object.entries<any>(fx('PAGE_BY_SLUG'))) {
   const { _id, ...rest } = p;
-  published.push(doc(`page-${slug}`, 'page', rest));
+  // Pages are not imported from WP, so the seed must set their slug itself.
+  published.push(doc(`page-${slug}`, 'page', { ...rest, slug: { _type: 'slug', current: slug } }));
 }
 
 // docs discovered while converting references (deduped by id; existing ids are never overwritten)
