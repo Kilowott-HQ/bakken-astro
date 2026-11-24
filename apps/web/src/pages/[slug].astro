@@ -69,6 +69,7 @@ if (project) {
   ].filter((x): x is NonNullable<typeof x> => Boolean(x));
 }
 const [garden, before, after] = fallbacks;
+const hasBeforeAfter = Boolean(project && ((project.beforeImage?.asset && project.afterImage?.asset) || (before && after)));
 ---
 
 {
@@ -78,12 +79,12 @@ const [garden, before, after] = fallbacks;
         eyebrow={project.eyebrow}
         headline={project.title ?? ''}
         sub={project.heroText}
-        primaryCtaLabel="See before & after"
+        primaryCtaLabel={hasBeforeAfter ? settings?.ctaLabels?.seeBeforeAfter : null}
         primaryCtaHref="#our-work"
-        secondaryCtaLabel="Get a quote"
+        secondaryCtaLabel={settings?.ctaLabels?.quote}
         secondaryCtaHref="/contact-us/#quote"
         image={project.heroImage}
-        trustPoints={[...compact(project.heroBadges), ...(project.client ? [`Client: ${project.client}`] : [])]}
+        trustPoints={[...compact(project.heroBadges), ...(project.client ? [`${settings?.ctaLabels?.clientLabel ? settings.ctaLabels.clientLabel + ": " : ""}${project.client}`] : [])]}
         fallbackSrc={garden}
       />
       <ProjectBrief brief={project.brief} eyebrow={project.briefEyebrow} heading={project.briefHeading} />

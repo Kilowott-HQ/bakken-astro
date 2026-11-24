@@ -75,6 +75,13 @@
       "url": "https://www.instagram.com/example"
     }
   ],
+  "ctaLabels": {
+    "quote": "Get a quote",
+    "seeIncluded": "See what’s included",
+    "seeBeforeAfter": "See before & after",
+    "seeFeatured": "See featured project",
+    "clientLabel": "Client"
+  },
   "footerText": "Fully licensed and insured, with 20+ years of happy customers and satisfaction guaranteed.",
   "defaultSeo": {
     "metaTitle": "Bakken Landscape | Landscaping Services",

@@ -18,8 +18,8 @@ test.describe('service template', () => {
 
       const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((b) => JSON.parse(b));
       const crumbs = ld.find((d) => d['@type'] === 'BreadcrumbList');
-      expect(crumbs.itemListElement).toHaveLength(3);
-      expect(crumbs.itemListElement.map((i: { name: string }) => i.name)).toEqual(['Home', 'Services', svc.title]);
+      expect(crumbs.itemListElement).toHaveLength(2);
+      expect(crumbs.itemListElement.map((i: { name: string }) => i.name)).toEqual(['Home', svc.title]);
       expect(ld.some((d) => d['@type'] === 'Service')).toBe(true);
 
       await expect(page.locator('#get-started h2')).toHaveText(svc.ctaHeading);

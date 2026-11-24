@@ -44,7 +44,6 @@ const jsonLd = [
   serviceLd({ title: service.title, slug: service.slug, shortDescription: service.shortDescription }, settings ?? {}),
   breadcrumbLd([
     { name: 'Home', path: '/' },
-    { name: 'Services', path: '/#services' },
     { name: service.title ?? '', path: `/services/${slug}/` },
   ]),
   faqLd(faqs.map((f) => ({ question: f.question ?? '', answerText: toPlainText((f.answer ?? []) as PortableTextBlock[]) }))),
@@ -60,9 +59,9 @@ const heroPoints = [...compact(service.heroTrustPoints), ...compact(service.hero
     eyebrow={service.eyebrow}
     headline={service.title ?? ''}
     sub={service.heroText ?? service.shortDescription}
-    primaryCtaLabel="Get a quote"
+    primaryCtaLabel={settings?.ctaLabels?.quote}
     primaryCtaHref="/contact-us/#quote"
-    secondaryCtaLabel="See what’s included"
+    secondaryCtaLabel={compact(service.includedItems).length > 0 ? settings?.ctaLabels?.seeIncluded : null}
     secondaryCtaHref="#included"
     image={service.hero}
     rating={settings?.rating}

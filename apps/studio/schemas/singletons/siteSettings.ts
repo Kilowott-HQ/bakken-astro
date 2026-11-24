@@ -53,6 +53,18 @@ export const siteSettings = defineType({
         }),
       ],
     }),
+    defineField({
+      name: 'ctaLabels',
+      title: 'Button labels',
+      type: 'object',
+      fields: [
+        defineField({ name: 'quote', title: 'Get a quote', type: 'string' }),
+        defineField({ name: 'seeIncluded', title: "See what's included", type: 'string' }),
+        defineField({ name: 'seeBeforeAfter', title: 'See before & after', type: 'string' }),
+        defineField({ name: 'seeFeatured', title: 'See featured project', type: 'string' }),
+        defineField({ name: 'clientLabel', title: 'Client label', type: 'string', description: 'e.g. "Client"' }),
+      ],
+    }),
     defineField({ name: 'footerText', type: 'text', rows: 3 }),
     defineField({ name: 'defaultSeo', title: 'Default SEO', type: 'seo' }),
     defineField({ name: 'hubspotPortalId', title: 'HubSpot portal ID', type: 'string' }),

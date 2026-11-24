@@ -39,6 +39,7 @@ const jsonLd = [
 ].filter((x): x is NonNullable<typeof x> => Boolean(x));
 
 const featured = page?.featuredProject;
+const hasFeatured = Boolean(featured && ((featured.beforeImage?.asset && featured.afterImage?.asset) || (before && after)));
 ---
 
 <BaseLayout seo={seo} jsonLd={jsonLd} businessName={settings?.businessName ?? undefined}>
@@ -48,9 +49,9 @@ const featured = page?.featuredProject;
         eyebrow={page.heroEyebrow}
         headline={page.heroHeading}
         sub={page.heroText}
-        primaryCtaLabel="See featured project"
+        primaryCtaLabel={hasFeatured ? settings?.ctaLabels?.seeFeatured : null}
         primaryCtaHref="#our-work"
-        secondaryCtaLabel="Get a quote"
+        secondaryCtaLabel={settings?.ctaLabels?.quote}
         secondaryCtaHref="/contact-us/#quote"
         image={page.heroImage}
         rating={settings?.rating}

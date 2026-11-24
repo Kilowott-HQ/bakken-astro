@@ -29,23 +29,19 @@ const jsonLd = [
 ---
 
 <BaseLayout seo={seo} jsonLd={jsonLd} businessName={settings?.businessName ?? undefined} hideStickyCta>
-  {
-    page?.heroHeading && (
-      <ContactIntro
-        eyebrow={page.heroEyebrow}
-        heading={page.heroHeading}
-        text={page.heroText}
+  <ContactIntro
+        eyebrow={page?.heroEyebrow}
+        heading={page?.heroHeading || `Contact ${settings?.businessName ?? 'Bakken Landscape'}`}
+        text={page?.heroText}
         phone={settings?.phone}
         email={settings?.email}
-        area={page.area}
+        area={page?.area}
         rating={settings?.rating}
-        pullQuote={page.pullQuote}
-        notes={page.notes}
-        formHeading={page.formHeading}
-        formNote={page.formNote}
-      />
-    )
-  }
+        pullQuote={page?.pullQuote}
+        notes={page?.notes}
+        formHeading={page?.formHeading}
+        formNote={page?.formNote}
+  />
   <HowItWorks
     steps={page?.steps}
     eyebrow={page?.stepsEyebrow}
@@ -54,7 +50,7 @@ const jsonLd = [
     tone="light"
   />
   <Faq faqs={page?.faqs} eyebrow={page?.faqEyebrow} heading={page?.faqHeading} phone={settings?.phone} badges={faqBadges} tone="cream" />
-  {page?.footnote && <p class="container contact-footnote">{page.footnote}</p>}
+  {page?.footnote && <p class="container contact-footnote">{page?.footnote}</p>}
 </BaseLayout>
 
 <style>
