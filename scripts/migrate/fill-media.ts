@@ -97,6 +97,18 @@ log(`${REVIEWS.length} testimonials published and linked to home + ${services.le
 if (!dryRun) await client.patch('siteSettings').set({ rating: RATING }).commit();
 log(`rating ${RATING.value}/${RATING.count} verified`);
 
+// 3b. replace Figma/seed placeholder contact details with the real ones from the WP site (only while still placeholder)
+const cur = await client.getDocument<{ email?: string }>('siteSettings');
+if (cur?.email?.endsWith('@example.com') && !dryRun) {
+  await client.patch('siteSettings').set({
+    phone: '(778) 614-2255',
+    email: 'sales@bakkenservices.com',
+    address: { street: '42675 Janzen Rd', city: 'Chilliwack', region: 'BC', postalCode: 'V2R 4K4', country: 'CA' },
+    serviceAreaTowns: ['Chilliwack', 'Sardis', 'Cultus Lake', 'Rosedale', 'Yarrow', 'Abbotsford', 'Harrison Hot Springs', 'Greater Fraser Valley'],
+  }).commit();
+  log('contact details + service-area towns set from WP');
+}
+
 // 4. images (only where no asset yet)
 async function fill(id: string, path: string, src: readonly [string, string]) {
   if (!(await missing(id, path))) return log(`skip ${id}.${path} (has image)`);
@@ -112,4 +124,14 @@ await fill('siteSettings', 'serviceAreaImage', MAP);
 for (const s of services) if (SERVICE_HERO[s.slug]) await fill(s._id, 'hero', SERVICE_HERO[s.slug]);
 await fill('project-willow-creek-retreat', 'beforeImage', BEFORE);
 await fill('project-willow-creek-retreat', 'afterImage', AFTER);
+// willow-creek gallery: the other photos WP shows on that project page
+const WILLOW_GALLERY = [
+  [`${WP}/uploads/2026/11/Image-Backyard-before-renovation-site-visit.jpg`, 'The backyard before renovation'],
+  [`${WP}/uploads/2026/08/case_study___project_14.jpg`, 'Client walking through a wooded greenbelt'],
+] as const;
+if (!(await client.fetch(`count(*[_id=='project-willow-creek-retreat'][0].gallery) > 0`)) && !dryRun) {
+  const gallery = await Promise.all(WILLOW_GALLERY.map(async ([u, a], i) => ({ ...(await img(u, a)), _key: `g${i}` })));
+  await client.patch('project-willow-creek-retreat').set({ gallery }).commit();
+  log('set willow gallery');
+}
 console.log(`done dataset=${dataset}`);
