@@ -34,6 +34,7 @@ const reasons = compact(rawReasons).filter((r) => r.title);
 <Section when={heading} id={id} tone="light" labelledby={headingId}>
   <div class="container why">
     <div class="why__media">
+     <div class="why__frame">
       <Img image={image} sizes="(min-width: 1024px) 40vw, 100vw" width={555} height={775} fallbackSrc={fallbackSrc} />
       {
         guaranteeTitle && (
@@ -46,6 +47,7 @@ const reasons = compact(rawReasons).filter((r) => r.title);
           </p>
         )
       }
+     </div>
     </div>
     <div class="why__body">
       <header class="section-head">
@@ -86,9 +88,13 @@ const reasons = compact(rawReasons).filter((r) => r.title);
   }
 
   .why__media {
-    position: relative;
     display: grid;
     align-content: start;
+    padding-block-end: var(--space-12);
+  }
+
+  .why__frame {
+    position: relative;
   }
 
   .why__media :global(img) {
@@ -104,7 +110,8 @@ const reasons = compact(rawReasons).filter((r) => r.title);
   .why__guarantee {
     position: absolute;
     inset-inline: var(--space-4);
-    inset-block-end: var(--space-4);
+    inset-block-end: 0;
+    transform: translateY(50%);
     display: flex;
     align-items: center;
     gap: var(--space-4);

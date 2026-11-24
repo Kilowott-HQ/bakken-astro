@@ -26,7 +26,7 @@ const items = compact(Astro.props.items).filter((i) => i.title);
 const headingId = `${id}-title`;
 ---
 
-<Section when={items} id={id} tone="cream" labelledby={heading ? headingId : undefined}>
+<Section when={items} id={id} tone="light" labelledby={heading ? headingId : undefined}>
   <div class="container">
     {
       heading && (

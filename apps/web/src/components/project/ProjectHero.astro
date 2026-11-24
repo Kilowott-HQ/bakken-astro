@@ -1,0 +1,227 @@
+---
+/**
+ * Figma: Case Study / project › hero (961:22356). Full-bleed photo, left-weighted dark gradient, eyebrow,
+ * H1, intro, two buttons, a meta row (location | category | completed) and three outlined pills
+ * (location, duration, client). Items render only when their data is set.
+ */
+import Img from '../Img.astro';
+import Icon from '../Icon.astro';
+import type { ImageWithAlt } from '../../lib/types';
+
+interface Props {
+  eyebrow?: string | null;
+  headline: string;
+  sub?: string | null;
+  image?: ImageWithAlt | null;
+  primaryCtaLabel?: string | null;
+  primaryCtaHref?: string | null;
+  secondaryCtaLabel?: string | null;
+  secondaryCtaHref?: string | null;
+  location?: string | null;
+  category?: string | null;
+  completed?: string | null;
+  duration?: string | null;
+  client?: string | null;
+  clientLabel?: string | null;
+  fallbackSrc?: string;
+}
+
+const { eyebrow, headline, sub, image, primaryCtaLabel, primaryCtaHref, secondaryCtaLabel, secondaryCtaHref, location, category, completed, duration, client, clientLabel, fallbackSrc } = Astro.props;
+const meta = [
+  location ? { icon: 'map-pin' as const, text: location } : null,
+  category ? { icon: 'check' as const, text: category } : null,
+  completed ? { icon: 'clock' as const, text: `Completed ${completed}` } : null,
+].filter((m): m is NonNullable<typeof m> => m !== null);
+const pills = [
+  location ? { icon: 'map-pin' as const, text: location, strong: null } : null,
+  duration ? { icon: 'clock' as const, text: duration, strong: null } : null,
+  client ? { icon: 'check' as const, text: client, strong: clientLabel || 'Client' } : null,
+].filter((m): m is NonNullable<typeof m> => m !== null);
+---
+
+<section id="hero" class="phero" aria-labelledby="hero-title">
+  <div class="phero__media" aria-hidden="true">
+    <Img image={image} alt="" priority sizes="100vw" width={1440} height={874} fallbackSrc={fallbackSrc} />
+  </div>
+  <div class="container phero__inner">
+    <div class="phero__copy">
+      {eyebrow && <p class="phero__eyebrow">{eyebrow}</p>}
+      <h1 id="hero-title">{headline}</h1>
+      {sub && <p class="phero__sub">{sub}</p>}
+      {
+        (primaryCtaLabel || secondaryCtaLabel) && (
+          <div class="phero__actions">
+            {primaryCtaLabel && (
+              <a class="btn btn--light" href={primaryCtaHref || '#our-work'}>
+                {primaryCtaLabel} <span class="btn__arrow" aria-hidden="true">→</span>
+              </a>
+            )}
+            {secondaryCtaLabel && (
+              <a class="btn btn--outline-light" href={secondaryCtaHref || '/contact-us/#quote'}>
+                {secondaryCtaLabel}
+              </a>
+            )}
+          </div>
+        )
+      }
+      {
+        meta.length > 0 && (
+          <ul class="phero__meta" role="list">
+            {meta.map((m) => (
+              <li>
+                <Icon name={m.icon} size={14} />
+                <span>{m.text}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+    {
+      pills.length > 0 && (
+        <ul class="phero__pills" role="list">
+          {pills.map((p) => (
+            <li>
+              <Icon name={p.icon} size={16} />
+              <span>
+                {p.strong && <span class="phero__pill-label">{p.strong}: </span>}
+                <strong>{p.text}</strong>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .phero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    min-height: min(100svh, 54rem);
+    color: var(--white);
+    background: var(--green-950);
+  }
+
+  .phero__media,
+  .phero__media :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .phero__media {
+    z-index: -2;
+  }
+
+  .phero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(11 20 13 / 80%) 0%, rgb(11 20 13 / 35%) 60%, rgb(11 20 13 / 10%) 100%);
+  }
+
+  .phero__inner {
+    display: grid;
+    gap: var(--space-10);
+    width: 100%;
+    padding-block: var(--space-16) var(--space-10);
+  }
+
+  .phero__copy {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 38rem;
+  }
+
+  .phero__eyebrow {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    font-weight: 600;
+    letter-spacing: var(--ls-label);
+    text-transform: uppercase;
+    color: var(--mint);
+  }
+
+  .phero h1 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--fs-display);
+    font-weight: 500;
+    line-height: 1.05;
+    color: var(--white);
+  }
+
+  .phero__sub {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: var(--fs-lead);
+    color: var(--on-dark-muted);
+  }
+
+  .phero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .phero__meta,
+  .phero__pills {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-ui);
+  }
+
+  .phero__meta {
+    gap: var(--space-2) 0;
+    font-size: var(--fs-ui);
+    color: var(--on-dark-muted);
+  }
+
+  .phero__meta li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding-inline: var(--space-4);
+    border-inline-start: 1px solid rgb(255 255 255 / 30%);
+  }
+
+  .phero__meta li:first-child {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
+  .phero__pills {
+    gap: var(--space-3);
+  }
+
+  .phero__pills li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap);
+    padding: var(--space-2) var(--space-5);
+    border: 1px solid rgb(255 255 255 / 70%);
+    border-radius: var(--radius-pill);
+    background: rgb(11 20 13 / 25%);
+    font-size: var(--fs-ui);
+  }
+
+  .phero__pill-label {
+    font-weight: 400;
+  }
+
+  .phero__pills strong {
+    font-weight: 600;
+  }
+</style>

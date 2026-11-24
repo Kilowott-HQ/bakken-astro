@@ -36,7 +36,9 @@ const jsonLd = [
         phone={settings?.phone}
         email={settings?.email}
         area={page?.area}
+        image={page?.heroImage}
         rating={settings?.rating}
+        avatars={settings?.reviewAvatars}
         pullQuote={page?.pullQuote}
         notes={page?.notes}
         formHeading={page?.formHeading}
@@ -47,7 +49,6 @@ const jsonLd = [
     eyebrow={page?.stepsEyebrow}
     heading={page?.stepsHeading}
     text={page?.stepsText}
-    tone="light"
   />
   <Faq faqs={page?.faqs} eyebrow={page?.faqEyebrow} heading={page?.faqHeading} phone={settings?.phone} badges={faqBadges} tone="cream" />
   {page?.footnote && <p class="container contact-footnote">{page?.footnote}</p>}

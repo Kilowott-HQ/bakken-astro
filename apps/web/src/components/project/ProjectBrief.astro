@@ -15,7 +15,7 @@ const { brief, id = 'brief', eyebrow, heading } = Astro.props;
 const headingId = `${id}-title`;
 ---
 
-<Section when={brief} id={id} tone="light" labelledby={heading ? headingId : undefined}>
+<Section when={brief} id={id} tone="cream" labelledby={heading ? headingId : undefined}>
   <div class="container brief">
     {
       heading && (

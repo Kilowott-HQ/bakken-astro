@@ -11,13 +11,15 @@ interface Props {
   /** Noun used in the toggle's accessible name: "Pause {subject}" / "Play {subject}". */
   subject: string;
   class?: string;
+  /** Animate at every width (not only under 768px); static only under reduced motion. */
+  always?: boolean;
 }
 
-const { subject, class: className } = Astro.props;
+const { subject, class: className, always = false } = Astro.props;
 const items = await Astro.slots.render('default');
 ---
 
-<div class:list={['marquee-bar', className]} data-marquee-subject={subject}>
+<div class:list={['marquee-bar', { 'marquee-bar--always': always }, className]} data-marquee-subject={subject}>
   <div class="marquee">
     <div class="marquee__track">
       <ul class="marquee__list" set:html={items} />
@@ -34,6 +36,14 @@ const items = await Astro.slots.render('default');
   for (const bar of document.querySelectorAll<HTMLElement>('.marquee-bar')) {
     const button = bar.querySelector<HTMLButtonElement>('.marquee-toggle');
     const subject = bar.dataset.marqueeSubject ?? 'animation';
+    // Constant ~50px/s regardless of item count: duration = one list width / speed.
+    const list = bar.querySelector<HTMLElement>('.marquee__list');
+    const setSpeed = () => {
+      const w = list?.getBoundingClientRect().width ?? 0;
+      if (w > 0 && bar.classList.contains('marquee-bar--always')) bar.style.setProperty('--marquee-duration', `${Math.round(w / 50)}s`);
+    };
+    setSpeed();
+    window.addEventListener('resize', setSpeed);
     button?.addEventListener('click', () => {
       const paused = button.getAttribute('aria-pressed') !== 'true';
       button.setAttribute('aria-pressed', String(paused));

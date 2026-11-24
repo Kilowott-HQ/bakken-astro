@@ -47,22 +47,28 @@ const headingId = `${id}-title`;
         </header>
       )
     }
-    <div class:list={['included', hasImage && 'included--with-image']}>
+    <included-list class:list={['included', hasImage && 'included--with-image']}>
       {
         hasImage && (
           <div class="included__figure">
             <figure class="included__media media">
               <Img
+                class="included__img is-on"
+                data-img="default"
                 image={image}
+                alt=""
                 sizes="(min-width: 1024px) 500px, 92vw"
                 width={1000}
                 height={1040}
                 fallbackSrc={fallbackSrc}
               />
+              {items.map((it, i) => it.image?.asset && (
+                <Img class="included__img" data-img={String(i)} image={it.image} alt="" sizes="(min-width: 1024px) 500px, 92vw" width={1000} height={1040} />
+              ))}
               {caption && (
                 <figcaption class="included__caption">
                   <span class="included__dot" aria-hidden="true" />
-                  {caption}
+                  <span class="included__caption-text">{caption}</span>
                 </figcaption>
               )}
             </figure>
@@ -72,7 +78,8 @@ const headingId = `${id}-title`;
       <ul class="included__list" role="list">
         {
           items.map((item, i) => (
-            <li class:list={['included__item', i === 0 && 'is-active']}>
+            <li class:list={['included__item', i === 0 && 'is-active']} data-title={item.title}>
+              <button type="button" class="included__btn" aria-pressed={i === 0 ? 'true' : 'false'}>
               <span class="included__check" aria-hidden="true">
                 {item.icon?.asset?.url ? (
                   <img src={item.icon.asset.url} width="14" height="14" alt="" loading="lazy" />
@@ -84,13 +91,42 @@ const headingId = `${id}-title`;
                 <h3 class="included__title">{item.title}</h3>
                 {item.text && <p class="included__text">{item.text}</p>}
               </div>
+              </button>
             </li>
           ))
         }
       </ul>
-    </div>
+    </included-list>
   </div>
 </Section>
+
+<script>
+  class IncludedList extends HTMLElement {
+    connectedCallback() {
+      const items = [...this.querySelectorAll<HTMLElement>('.included__item')];
+      const imgs = [...this.querySelectorAll<HTMLElement>('.included__img')];
+      const caption = this.querySelector('.included__caption-text');
+      const set = (i: number) => {
+        items.forEach((el, k) => {
+          el.classList.toggle('is-active', k === i);
+          el.querySelector('.included__btn')?.setAttribute('aria-pressed', String(k === i));
+        });
+        const target = imgs.find((im) => im.dataset.img === String(i)) ?? imgs.find((im) => im.dataset.img === 'default');
+        imgs.forEach((im) => im.classList.toggle('is-on', im === target));
+        if (caption) caption.textContent = items[i]?.dataset.title ?? '';
+      };
+      items.forEach((el, i) => {
+        const btn = el.querySelector('.included__btn');
+        btn?.addEventListener('click', () => set(i));
+        btn?.addEventListener('focus', () => set(i));
+        el.addEventListener('pointerenter', (e) => {
+          if ((e as PointerEvent).pointerType === 'mouse') set(i);
+        });
+      });
+    }
+  }
+  if (!customElements.get('included-list')) customElements.define('included-list', IncludedList);
+</script>
 
 <style>
   .included__head {
@@ -106,6 +142,40 @@ const headingId = `${id}-title`;
     width: 100%;
     max-width: 32rem;
     margin-inline: auto;
+  }
+
+  .included__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity var(--dur-base, 250ms) var(--ease-out, ease);
+  }
+
+  .included__img.is-on {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .included__img {
+      transition: none;
+    }
+  }
+
+  .included__btn {
+    display: flex;
+    gap: var(--space-4);
+    width: 100%;
+    min-height: var(--tap);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    text-align: start;
+    color: inherit;
+    cursor: pointer;
   }
 
   .included__media {
@@ -145,8 +215,7 @@ const headingId = `${id}-title`;
   }
 
   .included__item {
-    display: flex;
-    gap: var(--space-4);
+    display: block;
     padding-block: var(--space-4);
     border-block-end: 1px solid var(--line-soft);
   }

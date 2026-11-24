@@ -1,0 +1,90 @@
+---
+/** Figma: Homepage + Contact › review pill. Overlapping avatars, 5 gold stars, count and a short quote. Display copy, not JSON-LD. */
+import Img from './Img.astro';
+import Stars from './Stars.astro';
+import { compact } from '../lib/content';
+import type { ImageWithAlt } from '../lib/types';
+
+interface Props {
+  avatars?: ReadonlyArray<(ImageWithAlt & { _key?: string }) | null> | null;
+  count?: number | null;
+  quote?: string | null;
+  label?: string | null;
+}
+
+const { count, quote, label } = Astro.props;
+const avatars = compact(Astro.props.avatars)
+  .filter((a) => a.asset)
+  .slice(0, 4);
+const text = label || (typeof count === 'number' ? `${count}+ 5-star reviews` : null);
+---
+
+{
+  avatars.length > 0 && text && (
+    <div class="rpill">
+      <ul class="rpill__avatars" role="list">
+        {avatars.map((a) => (
+          <li>
+            <Img image={a} alt="" sizes="40px" width={40} height={40} />
+          </li>
+        ))}
+      </ul>
+      <div class="rpill__text">
+        <p class="rpill__stars">
+          <Stars value={5} showValue={false} /> <span>— {text}</span>
+        </p>
+        {quote && <p class="rpill__quote">&ldquo;{quote}&rdquo;</p>}
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .rpill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-4);
+    max-width: 100%;
+    padding: var(--space-3) var(--space-6) var(--space-3) var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--green-950);
+    color: var(--on-dark);
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+  }
+  .rpill__avatars {
+    display: flex;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rpill__avatars li + li {
+    margin-inline-start: calc(var(--space-3) * -1);
+  }
+  .rpill__avatars :global(img) {
+    display: block;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 2px solid var(--white);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .rpill__text {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .rpill__stars {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+  }
+  .rpill__quote {
+    margin: 0;
+    color: var(--on-dark-muted);
+    font-size: var(--fs-trust);
+  }
+</style>

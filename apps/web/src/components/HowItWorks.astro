@@ -37,9 +37,8 @@ const headingId = `${id}-title`;
     }
     <ol class="how__steps" role="list" style={`--cols:${steps.length}`}>
       {
-        steps.map((s, i) => (
+        steps.map((s) => (
           <li class="how__step">
-            <span class="how__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <h3 class="how__title">{s.title}</h3>
             {s.duration && <p class="how__duration">{s.duration}</p>}
             {s.text && <p class="how__text">{s.text}</p>}
@@ -54,13 +53,6 @@ const headingId = `${id}-title`;
   .how {
     display: grid;
     gap: var(--space-10);
-  }
-
-  .how__num {
-    font-family: var(--font-heading);
-    font-size: var(--fs-card-title);
-    font-weight: 500;
-    color: var(--green-800);
   }
 
   .how__steps {

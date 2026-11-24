@@ -22,7 +22,7 @@ const images = compact(Astro.props.images).filter((i) => i.asset || fallbackSrc)
 const headingId = `${id}-title`;
 ---
 
-<Section when={images} id={id} tone="cream" labelledby={heading ? headingId : undefined}>
+<Section when={images} id={id} tone="light" labelledby={heading ? headingId : undefined}>
   <div class="container">
     {
       heading && (

@@ -89,6 +89,7 @@ export const homePage = defineType({
     defineField({ name: 'contactText', type: 'text', rows: 3 }),
     defineField({ name: 'contactArea', title: 'Contact area line', type: 'string' }),
     defineField({ name: 'contactRatingLabel', title: 'Contact rating line (e.g. "480+ 5-star reviews")', type: 'string' }),
+    defineField({ name: 'contactQuote', title: 'Contact review pill quote', type: 'string' }),
     defineField({ name: 'contactNote', title: 'Contact price line', type: 'string' }),
     defineField({ name: 'seo', type: 'seo' }),
   ],

@@ -5,9 +5,10 @@
  */
 import Icon from '../Icon.astro';
 import QuoteForm from '../QuoteForm.astro';
-import Stars from '../Stars.astro';
+import ReviewPill from '../ReviewPill.astro';
+import Img from '../Img.astro';
 import { compact, telHref } from '../../lib/content';
-import type { Rating } from '../../lib/types';
+import type { ImageWithAlt, Rating } from '../../lib/types';
 
 interface Props {
   eyebrow?: string | null;
@@ -17,18 +18,21 @@ interface Props {
   email?: string | null;
   area?: string | null;
   rating?: Rating;
+  image?: ImageWithAlt | null;
+  avatars?: Parameters<typeof ReviewPill>[0]['avatars'];
   pullQuote?: string | null;
   notes?: ReadonlyArray<string | null> | null;
   formHeading?: string | null;
   formNote?: string | null;
 }
 
-const { eyebrow, heading, text, phone, email, area, rating, pullQuote, formHeading, formNote } = Astro.props;
+const { eyebrow, heading, text, phone, email, area, rating, image, avatars, pullQuote, formHeading, formNote } = Astro.props;
 const notes = compact(Astro.props.notes).filter(Boolean);
-const showRating = Boolean(rating?.verified && typeof rating.value === 'number');
+const footnote = notes.slice(0, 2).join(' \u00b7 ');
 ---
 
-<section id="contact" class="section tone-dark" aria-labelledby="contact-title">
+<section id="contact" class="section tone-dark contact-intro-wrap" aria-labelledby="contact-title">
+  {image?.asset && <Img class="contact-intro__bg" image={image} alt="" sizes="100vw" priority width={1440} height={786} />}
   <div class="container contact-intro">
     <div class="contact-intro__copy">
       <header class="section-head">
@@ -68,46 +72,39 @@ const showRating = Boolean(rating?.verified && typeof rating.value === 'number')
           )
         }
       </ul>
-      {
-        (showRating || pullQuote) && (
-          <figure class="contact-intro__proof">
-            {showRating && rating && (
-              <p class="contact-intro__rating">
-                <Stars value={rating.value ?? 0} showValue={false} />
-                {typeof rating.count === 'number' && <span>{rating.count}+</span>}
-              </p>
-            )}
-            {pullQuote && <blockquote>{pullQuote}</blockquote>}
-          </figure>
-        )
-      }
-      {
-        notes.length > 0 && (
-          <ul class="pill-list contact-intro__notes">
-            {notes.map((n) => (
-              <li class="pill">{n}</li>
-            ))}
-          </ul>
-        )
-      }
+      <ReviewPill avatars={avatars} count={rating?.count} quote={pullQuote} />
+      {footnote && <p class="contact-intro__note">{footnote}</p>}
     </div>
 
     <div id="quote" class="contact-intro__quote">
-      {formHeading && <h2 class="contact-intro__quote-title">{formHeading}</h2>}
-      {formNote && <p class="contact-intro__quote-note">{formNote}</p>}
       <QuoteForm idPrefix="contact-qf" pageName="Contact" />
-      {
-        phone && (
-          <a class="btn btn--primary contact-intro__quote-call" href={telHref(phone)}>
-            {phone}
-          </a>
-        )
-      }
     </div>
   </div>
 </section>
 
 <style>
+  .contact-intro-wrap {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .contact-intro__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .contact-intro-wrap:has(.contact-intro__bg)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(11 20 13 / 88%), rgb(11 20 13 / 55%));
+  }
+
   .contact-intro {
     display: grid;
     gap: var(--space-10);

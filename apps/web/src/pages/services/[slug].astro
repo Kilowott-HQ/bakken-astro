@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Hero from '../../components/home/Hero.astro';
+import ServiceHero from '../../components/service/ServiceHero.astro';
 import IncludedList from '../../components/IncludedList.astro';
 import HowItWorks from '../../components/HowItWorks.astro';
 import Testimonials from '../../components/Testimonials.astro';
@@ -55,15 +55,15 @@ const heroPoints = [...compact(service.heroTrustPoints), ...compact(service.hero
 ---
 
 <BaseLayout seo={seo} jsonLd={jsonLd} businessName={settings?.businessName ?? undefined}>
-  <Hero
+  <ServiceHero
     eyebrow={service.eyebrow}
     headline={service.title ?? ''}
     sub={service.heroText ?? service.shortDescription}
+    image={service.hero}
+    service={service.title}
     primaryCtaLabel={settings?.ctaLabels?.quote}
-    primaryCtaHref="/contact-us/#quote"
     secondaryCtaLabel={compact(service.includedItems).length > 0 ? settings?.ctaLabels?.seeIncluded : null}
     secondaryCtaHref="#included"
-    image={service.hero}
     rating={settings?.rating}
     trustPoints={heroPoints}
     fallbackSrc={fallback}

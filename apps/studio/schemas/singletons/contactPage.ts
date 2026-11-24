@@ -7,6 +7,7 @@ export const contactPage = defineType({
   title: 'Contact page',
   type: 'document',
   fields: [
+    defineField({ name: 'heroImage', title: 'Hero background image', type: 'imageWithAlt' }),
     defineField({ name: 'heroEyebrow', type: 'string', description: 'e.g. "Let\'s talk"' }),
     defineField({ name: 'heroHeading', type: 'string' }),
     defineField({ name: 'heroText', type: 'text', rows: 3 }),

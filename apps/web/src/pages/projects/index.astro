@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/home/Hero.astro';
 import ProjectFilter from '../../components/project/ProjectFilter.astro';
 import BeforeAfter from '../../components/BeforeAfter.astro';
+import BadgeStrip from '../../components/BadgeStrip.astro';
 import Stats from '../../components/Stats.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import Faq from '../../components/Faq.astro';
@@ -77,7 +78,7 @@ const hasFeatured = Boolean(featured && ((featured.beforeImage?.asset && feature
       />
     )
   }
-  <Stats stats={page?.stats} eyebrow={page?.statsEyebrow} heading={page?.statsHeading} text={page?.statsText} />
+  <Stats tone="dark" rating={settings?.rating} stats={page?.stats} eyebrow={page?.statsEyebrow} heading={page?.statsHeading} text={page?.statsText} />
   <Testimonials
     testimonials={page?.testimonials}
     rating={settings?.rating}
@@ -85,6 +86,7 @@ const hasFeatured = Boolean(featured && ((featured.beforeImage?.asset && feature
     heading={page?.testimonialsHeading}
     fallbackSrc={garden}
   />
+  <BadgeStrip items={settings?.credentialBadges} />
   <Faq faqs={page?.faqs} eyebrow={page?.faqEyebrow} heading={page?.faqHeading} phone={settings?.phone} badges={compact(page?.faqBadges).map((label, i) => ({ _key: `fb${i}`, label, icon: null }))} />
   <CtaBlock
     eyebrow={page?.ctaEyebrow}

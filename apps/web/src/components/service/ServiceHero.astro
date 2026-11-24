@@ -1,0 +1,173 @@
+---
+/**
+ * Figma: Service details › hero (961:23560). Full-bleed photo with dark overlay, copy on the left and the
+ * shared quote form card on the right (service pre-selected). One H1.
+ */
+import Img from '../Img.astro';
+import QuoteForm from '../QuoteForm.astro';
+import Stars from '../Stars.astro';
+import { compact } from '../../lib/content';
+import type { ImageWithAlt, Rating } from '../../lib/types';
+
+interface Props {
+  eyebrow?: string | null;
+  headline: string;
+  sub?: string | null;
+  image?: ImageWithAlt | null;
+  service?: string | null;
+  fallbackSrc?: string;
+  primaryCtaLabel?: string | null;
+  secondaryCtaLabel?: string | null;
+  secondaryCtaHref?: string | null;
+  rating?: Rating;
+  trustPoints?: ReadonlyArray<string | null> | null;
+}
+
+const { eyebrow, headline, sub, image, service, fallbackSrc, primaryCtaLabel, secondaryCtaLabel, secondaryCtaHref, rating } = Astro.props;
+const points = compact(Astro.props.trustPoints).filter(Boolean);
+const showRating = rating?.value != null;
+---
+
+<section id="hero" class="shero" aria-labelledby="hero-title">
+  <div class="shero__media" aria-hidden="true">
+    <Img image={image} alt="" priority sizes="100vw" width={1440} height={744} fallbackSrc={fallbackSrc} />
+  </div>
+  <div class="container shero__inner">
+    <div class="shero__copy">
+      {eyebrow && <p class="shero__eyebrow">{eyebrow}</p>}
+      <h1 id="hero-title">{headline}</h1>
+      {sub && <p class="shero__sub">{sub}</p>}
+      {
+        (primaryCtaLabel || secondaryCtaLabel) && (
+          <div class="shero__actions">
+            {primaryCtaLabel && <a class="btn btn--light" href="#quote">{primaryCtaLabel} <span class="btn__arrow" aria-hidden="true">→</span></a>}
+            {secondaryCtaLabel && secondaryCtaHref && <a class="btn btn--outline-light" href={secondaryCtaHref}>{secondaryCtaLabel}</a>}
+          </div>
+        )
+      }
+      {
+        (showRating || points.length > 0) && (
+          <ul class="shero__points" role="list">
+            {showRating && rating && (
+              <li><Stars value={rating.value ?? 0} showValue={false} /> <span>{rating.value} Google Rating</span></li>
+            )}
+            {points.map((p) => <li>{p}</li>)}
+          </ul>
+        )
+      }
+    </div>
+    <div id="quote" class="shero__form">
+      <QuoteForm idPrefix="svc-qf" pageName={headline} service={service ?? headline} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .shero {
+    position: relative;
+    isolation: isolate;
+    color: var(--white);
+    background: var(--green-950);
+  }
+
+  .shero__media,
+  .shero__media :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .shero__media {
+    z-index: -2;
+  }
+
+  .shero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(11 20 13 / 88%), rgb(11 20 13 / 45%));
+  }
+
+  .shero__inner {
+    display: grid;
+    gap: var(--space-8);
+    padding-block: var(--space-12);
+  }
+
+  .shero__copy {
+    display: grid;
+    align-content: center;
+    gap: var(--space-4);
+  }
+
+  .shero__eyebrow {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    font-weight: 600;
+    letter-spacing: var(--ls-label);
+    text-transform: uppercase;
+    color: var(--green-400);
+  }
+
+  .shero h1 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--fs-display);
+    font-weight: 500;
+    line-height: 1.05;
+    color: var(--white);
+  }
+
+  .shero__sub {
+    max-width: 34rem;
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: var(--fs-lead);
+    color: var(--on-dark-muted);
+  }
+
+  .shero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .shero__points {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    color: var(--on-dark-muted);
+  }
+
+  .shero__points li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .shero__form {
+    padding: var(--space-8) var(--space-6);
+    border-radius: var(--radius-xl);
+    background: var(--white);
+    color: var(--ink);
+  }
+
+  @media (min-width: 1024px) {
+    .shero__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+      gap: var(--space-14);
+      align-items: center;
+      padding-block: var(--space-16);
+    }
+  }
+</style>

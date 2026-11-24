@@ -11,15 +11,24 @@ import type { Badge } from '../lib/types';
 
 interface Props {
   items: ReadonlyArray<Badge | null> | null | undefined;
+  /** siteSettings.rating: single source for the star rating in the first item. */
+  rating?: { value?: number | null } | null;
 }
 
+const { rating } = Astro.props;
+const ratingText = (label: string | null) => {
+  const text = label ?? '';
+  const v = rating?.value;
+  if (v == null) return text;
+  return text.replace('{rating}', String(v)).replace(/^\s*\d+(?:\.\d+)?\s*★/, `${v}★`);
+};
 const items = compact(Astro.props.items).filter((i) => i.label);
 ---
 
 {
   items.length > 0 && (
     <div class="trust-bar" aria-label="Why customers choose us" role="region">
-      <Marquee subject="announcements">
+      <Marquee subject="announcements" always>
         {items.map((item) => (
           <li class="trust-bar__item">
             {item.icon?.asset?.url ? (
@@ -27,7 +36,7 @@ const items = compact(Astro.props.items).filter((i) => i.label);
             ) : (
               <Icon name="check" size={12} />
             )}
-            <span>{item.label}</span>
+            <span>{ratingText(item.label)}</span>
           </li>
         ))}
       </Marquee>

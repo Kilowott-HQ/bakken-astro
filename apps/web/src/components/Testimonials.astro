@@ -18,7 +18,7 @@ interface Props {
   fallbackSrc?: string;
 }
 
-const { rating, id = 'reviews', eyebrow, heading, tone = 'sand', fallbackSrc } = Astro.props;
+const { rating, id = 'reviews', eyebrow, heading, tone = 'light', fallbackSrc } = Astro.props;
 const items = compact(Astro.props.testimonials).filter((t) => t.quote);
 const headingId = `${id}-title`;
 const showRating = Boolean(rating?.verified && typeof rating.value === 'number');
@@ -85,6 +85,11 @@ const playLabel = (name: string | null) =>
                     height={500}
                     fallbackSrc={fallbackSrc}
                   />
+                  {!video && (
+                    <span class="review__play" aria-hidden="true">
+                      <Icon name="play" size={20} />
+                    </span>
+                  )}
                   {video && (
                     <a class="review__play" href={video} target="_blank" rel="noopener noreferrer" aria-label={playLabel(t.attribution)}>
                       <Icon name="play" size={20} />

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectHero from '../components/project/ProjectHero.astro';
 import Hero from '../components/home/Hero.astro';
 import ProjectBrief from '../components/project/ProjectBrief.astro';
 import Gallery from '../components/project/Gallery.astro';
@@ -75,7 +76,7 @@ const hasBeforeAfter = Boolean(project && ((project.beforeImage?.asset && projec
 {
   project && (
     <BaseLayout seo={seo} jsonLd={jsonLd} businessName={settings?.businessName ?? undefined}>
-      <Hero
+      <ProjectHero
         eyebrow={project.eyebrow}
         headline={project.title ?? ''}
         sub={project.heroText}
@@ -84,7 +85,12 @@ const hasBeforeAfter = Boolean(project && ((project.beforeImage?.asset && projec
         secondaryCtaLabel={settings?.ctaLabels?.quote}
         secondaryCtaHref="/contact-us/#quote"
         image={project.heroImage}
-        trustPoints={[...compact(project.heroBadges), ...(project.client ? [`${settings?.ctaLabels?.clientLabel ? settings.ctaLabels.clientLabel + ": " : ""}${project.client}`] : [])]}
+        location={project.location}
+        category={project.category?.title}
+        completed={project.completed}
+        duration={project.duration}
+        client={project.client}
+        clientLabel={settings?.ctaLabels?.clientLabel}
         fallbackSrc={garden}
       />
       <ProjectBrief brief={project.brief} eyebrow={project.briefEyebrow} heading={project.briefHeading} />
@@ -113,7 +119,6 @@ const hasBeforeAfter = Boolean(project && ((project.beforeImage?.asset && projec
         eyebrow={project.scopeEyebrow}
         heading={project.scopeHeading}
         text={project.scopeText}
-        tone="cream"
       />
       <HowItWorks
         id="phases"
@@ -122,15 +127,17 @@ const hasBeforeAfter = Boolean(project && ((project.beforeImage?.asset && projec
         heading={project.phasesHeading}
         text={project.phasesText}
       />
-      <Stats stats={project.stats} eyebrow={project.statsEyebrow} heading={project.statsHeading} text={project.statsText} />
+      <Stats rating={settings?.rating} stats={project.stats} eyebrow={project.statsEyebrow} heading={project.statsHeading} text={project.statsText} />
       <Testimonials
         testimonials={compact([project.testimonial])}
         eyebrow={project.testimonialEyebrow}
         heading={project.testimonialHeading}
+        tone="cream"
         fallbackSrc={garden}
       />
       <ProjectsGrid
         id="more-projects"
+        tone="light"
         projects={moreProjects}
         eyebrow={project.moreEyebrow}
         heading={project.moreHeading}

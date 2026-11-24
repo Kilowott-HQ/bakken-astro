@@ -9,9 +9,11 @@ interface Props {
   /** Unique id prefix so the form can appear once per page without id clashes. */
   idPrefix?: string;
   pageName?: string;
+  /** Service title to pre-select in "Service of interest". */
+  service?: string | null;
 }
 
-const { idPrefix = 'qf', pageName = 'Website' } = Astro.props;
+const { idPrefix = 'qf', pageName = 'Website', service: preselect } = Astro.props;
 const { settings, services } = await getSiteData();
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 const phone = settings?.phone || '';
@@ -27,37 +29,51 @@ const noScriptTpl =
 const noScriptHtml = esc(noScriptTpl)
   .replace('{phone}', `<a href="tel:${phone.replace(/[^d+]/g, '')}">${esc(phone)}</a>`)
   .replace('{email}', `<a href="mailto:${esc(email)}">${esc(email)}</a>`);
-const submitLabel = settings?.ctaLabels?.quote || 'Get a free quote';
+const submitLabel = settings?.quoteSubmitLabel || 'Request My Quote';
+const L = settings?.formLabels;
+const eyebrow = settings?.quoteEyebrow;
+const heading = settings?.quoteHeading;
+const note = settings?.quoteNote;
 const options = [...services.map((s) => s.title).filter(Boolean), 'Not sure yet'];
+const placeholderOption = L?.servicePlaceholder || 'Select Service';
 const id = (n: string) => `${idPrefix}-${n}`;
 ---
 
 <quote-form data-sitekey={siteKey} data-success={success} data-error={errorMsg} class="qf">
   <noscript><p class="qf__noscript" set:html={noScriptHtml} /></noscript>
+  {(eyebrow || heading) && (
+    <header class="qf__head">
+      {eyebrow && <p class="qf__eyebrow">{eyebrow}</p>}
+      {heading && <h2 class="qf__title">{heading}</h2>}
+    </header>
+  )}
   <form method="post" action="/api/quote/" novalidate>
+    <div class="qf__row">
     <div class="qf__field">
-      <label for={id('fullName')}>Full name</label>
-      <input id={id('fullName')} name="fullName" type="text" autocomplete="name" required aria-describedby={id('fullName-err')} />
+      <label for={id('fullName')}>{L?.fullName || 'Full name'}</label>
+      <input id={id('fullName')} name="fullName" type="text" placeholder="John Doe" autocomplete="name" required aria-describedby={id('fullName-err')} />
       <p class="qf__err" id={id('fullName-err')} hidden>Please enter your name.</p>
     </div>
     <div class="qf__field">
-      <label for={id('phone')}>Phone</label>
-      <input id={id('phone')} name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby={id('phone-err')} />
+      <label for={id('phone')}>{L?.phone || 'Phone Number'}</label>
+      <input id={id('phone')} name="phone" type="tel" placeholder="(604) 555-0123" inputmode="tel" autocomplete="tel" required aria-describedby={id('phone-err')} />
       <p class="qf__err" id={id('phone-err')} hidden>Please enter a valid phone number.</p>
     </div>
+    </div>
     <div class="qf__field">
-      <label for={id('email')}>Email</label>
-      <input id={id('email')} name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby={id('email-err')} />
+      <label for={id('email')}>{L?.email || 'Email'}</label>
+      <input id={id('email')} name="email" type="email" placeholder="name@example.com" inputmode="email" autocomplete="email" required aria-describedby={id('email-err')} />
       <p class="qf__err" id={id('email-err')} hidden>Please enter a valid email address.</p>
     </div>
     <div class="qf__field">
-      <label for={id('service')}>Service</label>
+      <label for={id('service')}>{L?.service || 'Service of interest'}</label>
       <select id={id('service')} name="service" autocomplete="off">
-        {options.map((o, i) => <option value={o} selected={i === options.length - 1}>{o}</option>)}
+        <option value="" selected={!preselect || !options.includes(preselect)}>{placeholderOption}</option>
+        {options.map((o) => <option value={o} selected={o === preselect}>{o}</option>)}
       </select>
     </div>
     <div class="qf__field">
-      <label for={id('message')}>Message <span class="qf__opt">(optional)</span></label>
+      <label for={id('message')}>{L?.message || 'Tell us about your project'}</label>
       <textarea id={id('message')} name="message" rows="4" placeholder="Property size, goals, timing..." autocomplete="off"></textarea>
     </div>
     <div class="qf__hp" aria-hidden="true">
@@ -66,7 +82,8 @@ const id = (n: string) => `${idPrefix}-${n}`;
     <input type="hidden" name="pageUri" value={Astro.url.href} />
     <input type="hidden" name="pageName" value={pageName} />
     <div class="qf__ts" data-turnstile></div>
-    <button type="submit" class="btn btn--primary qf__submit">{submitLabel}</button>
+    <button type="submit" class="btn btn--primary qf__submit">{submitLabel} <span aria-hidden="true">→</span></button>
+    {note && <p class="qf__note">{note}</p>}
   </form>
   <div class="qf__status" role="status" aria-live="polite" tabindex="-1" data-status></div>
 </quote-form>
@@ -139,7 +156,49 @@ const id = (n: string) => `${idPrefix}-${n}`;
   }
   .qf__submit {
     min-height: var(--tap);
-    justify-self: start;
+    justify-self: stretch;
+    border-radius: var(--radius-pill);
+    background: var(--green-900);
+  }
+  .qf__head {
+    display: grid;
+    gap: var(--space-1);
+    margin-block-end: var(--space-4);
+  }
+  .qf__eyebrow {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    color: var(--ink-2);
+  }
+  .qf__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--fs-h3);
+    font-weight: 500;
+    color: var(--green-800);
+  }
+  .qf__row {
+    display: grid;
+    gap: var(--space-4);
+  }
+  @media (min-width: 640px) {
+    .qf__row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .qf__note {
+    margin: 0;
+    text-align: center;
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    color: var(--green-800);
+  }
+  .qf input:not([type='hidden']),
+  .qf select,
+  .qf textarea {
+    background: var(--cream);
+    border-color: var(--line);
   }
   .qf__submit[disabled] {
     opacity: 0.6;

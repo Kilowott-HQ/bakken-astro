@@ -14,7 +14,7 @@ interface Props {
 const { settings, services } = Astro.props;
 const name = Astro.props.businessName || settings?.businessName || 'Bakken Landscape';
 const serviceLinks = compact(services).filter((s) => s.slug && s.title);
-const badges = compact(settings?.trustBadges).filter((b) => b.label);
+const badges = compact(settings?.footerBadges).filter(Boolean);
 const social = compact(settings?.socialLinks).filter((s) => s.url && /^https?:/i.test(s.url));
 const address = settings?.address;
 const addressLine = address
@@ -24,15 +24,7 @@ const addressLine = address
   : '';
 const year = new Date().getFullYear();
 
-const COMPANY = [
-  { label: 'Our Work', href: '/projects/' },
-  { label: 'Reviews', href: '/#reviews' },
-  { label: 'FAQ', href: '/#faq' },
-  { label: 'Projects', href: '/projects/' },
-  { label: 'Process', href: '/#process' },
-  { label: 'Why Us', href: '/#why-us' },
-  { label: 'Contact', href: '/contact-us/' },
-];
+const COMPANY = compact(settings?.companyLinks).filter((l) => l.label && l.href);
 
 const socialIcon = (label: string | null) => {
   const l = (label ?? '').toLowerCase();
@@ -51,7 +43,7 @@ const socialIcon = (label: string | null) => {
         badges.length > 0 && (
           <ul class="site-footer__badges" aria-label="Credentials">
             {badges.map((b) => (
-              <li>{b.label}</li>
+              <li>{b}</li>
             ))}
           </ul>
         )
@@ -71,6 +63,19 @@ const socialIcon = (label: string | null) => {
               </li>
             ))}
           </ul>
+      {
+        social.length > 0 && (
+          <ul class="site-footer__social">
+            {social.map((s) => (
+              <li>
+                <a href={s.url} rel="noopener noreferrer" target="_blank" aria-label={s.label ?? 'Social profile'}>
+                  <Icon name={socialIcon(s.label)} size={28} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
         </nav>
       )
     }
@@ -86,19 +91,6 @@ const socialIcon = (label: string | null) => {
           ))
         }
       </ul>
-      {
-        social.length > 0 && (
-          <ul class="site-footer__social">
-            {social.map((s) => (
-              <li>
-                <a href={s.url} rel="noopener noreferrer" target="_blank" aria-label={s.label ?? 'Social profile'}>
-                  <Icon name={socialIcon(s.label)} size={24} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        )
-      }
     </nav>
 
     <div class="site-footer__col site-footer__contact">
@@ -108,7 +100,7 @@ const socialIcon = (label: string | null) => {
           addressLine && (
             <li class="site-footer__address">
               <Icon name="map-pin" />
-              <span>{addressLine}</span>
+              <span>{settings?.contactRegion && <>{settings.contactRegion}<br /></>}{addressLine}</span>
             </li>
           )
         }
@@ -139,7 +131,7 @@ const socialIcon = (label: string | null) => {
   <div class="site-footer__bar">
     <div class="container footer__legal">
       <p>© {year} {name}. All rights reserved.</p>
-      {settings?.footerCredit && <p>{settings.footerCredit}</p>}
+      {settings?.footerCredit && <p class="footer__credit">{settings.footerCredit}</p>}
       <ul>
         <li><a href="/privacy/">Privacy</a></li>
         <li><a href="/terms/">Terms</a></li>
@@ -159,16 +151,16 @@ const socialIcon = (label: string | null) => {
 
   .site-footer__grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-10) var(--space-6);
     padding-block: var(--space-12);
   }
 
-  .site-footer__brand,
-  .site-footer__contact {
-    grid-column: 1 / -1;
+  @media (min-width: 768px) {
+    .site-footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
-
 
   .site-footer__text {
     max-width: 30rem;
@@ -267,10 +259,11 @@ const socialIcon = (label: string | null) => {
   }
 
   .footer__legal {
+    text-align: center;
+    justify-content: center;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: var(--space-2) var(--space-6);
     padding-block: var(--space-3);
     color: var(--muted);
@@ -293,15 +286,14 @@ const socialIcon = (label: string | null) => {
   }
 
   @media (min-width: 1024px) {
-    .site-footer__grid {
-      grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
-      gap: var(--space-15);
-      padding-block: var(--space-12) var(--space-16);
+    .footer__legal {
+      justify-content: space-between;
     }
 
-    .site-footer__brand,
-    .site-footer__contact {
-      grid-column: auto;
+    .site-footer__grid {
+      grid-template-columns: minmax(0, 1.9fr) repeat(3, minmax(0, 1fr));
+      gap: var(--space-15);
+      padding-block: var(--space-12) var(--space-16);
     }
 
     .site-footer__col a {

@@ -50,7 +50,7 @@ const businessName = Astro.props.businessName || settings?.businessName || 'Bakk
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
-    <TrustBar items={settings?.trustBadges} />
+    <TrustBar items={settings?.trustBadges} rating={settings?.rating} />
     <Header businessName={businessName} phone={settings?.phone} />
     <main id="main" tabindex="-1">
       <slot />

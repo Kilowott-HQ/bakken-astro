@@ -80,6 +80,7 @@ test.describe('marquees (trust bar, badge strip)', () => {
     { root: '.badge-strip', subject: 'credentials' },
   ]) {
     test(`${bar.root}: static row (no animation, no toggle) at 768px and up`, async ({ page }) => {
+      test.skip(bar.root === '.trust-bar', 'trust bar animates at every width (see below)');
       for (const width of [768, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(SINK);
@@ -130,6 +131,34 @@ test.describe('marquees (trust bar, badge strip)', () => {
       expect(await playState()).toBe('running');
     });
   }
+
+  test('trust bar animates at 768 and 1440 with a visible 44px toggle that pauses it', async ({ page }) => {
+    for (const width of [768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(SINK);
+      const root = page.locator('.trust-bar');
+      const track = root.locator('.marquee__track');
+      expect(await track.evaluate((el) => getComputedStyle(el).animationName)).not.toBe('none');
+      const toggle = root.getByRole('button', { name: 'Pause announcements' });
+      await expect(toggle).toBeVisible();
+      const box = await toggle.boundingBox();
+      expect(box!.width).toBeGreaterThanOrEqual(44);
+      expect(box!.height).toBeGreaterThanOrEqual(44);
+      await toggle.click();
+      expect(await track.evaluate((el) => getComputedStyle(el).animationPlayState)).toBe('paused');
+      // items never wrap
+      const ws = await root.locator('.trust-bar__item').first().evaluate((el) => getComputedStyle(el).whiteSpace);
+      expect(ws).toBe('nowrap');
+    }
+  });
+
+  test('trust bar is static and wrapped at 1440 under prefers-reduced-motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(SINK);
+    expect(await page.locator('.trust-bar .marquee__track').evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
+    await expect(page.locator('.trust-bar .marquee-toggle')).toBeHidden();
+  });
 
   test('stops under prefers-reduced-motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });

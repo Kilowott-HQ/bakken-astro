@@ -839,6 +839,21 @@ export type SETTINGS_QUERY_RESULT = {
   }> | null;
   footerText: string | null;
   footerCredit: string | null;
+  credentialBadges: Array<{ _key: string; label: string | null; icon: { asset: { _id: string; url: string | null } | null } | null }> | null;
+  formLabels: { fullName: string | null; phone: string | null; email: string | null; service: string | null; servicePlaceholder: string | null; message: string | null } | null;
+  reviewAvatars: Array<{
+    alt: string | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    asset: { _id: string; url: string | null; metadata: { lqip: string | null; dimensions: { width: number | null; height: number | null } | null } | null } | null;
+  }> | null;
+  quoteEyebrow: string | null;
+  quoteHeading: string | null;
+  quoteSubmitLabel: string | null;
+  quoteNote: string | null;
+  footerBadges: Array<string> | null;
+  contactRegion: string | null;
+  companyLinks: Array<{ _key: string; label: string | null; href: string | null }> | null;
   formMessages: {
     success: string | null;
     error: string | null;
@@ -1135,6 +1150,7 @@ export type HOME_QUERY_RESULT = {
   contactText: string | null;
   contactArea: string | null;
   contactNote: string | null;
+  contactQuote: string | null;
   contactRatingLabel: string | null;
   seo: {
     metaTitle: string | null;
@@ -1224,6 +1240,12 @@ export type SERVICE_BY_SLUG_QUERY_RESULT = {
     _key: string;
     title: string | null;
     text: string | null;
+    image?: {
+      alt: string | null;
+      crop: SanityImageCrop | null;
+      hotspot: SanityImageHotspot | null;
+      asset: { _id: string; url: string | null; metadata: { lqip: string | null; dimensions: { width: number | null; height: number | null } | null } | null } | null;
+    } | null;
     icon: {
       asset: {
         _id: string;
@@ -1772,6 +1794,12 @@ export type PROJECTS_PAGE_QUERY_RESULT = {
 // Variable: CONTACT_PAGE_QUERY
 // Query: *[_type == "contactPage"][0]{ heroEyebrow, heroHeading, heroText, area, pullQuote, notes, formHeading, formNote, stepsEyebrow, stepsHeading, stepsText, steps[]{ _key, title, duration, text }, faqEyebrow, faqHeading, faqBadges, faqs[]->{ _id, question, answer, tags }, footnote, seo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } } }
 export type CONTACT_PAGE_QUERY_RESULT = {
+  heroImage: {
+    alt: string | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    asset: { _id: string; url: string | null; metadata: { lqip: string | null; dimensions: { width: number | null; height: number | null } | null } | null } | null;
+  } | null;
   heroEyebrow: string | null;
   heroHeading: string | null;
   heroText: string | null;

@@ -203,6 +203,7 @@
 .marquee__list {
   display: flex;
   flex: none;
+  white-space: nowrap;
   align-items: center;
   gap: var(--marquee-gap, var(--space-10));
   margin: 0;
@@ -265,19 +266,26 @@
   }
 }
 
-/* Static row: from 768px up, and always under reduced motion. */
+/* Always-animating variant (trust bar): toggle visible at every width while motion is allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-bar--always .marquee-toggle {
+    display: grid;
+  }
+}
+
+/* Static row: from 768px up (not the --always variant), and always under reduced motion. */
 @media (min-width: 768px) {
-  .marquee {
+  .marquee-bar:not(.marquee-bar--always) .marquee {
     mask-image: none;
   }
 
-  .marquee__track {
+  .marquee-bar:not(.marquee-bar--always) .marquee__track {
     width: auto;
     justify-content: center;
     animation: none;
   }
 
-  .marquee__list {
+  .marquee-bar:not(.marquee-bar--always) .marquee__list {
     flex: 1 1 auto;
     flex-wrap: wrap;
     justify-content: center;
@@ -285,7 +293,7 @@
     padding-inline: var(--marquee-static-pad, var(--gutter));
   }
 
-  .marquee__list[aria-hidden='true'] {
+  .marquee-bar:not(.marquee-bar--always) .marquee__list[aria-hidden='true'] {
     display: none;
   }
 }

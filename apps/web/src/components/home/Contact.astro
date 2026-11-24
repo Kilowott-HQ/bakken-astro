@@ -3,7 +3,7 @@ import QuoteForm from '../QuoteForm.astro';
 /** Figma: Homepage › contact (961:21751). Copy + contact details; the quote form mounts in #quote-form-slot (Task 11). */
 import Section from '../Section.astro';
 import Icon from '../Icon.astro';
-import Stars from '../Stars.astro';
+import ReviewPill from '../ReviewPill.astro';
 import { telHref } from '../../lib/content';
 import type { Rating } from '../../lib/types';
 
@@ -16,13 +16,14 @@ interface Props {
   eyebrow?: string | null;
   ratingLabel?: string | null;
   area?: string | null;
+  avatars?: Parameters<typeof ReviewPill>[0]['avatars'];
+  quote?: string | null;
   note?: string | null;
   id?: string;
 }
 
-const { heading, text, phone, email, rating, eyebrow, ratingLabel, area, note, id = 'contact' } = Astro.props;
+const { heading, text, phone, email, rating, eyebrow, ratingLabel, area, note, avatars, quote, id = 'contact' } = Astro.props;
 const headingId = `${id}-title`;
-const showRating = Boolean(rating?.verified && typeof rating.value === 'number');
 ---
 
 <Section when={heading} id={id} tone="dark" labelledby={headingId}>
@@ -65,14 +66,7 @@ const showRating = Boolean(rating?.verified && typeof rating.value === 'number')
           )
         }
       </ul>
-      {
-        showRating && rating && ratingLabel && (
-          <p class="contact__rating">
-            <Stars value={rating.value ?? 0} showValue={false} />
-            <span>{ratingLabel}</span>
-          </p>
-        )
-      }
+      <ReviewPill avatars={avatars} count={rating?.count} quote={quote} />
       {note && <p class="contact__note">{note}</p>}
     </div>
     <div id="quote-form-slot" class="contact__form"><QuoteForm idPrefix="home-qf" pageName="Home" /></div>
