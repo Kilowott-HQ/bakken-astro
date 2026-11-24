@@ -20,12 +20,20 @@ const errorTpl =
   settings?.formMessages?.error ||
   'Something went wrong sending your request. Please call us at {phone} or try again.';
 const errorMsg = errorTpl.replace('{phone}', phone);
+const email = settings?.email || '';
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const noScriptTpl =
+  settings?.formMessages?.noScript || 'Our quote form needs JavaScript. Please call us at {phone} or email {email}.';
+const noScriptHtml = esc(noScriptTpl)
+  .replace('{phone}', `<a href="tel:${phone.replace(/[^d+]/g, '')}">${esc(phone)}</a>`)
+  .replace('{email}', `<a href="mailto:${esc(email)}">${esc(email)}</a>`);
 const submitLabel = settings?.ctaLabels?.quote || 'Get a free quote';
 const options = [...services.map((s) => s.title).filter(Boolean), 'Not sure yet'];
 const id = (n: string) => `${idPrefix}-${n}`;
 ---
 
 <quote-form data-sitekey={siteKey} data-success={success} data-error={errorMsg} class="qf">
+  <noscript><p class="qf__noscript" set:html={noScriptHtml} /></noscript>
   <form method="post" action="/api/quote/" novalidate>
     <div class="qf__field">
       <label for={id('fullName')}>Full name</label>
@@ -74,6 +82,14 @@ const id = (n: string) => `${idPrefix}-${n}`;
   }
   .qf form[hidden] {
     display: none;
+  }
+  .qf__noscript {
+    margin: 0 0 var(--space-4);
+    font-family: var(--font-ui);
+    color: var(--ink);
+  }
+  .qf__noscript a {
+    text-decoration: underline;
   }
   .qf__field {
     display: grid;

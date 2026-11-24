@@ -1778,6 +1778,13 @@
                 "type": "string"
               },
               "optional": true
+            },
+            "noScript": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
             }
           }
         },

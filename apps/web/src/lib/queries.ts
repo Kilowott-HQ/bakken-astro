@@ -1,7 +1,7 @@
 import { defineQuery } from 'groq';
 
 export const SETTINGS_QUERY = defineQuery(
-  `*[_type == "siteSettings"][0]{ businessName, phone, email, address, hours, rating, trustBadges[]{ _key, label, icon{ asset->{ _id, url } } }, certificationLogos[]{ _key, alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, serviceAreaTowns, ctaLabels{ quote, seeIncluded, seeBeforeAfter, seeFeatured, clientLabel }, socialLinks[]{ _key, label, url }, footerText, formMessages{ success, error }, defaultSeo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, hubspotPortalId, hubspotFormGuid }`,
+  `*[_type == "siteSettings"][0]{ businessName, phone, email, address, hours, rating, trustBadges[]{ _key, label, icon{ asset->{ _id, url } } }, certificationLogos[]{ _key, alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, serviceAreaTowns, ctaLabels{ quote, seeIncluded, seeBeforeAfter, seeFeatured, clientLabel }, socialLinks[]{ _key, label, url }, footerText, formMessages{ success, error, noScript }, defaultSeo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, hubspotPortalId, hubspotFormGuid }`,
 );
 
 export const HOME_QUERY = defineQuery(

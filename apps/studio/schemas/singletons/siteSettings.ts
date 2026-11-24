@@ -72,6 +72,7 @@ export const siteSettings = defineType({
       fields: [
         defineField({ name: 'success', type: 'text', rows: 2 }),
         defineField({ name: 'error', type: 'text', rows: 2, description: 'Use {phone} where the phone number should appear.' }),
+        defineField({ name: 'noScript', title: 'No-JavaScript notice', type: 'text', rows: 2, description: 'Use {phone} and {email}; they become links.' }),
       ],
     }),
     defineField({ name: 'footerText', type: 'text', rows: 3 }),

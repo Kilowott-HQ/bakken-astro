@@ -67,4 +67,13 @@ test.describe('quote form', () => {
     await expect(page.locator(`#${err}`)).toBeVisible();
     expect(calls).toBe(0);
   });
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+    test('shows a call/email notice with a tel: link', async ({ page }) => {
+      await page.goto('/contact-us/');
+      const link = page.locator('quote-form .qf__noscript a[href^="tel:"]');
+      await expect(link).toBeVisible();
+      await expect(link).toHaveText(settings.phone);
+    });
+  });
 });

@@ -5,6 +5,7 @@ import { toHubSpotPayload, type QuoteInput } from '../../lib/hubspot';
 export const prerender = false;
 
 const TURNSTILE_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+const TURNSTILE_TIMEOUT_MS = 6000;
 const HUBSPOT_TIMEOUT_MS = 8000;
 
 const env = (key: string): string | undefined =>
@@ -46,17 +47,23 @@ export function validate(f: Fields): string[] {
   return bad;
 }
 
-async function verifyTurnstile(token: string | undefined, ip: string | null): Promise<boolean> {
+/** 'fail' = bad/missing token (403); 'error' = timeout or network failure (502). */
+async function verifyTurnstile(token: string | undefined, ip: string | null): Promise<'ok' | 'fail' | 'error'> {
   const secret = env('TURNSTILE_SECRET_KEY');
-  if (!secret || !token) return false; // fail closed
+  if (!secret || !token) return 'fail'; // fail closed
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), TURNSTILE_TIMEOUT_MS);
   try {
     const body = new URLSearchParams({ secret, response: token });
     if (ip) body.set('remoteip', ip);
-    const res = await fetch(TURNSTILE_URL, { method: 'POST', body });
+    const res = await fetch(TURNSTILE_URL, { method: 'POST', body, signal: ctl.signal });
     const data = (await res.json()) as { success?: boolean };
-    return data.success === true;
-  } catch {
-    return false;
+    return data.success === true ? 'ok' : 'fail';
+  } catch (e) {
+    console.error('quote: turnstile error', (e as Error).name);
+    return 'error';
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -114,7 +121,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   } catch {
     /* not available outside the adapter */
   }
-  if (!(await verifyTurnstile(fields['cf-turnstile-response'], ip))) return fail('captcha', 403);
+  const captcha = await verifyTurnstile(fields['cf-turnstile-response'], ip);
+  if (captcha === 'fail') return fail('captcha', 403);
+  if (captcha === 'error') return fail('upstream', 502);
   if (!(await submitToHubSpot(request, fields))) return fail('upstream', 502);
   return isForm ? redirect('sent') : json({ ok: true }, 200);
 };

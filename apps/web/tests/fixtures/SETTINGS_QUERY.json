@@ -94,6 +94,7 @@
   "hubspotFormGuid": null,
   "formMessages": {
     "success": "Thanks, your request is in. We will call you within one business day.",
-    "error": "Something went wrong sending your request. Please call us at {phone} or try again."
+    "error": "Something went wrong sending your request. Please call us at {phone} or try again.",
+    "noScript": "Our quote form needs JavaScript. Please call us at {phone} or email {email}."
   }
 }

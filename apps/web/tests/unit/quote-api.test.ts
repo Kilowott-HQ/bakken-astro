@@ -90,6 +90,22 @@ describe('/api/quote', () => {
     expect(res.status).toBe(502);
   });
 
+  it('502 when Turnstile siteverify times out (6s abort), HubSpot not called', async () => {
+    vi.useFakeTimers();
+    fetchMock.mockImplementation(
+      (_url: string, init?: RequestInit) =>
+        new Promise((_res, reject) => {
+          init?.signal?.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')));
+        }),
+    );
+    const p = call(jsonReq(valid));
+    await vi.advanceTimersByTimeAsync(6100);
+    const res = await p;
+    expect(res.status).toBe(502);
+    expect(await res.json()).toEqual({ ok: false, error: 'upstream' });
+    expect(hubspotCalls()).toHaveLength(0);
+  });
+
   it('honeypot: 200, nothing sent anywhere', async () => {
     const res = await call(jsonReq({ ...valid, website: 'spam.example' }));
     expect(res.status).toBe(200);
