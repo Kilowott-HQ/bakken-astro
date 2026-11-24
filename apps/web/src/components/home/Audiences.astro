@@ -5,6 +5,7 @@ import { compact } from '../../lib/content';
 
 interface Item {
   _key?: string;
+  eyebrow?: string | null;
   title: string | null;
   text: string | null;
 }
@@ -37,6 +38,7 @@ const headingId = `${id}-title`;
       {
         items.map((i) => (
           <li class="aud__card">
+            {i.eyebrow && <p class="eyebrow">{i.eyebrow}</p>}
             <h3>{i.title}</h3>
             {i.text && <p>{i.text}</p>}
           </li>

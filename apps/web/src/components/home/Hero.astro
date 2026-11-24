@@ -2,7 +2,7 @@
 /** Figma: Homepage › hero (961:21325). Full-bleed photo, left-aligned copy, two CTAs and three trust points. */
 import Img from '../Img.astro';
 import Stars from '../Stars.astro';
-import { telHref } from '../../lib/content';
+import { compact, telHref } from '../../lib/content';
 import type { ImageWithAlt } from '../../lib/types';
 
 interface Props {
@@ -15,6 +15,7 @@ interface Props {
   secondaryCtaHref?: string | null;
   image?: ImageWithAlt | null;
   phone?: string | null;
+  trustPoints?: ReadonlyArray<string | null> | null;
   /** Local image when the content has no Sanity asset (fixtures / dev). */
   fallbackSrc?: string;
 }
@@ -29,11 +30,12 @@ const {
   secondaryCtaHref,
   image,
   phone,
+  trustPoints,
   fallbackSrc,
 } = Astro.props;
 
 const callHref = secondaryCtaHref || (phone ? telHref(phone) : null);
-const POINTS = ['Trusted by homeowners', '20+ years of happy customers', 'Fully licensed & insured'];
+const POINTS = compact(trustPoints).filter(Boolean);
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -62,7 +64,7 @@ const POINTS = ['Trusted by homeowners', '20+ years of happy customers', 'Fully 
         )
       }
     </div>
-    <ul class="hero__points" role="list">
+    {POINTS.length > 0 && <ul class="hero__points" role="list">
       {
         POINTS.map((p, i) => (
           <li>
@@ -71,7 +73,7 @@ const POINTS = ['Trusted by homeowners', '20+ years of happy customers', 'Fully 
           </li>
         ))
       }
-    </ul>
+    </ul>}
   </div>
 </section>
 

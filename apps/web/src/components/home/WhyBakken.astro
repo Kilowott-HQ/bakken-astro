@@ -3,6 +3,7 @@
  * Figma: Homepage › why Bakken (961:21439). Photo left, heading + six reason rows right, guarantee card.
  * The reason rows are fixed Figma copy (the homePage schema only carries heading, text and image).
  */
+import { compact } from '../../lib/content';
 import Section from '../Section.astro';
 import Img from '../Img.astro';
 import PortableText from '../PortableText.astro';
@@ -16,33 +17,33 @@ interface Props {
   image?: ImageWithAlt | null;
   id?: string;
   eyebrow?: string | null;
+  reasons?: ReadonlyArray<{ title: string | null; text: string | null } | null> | null;
+  guaranteeTitle?: string | null;
+  guaranteeText?: string | null;
   fallbackSrc?: string;
 }
 
-const { heading, text, image, id = 'why-us', eyebrow = 'Why Bakken', fallbackSrc } = Astro.props;
+const { heading, text, image, reasons: rawReasons, guaranteeTitle, guaranteeText, id = 'why-us', eyebrow = 'Why Bakken', fallbackSrc } = Astro.props;
 const headingId = `${id}-title`;
 
-const REASONS: Array<[string, string]> = [
-  ['A crew that knows your property', 'The same team comes back every visit.'],
-  ['A visit day you can count on', 'A set day for every visit, within a stated arrival window.'],
-  ['Residential & Commercial Expertise', 'A note or photo after every visit.'],
-  ['Answers within a day', 'We reply to every request within one business day.'],
-  ['One person to call', 'Commercial and strata clients get a named point of contact.'],
-  ['No subcontractors', 'Every visit is done by our own trained crews.'],
-];
+const reasons = compact(rawReasons).filter((r) => r.title);
 ---
 
 <Section when={heading} id={id} tone="light" labelledby={headingId}>
   <div class="container why">
     <div class="why__media">
       <Img image={image} sizes="(min-width: 1024px) 40vw, 100vw" width={555} height={775} fallbackSrc={fallbackSrc} />
-      <p class="why__guarantee">
-        <Icon name="shield" size={24} />
-        <span>
-          <strong>Full-Service Guarantee</strong>
-          <span>Satisfaction guaranteed on every project we complete.</span>
-        </span>
-      </p>
+      {
+        guaranteeTitle && (
+          <p class="why__guarantee">
+            <Icon name="shield" size={24} />
+            <span>
+              <strong>{guaranteeTitle}</strong>
+              {guaranteeText && <span>{guaranteeText}</span>}
+            </span>
+          </p>
+        )
+      }
     </div>
     <div class="why__body">
       <header class="section-head">
@@ -50,16 +51,18 @@ const REASONS: Array<[string, string]> = [
         <h2 id={headingId} class="section-title">{heading}</h2>
       </header>
       <PortableText value={text} />
-      <ul class="why__list" role="list">
-        {
-          REASONS.map(([title, body]) => (
-            <li>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </li>
-          ))
-        }
-      </ul>
+      {
+        reasons.length > 0 && (
+          <ul class="why__list" role="list">
+            {reasons.map((r) => (
+              <li>
+                <h3>{r.title}</h3>
+                {r.text && <p>{r.text}</p>}
+              </li>
+            ))}
+          </ul>
+        )
+      }
     </div>
   </div>
 </Section>

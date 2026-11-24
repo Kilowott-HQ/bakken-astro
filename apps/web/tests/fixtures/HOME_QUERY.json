@@ -13,7 +13,12 @@
       "crop": null,
       "hotspot": null,
       "asset": null
-    }
+    },
+    "trustPoints": [
+      "Trusted by homeowners",
+      "20+ years of happy customers",
+      "Fully licensed & insured"
+    ]
   },
   "servicesHeading": "Explore our services",
   "servicesText": "One team for every season, from lawns to snow removal.",
@@ -57,19 +62,22 @@
       "_key": "a0",
       "title": "Homeowners",
       "text": "A tidy, well-maintained yard every week without the effort. Same crew, set visit day, no surprises.",
-      "icon": null
+      "icon": null,
+      "eyebrow": "RESIDENTIAL"
     },
     {
       "_key": "a1",
       "title": "Property managers",
       "text": "Professional appearance, safe walkways, and predictable scheduling across every site you manage.",
-      "icon": null
+      "icon": null,
+      "eyebrow": "COMMERCIAL"
     },
     {
       "_key": "a2",
       "title": "Strata councils",
       "text": "Clear communication, annual plans, and reliable service that protects long-term property value.",
-      "icon": null
+      "icon": null,
+      "eyebrow": "STRATA"
     }
   ],
   "stepsHeading": "From first call to weekly care in three steps",
@@ -101,7 +109,41 @@
       "crop": null,
       "hotspot": null,
       "asset": null
-    }
+    },
+    "reasons": [
+      {
+        "_key": "r0",
+        "title": "A crew that knows your property",
+        "text": "The same team comes back every visit."
+      },
+      {
+        "_key": "r1",
+        "title": "A visit day you can count on",
+        "text": "A set day for every visit, within a stated arrival window."
+      },
+      {
+        "_key": "r2",
+        "title": "Residential & Commercial Expertise",
+        "text": "A note or photo after every visit."
+      },
+      {
+        "_key": "r3",
+        "title": "Answers within a day",
+        "text": "We reply to every request within one business day."
+      },
+      {
+        "_key": "r4",
+        "title": "One person to call",
+        "text": "Commercial and strata clients get a named point of contact."
+      },
+      {
+        "_key": "r5",
+        "title": "No subcontractors",
+        "text": "Every visit is done by our own trained crews."
+      }
+    ],
+    "guaranteeTitle": "Full-Service Guarantee",
+    "guaranteeText": "Satisfaction guaranteed on every project we complete."
   },
   "ourWorkHeading": "See what regular care looks like",
   "ourWorkProject": {
@@ -334,5 +376,21 @@
   ],
   "contactHeading": "Ready for a yard that looks great all year round?",
   "contactText": "Send a few details — we'll follow up within 24 hours with next steps, a walkthrough, and an on-site estimate.",
-  "seo": null
+  "seo": null,
+  "stepsText": "Here's exactly what to expect after you reach out.",
+  "ourWorkText": "Mowing, trimming, and edging on a set schedule keeps a property looking its best all season. Drag the slider to compare before and after.",
+  "ourWorkServices": [
+    "Hardscapes",
+    "Fencing",
+    "Maintenance"
+  ],
+  "testimonialsHeading": "Trusted by homeowners and property managers alike.",
+  "faqBadges": [
+    "Fully Licensed & Insured",
+    "Satisfaction Guaranteed",
+    "20+ Years Experience",
+    "No Hidden Fees"
+  ],
+  "contactArea": "Serving the Fraser Valley area",
+  "contactNote": "Packages starting as low as $300/month · Satisfaction guaranteed"
 }

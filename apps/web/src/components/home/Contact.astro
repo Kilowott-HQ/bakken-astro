@@ -12,10 +12,12 @@ interface Props {
   phone?: string | null;
   email?: string | null;
   rating?: Rating;
+  area?: string | null;
+  note?: string | null;
   id?: string;
 }
 
-const { heading, text, phone, email, rating, id = 'contact' } = Astro.props;
+const { heading, text, phone, email, rating, area, note, id = 'contact' } = Astro.props;
 const headingId = `${id}-title`;
 const showRating = Boolean(rating?.verified && typeof rating.value === 'number');
 ---
@@ -49,12 +51,16 @@ const showRating = Boolean(rating?.verified && typeof rating.value === 'number')
             </li>
           )
         }
-        <li>
-          <span class="contact__static">
-            <Icon name="map-pin" size={20} />
-            <span>Serving the Fraser Valley area</span>
-          </span>
-        </li>
+        {
+          area && (
+            <li>
+              <span class="contact__static">
+                <Icon name="map-pin" size={20} />
+                <span>{area}</span>
+              </span>
+            </li>
+          )
+        }
       </ul>
       {
         showRating && rating && (
@@ -66,7 +72,7 @@ const showRating = Boolean(rating?.verified && typeof rating.value === 'number')
           </p>
         )
       }
-      <p class="contact__note">Packages starting as low as $300/month · Satisfaction guaranteed</p>
+      {note && <p class="contact__note">{note}</p>}
     </div>
     <div id="quote-form-slot" class="contact__form"></div>
   </div>

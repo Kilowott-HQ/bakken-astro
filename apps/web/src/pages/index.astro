@@ -20,13 +20,17 @@ import { faqLd, localBusinessLd, reviewsLd } from '../lib/jsonld';
 import { toPlainText } from '@portabletext/toolkit';
 import type { PortableTextBlock } from '@portabletext/types';
 import type { HOME_QUERY_RESULT } from '../sanity.types';
-import heroFallback from '../dev/placeholders/lawn.svg?url';
-import whyFallback from '../dev/placeholders/garden.svg?url';
-import beforeFallback from '../dev/placeholders/before.svg?url';
-import afterFallback from '../dev/placeholders/after.svg?url';
 
 const [home, { settings }] = await Promise.all([sanityFetch<HOME_QUERY_RESULT>(HOME_QUERY), getSiteData()]);
 const seo = resolveSeo({ path: '/', seo: home?.seo }, settings);
+
+// Dev placeholders are used ONLY in fixture builds (USE_FIXTURES=1); real builds render nothing for a missing image.
+const useFixtures = (import.meta.env?.USE_FIXTURES ?? process.env.USE_FIXTURES) === '1';
+const ph = async (name: string): Promise<string | undefined> =>
+  useFixtures ? (await import(`../dev/placeholders/${name}.svg?url`)).default : undefined;
+const [heroFallback, whyFallback, beforeFallback, afterFallback] = await Promise.all(
+  ['lawn', 'garden', 'before', 'after'].map(ph),
+);
 
 const faqs = compact(home?.faqs).filter((f) => f.question);
 const jsonLd = [
@@ -36,9 +40,7 @@ const jsonLd = [
 ].filter((x): x is NonNullable<typeof x> => Boolean(x));
 
 const project = home?.ourWorkProject;
-const FAQ_BADGES = ['Fully Licensed & Insured', 'Satisfaction Guaranteed', '20+ Years Experience', 'No Hidden Fees'].map(
-  (label, i) => ({ _key: `fb${i}`, label, icon: null }),
-);
+const faqBadges = compact(home?.faqBadges).map((label, i) => ({ _key: `fb${i}`, label, icon: null }));
 ---
 
 <BaseLayout seo={seo} jsonLd={jsonLd} businessName={settings?.businessName ?? undefined}>
@@ -54,6 +56,7 @@ const FAQ_BADGES = ['Fully Licensed & Insured', 'Satisfaction Guaranteed', '20+ 
         secondaryCtaHref={home.hero.secondaryCtaHref}
         image={home.hero.image}
         phone={settings?.phone}
+        trustPoints={home.hero.trustPoints}
         fallbackSrc={heroFallback}
       />
     )
@@ -65,18 +68,22 @@ const FAQ_BADGES = ['Fully Licensed & Insured', 'Satisfaction Guaranteed', '20+ 
     fallbackSrc={heroFallback}
   />
   <Audiences items={home?.audiences} heading={home?.audienceHeading} />
-  <HowItWorks steps={home?.steps} heading={home?.stepsHeading} text="Here's exactly what to expect after you reach out." />
-  <WhyBakken heading={home?.about?.heading} text={home?.about?.text} image={home?.about?.image} fallbackSrc={whyFallback} />
+  <HowItWorks steps={home?.steps} heading={home?.stepsHeading} text={home?.stepsText} />
+  <WhyBakken heading={home?.about?.heading} text={home?.about?.text} image={home?.about?.image}
+    reasons={home?.about?.reasons}
+    guaranteeTitle={home?.about?.guaranteeTitle}
+    guaranteeText={home?.about?.guaranteeText}
+    fallbackSrc={whyFallback} />
   {
     project && (
       <BeforeAfter
         before={project.beforeImage}
         after={project.afterImage}
         heading={home?.ourWorkHeading}
-        text="Mowing, trimming, and edging on a set schedule keeps a property looking its best all season. Drag the slider to compare before and after."
+        text={home?.ourWorkText}
         location={project.location}
         duration={project.duration}
-        services={['Hardscapes', 'Fencing', 'Maintenance']}
+        services={home?.ourWorkServices}
         fallbackBefore={beforeFallback}
         fallbackAfter={afterFallback}
       />
@@ -85,17 +92,19 @@ const FAQ_BADGES = ['Fully Licensed & Insured', 'Satisfaction Guaranteed', '20+ 
   <Testimonials
     testimonials={home?.testimonials}
     rating={settings?.rating}
-    heading="Trusted by homeowners and property managers alike."
+    heading={home?.testimonialsHeading}
     fallbackSrc={whyFallback}
   />
   <BadgeStrip items={home?.badgeStrip} />
   <ServiceArea towns={settings?.serviceAreaTowns} heading={home?.serviceAreaHeading} text={home?.serviceAreaText} />
-  <Faq faqs={home?.faqs} phone={settings?.phone} badges={FAQ_BADGES} />
+  <Faq faqs={home?.faqs} phone={settings?.phone} badges={faqBadges} />
   <Contact
     heading={home?.contactHeading}
     text={home?.contactText}
     phone={settings?.phone}
     email={settings?.email}
     rating={settings?.rating}
+    area={home?.contactArea}
+    note={home?.contactNote}
   />
 </BaseLayout>
