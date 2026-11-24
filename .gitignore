@@ -7,3 +7,9 @@ dist/
 .astro/
 .vercel/
 .cache/
+.DS_Store
+*.log
+playwright-report/
+test-results/
+apps/studio/.sanity/
+apps/studio/dist/
