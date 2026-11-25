@@ -413,20 +413,17 @@ const inServices = current.startsWith('/services/');
     }
   }
 
+  /* 1024-1279px: scale the whole header to 80% so it reads like the 1366px design (smaller logo, nav and pills).
+     The header then lays out as if 1.25x wider, so the 1280px+ layout (phone number, wider nav gap) applies. */
   @media (min-width: 1024px) and (max-width: 1279.98px) {
-    .site-nav ul {
-      gap: var(--space-6);
-    }
-  }
-
-  @media (min-width: 1024px) and (max-width: 1079.98px) {
-    .header-phone span {
-      display: none;
+    .site-header {
+      zoom: 0.8;
     }
 
-    .header-phone {
-      width: var(--tap);
-      padding: 0;
+    /* keep the page gutter the same on screen so the logo lines up with the content edge */
+    .site-header__inner {
+      max-width: none;
+      padding-inline: calc(var(--gutter) / 0.8);
     }
   }
 </style>
