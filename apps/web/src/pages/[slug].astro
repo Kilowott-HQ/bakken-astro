@@ -111,6 +111,7 @@ const hasBeforeAfter = Boolean(project && ((project.beforeImage?.asset && projec
         location={project.location}
         duration={project.duration}
         services={project.beforeAfterServices}
+        illustrative={project.slug === 'willow-creek-retreat'}
         fallbackBefore={before}
         fallbackAfter={after}
       />

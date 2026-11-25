@@ -20,6 +20,8 @@ interface Props {
   duration?: string | null;
   services?: ReadonlyArray<string | null> | null;
   tone?: Tone;
+  /** Show the small "Illustrative image" label (AI-generated photos). */
+  illustrative?: boolean;
   /** Kitchen-sink only: local images when the fixtures carry no Sanity assets. */
   fallbackBefore?: string;
   fallbackAfter?: string;
@@ -35,6 +37,7 @@ const {
   location,
   duration,
   tone = 'cream',
+  illustrative = false,
   fallbackBefore,
   fallbackAfter,
 } = Astro.props;
@@ -44,6 +47,8 @@ const hasAfter = Boolean(after?.asset || fallbackAfter);
 const ready = hasBefore && hasAfter;
 const headingId = `${id}-title`;
 const sizes = '(min-width: 1280px) 1220px, 94vw';
+// Adds a 2000px candidate so 2x screens showing the 1220px slider get a sharp version.
+const WIDTHS = [480, 768, 1024, 1440, 1920, 2000];
 ---
 
 <Section when={ready} id={id} tone={tone} labelledby={heading ? headingId : undefined} class="ba-section">
@@ -67,6 +72,7 @@ const sizes = '(min-width: 1280px) 1220px, 94vw';
           image={after}
           alt={after?.alt ?? 'After'}
           sizes={sizes}
+          widths={WIDTHS}
           width={1220}
           height={610}
           fallbackSrc={fallbackAfter}
@@ -76,6 +82,7 @@ const sizes = '(min-width: 1280px) 1220px, 94vw';
           image={before}
           alt={before?.alt ?? 'Before'}
           sizes={sizes}
+          widths={WIDTHS}
           width={1220}
           height={610}
           fallbackSrc={fallbackBefore}
@@ -85,6 +92,7 @@ const sizes = '(min-width: 1280px) 1220px, 94vw';
         <span class="ba__divider" aria-hidden="true">
           <span class="ba__handle">Drag</span>
         </span>
+        {illustrative && <span class="ba__label">Illustrative image</span>}
         <input
           class="ba__range"
           type="range"
@@ -182,6 +190,21 @@ const sizes = '(min-width: 1280px) 1220px, 94vw';
 
   .ba__tag--after {
     right: var(--space-4);
+  }
+
+  .ba__label {
+    position: absolute;
+    right: var(--space-2);
+    bottom: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--hero-shade);
+    font-family: var(--font-ui);
+    font-size: var(--fs-trust);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--white);
+    pointer-events: none;
   }
 
   .ba__divider {

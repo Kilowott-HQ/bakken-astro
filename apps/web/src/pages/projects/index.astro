@@ -75,6 +75,7 @@ const hasFeatured = Boolean(featured && ((featured.beforeImage?.asset && feature
         location={featured.location}
         duration={featured.duration}
         services={page?.featuredServices}
+        illustrative={featured.slug === 'willow-creek-retreat'}
         fallbackBefore={before}
         fallbackAfter={after}
       />

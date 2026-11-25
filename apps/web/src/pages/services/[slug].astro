@@ -70,7 +70,9 @@ const heroPoints = [...compact(service.heroTrustPoints), ...compact(service.hero
   />
   <IncludedList
     items={service.includedItems}
-    image={service.hero}
+    image={slug === 'weekly-maintenance' && service.includedItems?.[0]?.image?.asset ? service.includedItems[0].image : service.hero}
+    illustrativeDefault={slug === 'weekly-maintenance'}
+    illustrativeItems={slug === 'weekly-maintenance' ? [0, 7] : []}
     eyebrow={service.includedEyebrow}
     heading={service.includedHeading}
     text={service.includedText}

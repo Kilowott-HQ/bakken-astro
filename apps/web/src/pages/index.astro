@@ -89,6 +89,7 @@ const faqBadges = compact(home?.faqBadges).map((label, i) => ({ _key: `fb${i}`, 
         location={project.location}
         duration={project.duration}
         services={home?.ourWorkServices}
+        illustrative={project.slug === 'willow-creek-retreat'}
         fallbackBefore={beforeFallback}
         fallbackAfter={afterFallback}
       />
