@@ -30,7 +30,7 @@ const AREA_SUFFIX_SHORT = 'Chilliwack and Fraser Valley landscape maintenance.';
 
 /** Page-derived meta description: the page's own lead text, padded/trimmed to 140-160 characters. */
 export function fitDescription(text: string | null | undefined, title: string): string {
-  const clean = (text || '').replace(/s+/g, ' ').trim();
+  const clean = (text || '').replace(/\s+/g, ' ').trim();
   let out = clean || `${title}.`;
   if (!/[.!?]$/.test(out)) out += '.';
   if (out.length < 140) {
@@ -39,7 +39,7 @@ export function fitDescription(text: string | null | undefined, title: string): 
   }
   if (out.length > 160) {
     const cut = out.slice(0, 159);
-    out = cut.slice(0, cut.lastIndexOf(' ')).replace(/[s,;:.-]+$/, '') + '…';
+    out = cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.-]+$/, '') + '…';
   }
   return out;
 }
