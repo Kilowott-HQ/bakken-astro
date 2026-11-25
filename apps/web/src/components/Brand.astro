@@ -18,15 +18,19 @@ const name = Astro.props.name || 'Bakken Landscape';
   }
 
   .brand img {
+    --logo-h: var(--space-12);
     display: block;
     width: auto;
-    height: var(--space-12);
+    height: var(--logo-h);
     max-width: 100%;
+    /* logo.png has 43px of transparent padding on each side of a 164px-tall canvas; pull the
+       artwork back so the visible mark lines up with the container edge like all other content. */
+    margin-inline-start: calc(var(--logo-h) * -43 / 164);
   }
 
   @media (min-width: 768px) {
     .brand img {
-      height: var(--space-16);
+      --logo-h: var(--space-16);
     }
   }
 

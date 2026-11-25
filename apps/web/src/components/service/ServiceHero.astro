@@ -24,7 +24,11 @@ interface Props {
 }
 
 const { eyebrow, headline, sub, image, service, fallbackSrc, primaryCtaLabel, secondaryCtaLabel, secondaryCtaHref, rating } = Astro.props;
-const points = compact(Astro.props.trustPoints).filter(Boolean);
+const showRatingPoint = Astro.props.rating?.value != null;
+// When the star-rating item is shown, drop a CMS trust point that repeats it ("4.7 Google Rating").
+const points = compact(Astro.props.trustPoints)
+  .filter((p): p is string => Boolean(p))
+  .filter((p) => !(showRatingPoint && /google rating/i.test(p)));
 const showRating = rating?.value != null;
 ---
 

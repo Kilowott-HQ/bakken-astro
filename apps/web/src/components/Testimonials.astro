@@ -139,6 +139,12 @@ const playLabel = (name: string | null) =>
     background: var(--white);
   }
 
+  /* On a white section the white card is invisible, so its padding only reads as a stray indent:
+     drop the inline padding there so the rating lines up with the heading and the card grid. */
+  :global(.tone-light) .reviews__rating {
+    padding-inline: 0;
+  }
+
   .reviews__rating-title {
     font-family: var(--font-heading);
     font-size: var(--fs-h3);
@@ -272,6 +278,15 @@ const playLabel = (name: string | null) =>
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-6);
       padding: 0;
+    }
+  }
+
+  /* Two-column tablet grid: centre an odd last card instead of leaving it stranded on the left. */
+  @media (min-width: 768px) and (max-width: 1023.98px) {
+    .review:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc(50% - var(--space-6) / 2);
     }
   }
 

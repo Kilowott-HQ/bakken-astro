@@ -361,6 +361,11 @@
   padding-inline-start: var(--space-6);
 }
 
+/* Extra space above sub-headings so they group with the text below, not the text above. */
+.prose > :is(h2, h3, h4):not(:first-child) {
+  margin-block-start: var(--space-4);
+}
+
 .prose a {
   color: var(--green-700);
   text-underline-offset: 2px;

@@ -30,7 +30,8 @@ const { eyebrow, headline, sub, image, primaryCtaLabel, primaryCtaHref, secondar
 const meta = [
   location ? { icon: 'map-pin' as const, text: location } : null,
   category ? { icon: 'check' as const, text: category } : null,
-  completed ? { icon: 'clock' as const, text: `Completed ${completed}` } : null,
+  // The CMS value may already read "Completed 2024"; only add the prefix when it is missing.
+  completed ? { icon: 'clock' as const, text: /^completed\b/i.test(completed.trim()) ? completed : `Completed ${completed}` } : null,
 ].filter((m): m is NonNullable<typeof m> => m !== null);
 const pills = [
   location ? { icon: 'map-pin' as const, text: location, strong: null } : null,

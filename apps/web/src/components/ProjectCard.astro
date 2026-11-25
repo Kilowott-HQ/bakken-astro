@@ -112,7 +112,8 @@ const href = project.slug ? `/${project.slug}/` : null;
     flex: 1;
     flex-direction: column;
     gap: var(--space-1);
-    padding: var(--space-5) var(--space-1) 0;
+    /* No inline padding: text and divider align flush with the image edge above. */
+    padding: var(--space-5) 0 0;
   }
 
   .project-card__loc {

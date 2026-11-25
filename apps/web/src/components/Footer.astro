@@ -230,14 +230,13 @@ const socialIcon = (label: string | null) => {
     margin-block-start: 2px;
   }
 
-  .site-footer__social {
-    display: flex !important;
+  /* Scoped under .site-footer__col so it outranks `.site-footer__col ul` (grid, margin: 0).
+     The negative start margin lines the 28px icons (inside 44px tap targets) up with the text. */
+  .site-footer__col .site-footer__social {
+    display: flex;
     gap: var(--space-1);
-    margin-block-start: var(--space-4) !important;
-  }
-
-  .site-footer__social {
-    margin-inline-start: calc((var(--tap) - 24px) / -2);
+    margin-block-start: var(--space-4);
+    margin-inline-start: calc((var(--tap) - 28px) / -2);
   }
 
   .site-footer__social a {
@@ -290,10 +289,16 @@ const socialIcon = (label: string | null) => {
       justify-content: space-between;
     }
 
+    /* 1024-1279: brand row on top, three link columns below (four columns are too narrow here
+       for the unbreakable email address, which pushed the grid past the container edge). */
     .site-footer__grid {
-      grid-template-columns: minmax(0, 1.9fr) repeat(3, minmax(0, 1fr));
-      gap: var(--space-15);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-10) var(--space-15);
       padding-block: var(--space-12) var(--space-16);
+    }
+
+    .site-footer__brand {
+      grid-column: 1 / -1;
     }
 
     .site-footer__col a {
@@ -302,6 +307,17 @@ const socialIcon = (label: string | null) => {
 
     .site-footer__social a {
       min-height: var(--tap);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .site-footer__grid {
+      grid-template-columns: minmax(0, 1.9fr) repeat(3, minmax(0, 1fr));
+      gap: var(--space-15);
+    }
+
+    .site-footer__brand {
+      grid-column: auto;
     }
   }
 </style>

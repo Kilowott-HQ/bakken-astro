@@ -122,6 +122,13 @@ const headingId = `${id}-title`;
     }
   }
 
+  /* Exactly three steps: one row of three from tablet up, rather than 2 + an orphan. */
+  @media (min-width: 768px) {
+    .how__steps:has(> :nth-child(3):last-child) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
   @media (min-width: 1024px) {
     .how--split {
       grid-template-columns: minmax(0, 494fr) minmax(0, 702fr);
