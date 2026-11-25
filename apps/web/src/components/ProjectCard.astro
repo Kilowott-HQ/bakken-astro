@@ -37,7 +37,7 @@ const illustrative = !!project.slug && ILLUSTRATIVE.includes(project.slug);
         />
         {project.category?.title && <span class="project-card__tag project-card__tag--dark">{project.category.title}</span>}
         {project.duration && <span class="project-card__tag project-card__tag--light">{project.duration}</span>}
-        {illustrative && <span class="project-card__tag project-card__tag--light project-card__tag--illustrative">Illustrative image</span>}
+        {illustrative && <span class="project-card__tag project-card__tag--illustrative">Illustrative image</span>}
       </div>
       <div class="project-card__body">
         {project.location && (
@@ -112,8 +112,13 @@ const illustrative = !!project.slug && ILLUSTRATIVE.includes(project.slug);
   }
 
   .project-card__tag--illustrative {
-    right: auto;
-    left: var(--space-4);
+    right: var(--space-2);
+    bottom: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--fs-trust);
+    line-height: 1.3;
+    background: var(--hero-shade);
+    color: var(--white);
   }
 
   .project-card__body {
