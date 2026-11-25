@@ -2,14 +2,19 @@
 /** Figma: Homepage › "Frame 427319557" › "Header - NAV" (961:21300). */
 import Brand from './Brand.astro';
 import Icon from './Icon.astro';
-import { telHref } from '../lib/content';
+import { compact, telHref } from '../lib/content';
+import type { ServiceSummary } from '../lib/types';
 
 interface Props {
   businessName?: string | null;
   phone?: string | null;
+  services?: ReadonlyArray<ServiceSummary> | null;
 }
 
 const { businessName, phone } = Astro.props;
+const SERVICES = compact(Astro.props.services)
+  .filter((s) => s.slug && s.title)
+  .map((s) => ({ label: s.title as string, href: `/services/${s.slug}/` }));
 const name = businessName || 'Bakken Landscape';
 
 const NAV_LINKS = [
@@ -22,6 +27,7 @@ const NAV_LINKS = [
 const QUOTE_HREF = '/contact-us/#quote';
 const current = Astro.url.pathname;
 const isCurrent = (href: string) => !href.includes('#') && current === href;
+const inServices = current.startsWith('/services/');
 ---
 
 <header class="site-header">
@@ -31,13 +37,39 @@ const isCurrent = (href: string) => !href.includes('#') && current === href;
     <nav class="site-nav" aria-label="Primary">
       <ul>
         {
-          NAV_LINKS.map((l) => (
-            <li>
-              <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
-                {l.label}
-              </a>
-            </li>
-          ))
+          NAV_LINKS.map((l) =>
+            l.label === 'Services' && SERVICES.length > 0 ? (
+              <li>
+                <nav-dropdown class="dd">
+                  <button
+                    type="button"
+                    class:list={['dd__toggle', { 'is-current': inServices }]}
+                    aria-expanded="false"
+                    aria-controls="dd-services"
+                    data-dropdown-toggle
+                  >
+                    {l.label}
+                    <Icon name="chevron-down" size={16} class="dd__chev" />
+                  </button>
+                  <ul id="dd-services" class="dd__menu" data-dropdown-menu>
+                    {SERVICES.map((s) => (
+                      <li>
+                        <a href={s.href} aria-current={isCurrent(s.href) ? 'page' : undefined}>
+                          {s.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav-dropdown>
+              </li>
+            ) : (
+              <li>
+                <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+                  {l.label}
+                </a>
+              </li>
+            ),
+          )
         }
       </ul>
     </nav>
@@ -71,6 +103,17 @@ const isCurrent = (href: string) => !href.includes('#') && current === href;
                   <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
                     {l.label}
                   </a>
+                  {l.label === 'Services' && SERVICES.length > 0 && (
+                    <ul class="mnav__sub">
+                      {SERVICES.map((s) => (
+                        <li>
+                          <a href={s.href} aria-current={isCurrent(s.href) ? 'page' : undefined}>
+                            {s.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               ))
             }
@@ -96,6 +139,7 @@ const isCurrent = (href: string) => !href.includes('#') && current === href;
 
 <script>
   import '../elements/mobile-nav';
+  import '../elements/nav-dropdown';
 </script>
 
 <style>
@@ -151,6 +195,113 @@ const isCurrent = (href: string) => !href.includes('#') && current === href;
     .site-nav a:hover {
       color: var(--green-800);
     }
+  }
+
+  /* ---- Services dropdown ---- */
+  .dd {
+    position: relative;
+    display: block;
+  }
+
+  .dd__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--tap);
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: var(--font-ui);
+    font-size: var(--fs-body);
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+
+  .dd__toggle.is-current {
+    color: var(--green-800);
+    font-weight: 600;
+  }
+
+  .dd :global(.dd__chev) {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .dd__menu {
+    position: absolute;
+    top: 100%;
+    left: calc(var(--space-4) * -1);
+    z-index: 1;
+    display: grid !important;
+    gap: 0 !important;
+    min-width: 15rem;
+    margin: 0;
+    padding: var(--space-2) 0;
+    list-style: none;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition:
+      opacity var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out),
+      visibility 0s linear var(--dur-fast);
+  }
+
+  .dd__menu a {
+    display: flex;
+    width: 100%;
+    padding: var(--space-2) var(--space-5);
+    white-space: nowrap;
+  }
+
+  .dd[data-open] .dd__menu,
+  .dd:focus-within .dd__menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .dd[data-open] :global(.dd__chev) {
+    transform: rotate(180deg);
+  }
+
+  @media (hover: hover) {
+    .dd:hover .dd__menu {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition-delay: 0s;
+    }
+
+    .dd:hover :global(.dd__chev) {
+      transform: rotate(180deg);
+    }
+
+    .dd__toggle:hover,
+    .dd__menu a:hover {
+      color: var(--green-800);
+    }
+
+    .dd__menu a:hover {
+      background: var(--green-50);
+    }
+  }
+
+  /* Mobile drawer: service links nested under "Services". */
+  .mnav__sub {
+    margin: 0 0 var(--space-2);
+    padding: 0 0 0 var(--space-4);
+    list-style: none;
+    border-inline-start: 2px solid var(--green-50);
+  }
+
+  .mnav__sub a {
+    font-size: var(--fs-ui);
+    color: var(--muted);
   }
 
   .site-header__actions {
