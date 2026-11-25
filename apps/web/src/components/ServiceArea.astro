@@ -21,7 +21,7 @@ const headingId = `${id}-title`;
 
 <Section when={towns} id={id} tone="cream" labelledby={heading ? headingId : undefined} class="area">
   <div class="area__wash">
-    {image?.asset && <Img class="area__map" image={image} alt="" sizes="100vw" width={1440} height={700} />}
+    {image?.asset && <Img class="area__map" image={image} alt="" role="presentation" sizes="100vw" width={1440} height={700} />}
     <div class="container area__inner">
       {
         heading && (

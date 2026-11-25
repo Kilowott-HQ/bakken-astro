@@ -22,7 +22,7 @@ import type { PortableTextBlock } from '@portabletext/types';
 import type { HOME_QUERY_RESULT } from '../sanity.types';
 
 const [home, { settings }] = await Promise.all([sanityFetch<HOME_QUERY_RESULT>(HOME_QUERY), getSiteData()]);
-const seo = resolveSeo({ path: '/', seo: home?.seo }, settings);
+const seo = resolveSeo({ path: '/', seo: home?.seo, description: home?.hero?.sub, image: home?.hero?.image?.asset?.url }, settings);
 
 // Dev placeholders are used ONLY in fixture builds (USE_FIXTURES=1); real builds render nothing for a missing image.
 const useFixtures = (import.meta.env?.USE_FIXTURES ?? process.env.USE_FIXTURES) === '1';

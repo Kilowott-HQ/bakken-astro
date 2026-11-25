@@ -46,6 +46,9 @@ const businessName = Astro.props.businessName || settings?.businessName || 'Bakk
     <meta property="og:url" content={seo.canonical} />
     {seo.ogImage && <meta property="og:image" content={seo.ogImage} />}
     <meta name="twitter:card" content={seo.ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={seo.title} />
+    {seo.description && <meta name="twitter:description" content={seo.description} />}
+    {seo.ogImage && <meta name="twitter:image" content={seo.ogImage} />}
     {jsonLd.map((data) => <script type="application/ld+json" set:html={serializeJsonLd(data)} />)}
   </head>
   <body>

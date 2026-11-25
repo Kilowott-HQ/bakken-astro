@@ -4,6 +4,7 @@
  * <quote-form> upgrades it to a fetch submit and lazy-loads Cloudflare Turnstile near the viewport.
  */
 import { getSiteData } from '../lib/site';
+import { telHref } from '../lib/content';
 
 interface Props {
   /** Unique id prefix so the form can appear once per page without id clashes. */
@@ -27,7 +28,7 @@ const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const noScriptTpl =
   settings?.formMessages?.noScript || 'Our quote form needs JavaScript. Please call us at {phone} or email {email}.';
 const noScriptHtml = esc(noScriptTpl)
-  .replace('{phone}', `<a href="tel:${phone.replace(/[^d+]/g, '')}">${esc(phone)}</a>`)
+  .replace('{phone}', `<a href="${telHref(phone)}">${esc(phone)}</a>`)
   .replace('{email}', `<a href="mailto:${esc(email)}">${esc(email)}</a>`);
 const submitLabel = settings?.quoteSubmitLabel || 'Request My Quote';
 const L = settings?.formLabels;
@@ -51,18 +52,18 @@ const id = (n: string) => `${idPrefix}-${n}`;
     <div class="qf__row">
     <div class="qf__field">
       <label for={id('fullName')}>{L?.fullName || 'Full name'}</label>
-      <input id={id('fullName')} name="fullName" type="text" placeholder="John Doe" autocomplete="name" required aria-describedby={id('fullName-err')} />
+      <input id={id('fullName')} name="fullName" type="text" placeholder="John Doe" autocomplete="name" required aria-required="true" aria-describedby={id('fullName-err')} />
       <p class="qf__err" id={id('fullName-err')} hidden>Please enter your name.</p>
     </div>
     <div class="qf__field">
       <label for={id('phone')}>{L?.phone || 'Phone Number'}</label>
-      <input id={id('phone')} name="phone" type="tel" placeholder="(604) 555-0123" inputmode="tel" autocomplete="tel" required aria-describedby={id('phone-err')} />
+      <input id={id('phone')} name="phone" type="tel" placeholder="(604) 555-0123" inputmode="tel" autocomplete="tel" required aria-required="true" aria-describedby={id('phone-err')} />
       <p class="qf__err" id={id('phone-err')} hidden>Please enter a valid phone number.</p>
     </div>
     </div>
     <div class="qf__field">
       <label for={id('email')}>{L?.email || 'Email'}</label>
-      <input id={id('email')} name="email" type="email" placeholder="name@example.com" inputmode="email" autocomplete="email" required aria-describedby={id('email-err')} />
+      <input id={id('email')} name="email" type="email" placeholder="name@example.com" inputmode="email" autocomplete="email" required aria-required="true" aria-describedby={id('email-err')} />
       <p class="qf__err" id={id('email-err')} hidden>Please enter a valid email address.</p>
     </div>
     <div class="qf__field">
@@ -77,7 +78,7 @@ const id = (n: string) => `${idPrefix}-${n}`;
       <textarea id={id('message')} name="message" rows="4" placeholder="Property size, goals, timing..." autocomplete="off"></textarea>
     </div>
     <div class="qf__hp" aria-hidden="true">
-      <label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+      <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave this field empty" />
     </div>
     <input type="hidden" name="pageUri" value={Astro.url.href} />
     <input type="hidden" name="pageName" value={pageName} />

@@ -62,7 +62,7 @@ export const homePage = defineType({
         defineField({ name: 'text', type: 'array', of: [defineArrayMember({ type: 'block' })] }),
         defineField({ name: 'image', type: 'imageWithAlt' }),
         defineField({ name: 'reasons', title: 'Reason rows', type: 'array', of: [defineArrayMember({ type: 'includedItem' })] }),
-        defineField({ name: 'ctaLabel', title: 'Button label', type: 'string', description: 'Button under the heading, e.g. About US. Hidden unless label and link are both set.' }),
+        defineField({ name: 'ctaLabel', title: 'Button label', type: 'string', description: 'Button under the heading, e.g. About us. Hidden unless label and link are both set.' }),
         defineField({ name: 'ctaHref', title: 'Button link', type: 'string' }),
         defineField({ name: 'guaranteeTitle', type: 'string' }),
         defineField({ name: 'guaranteeText', type: 'string' }),

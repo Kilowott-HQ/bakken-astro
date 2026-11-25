@@ -25,8 +25,41 @@ export function siteUrl(): string {
   return (import.meta.env.PUBLIC_SITE_URL || 'https://www.bakkenlandscape.com').replace(/\/+$/, '');
 }
 
+const AREA_SUFFIX = 'Landscape maintenance in Chilliwack and the Fraser Valley.';
+const AREA_SUFFIX_SHORT = 'Chilliwack and Fraser Valley landscape maintenance.';
+
+/** Page-derived meta description: the page's own lead text, padded/trimmed to 140-160 characters. */
+export function fitDescription(text: string | null | undefined, title: string): string {
+  const clean = (text || '').replace(/s+/g, ' ').trim();
+  let out = clean || `${title}.`;
+  if (!/[.!?]$/.test(out)) out += '.';
+  if (out.length < 140) {
+    const long = `${out} ${AREA_SUFFIX}`;
+    out = long.length <= 160 ? long : `${out} ${AREA_SUFFIX_SHORT}`;
+  }
+  if (out.length > 160) {
+    const cut = out.slice(0, 159);
+    out = cut.slice(0, cut.lastIndexOf(' ')).replace(/[s,;:.-]+$/, '') + '…';
+  }
+  return out;
+}
+
+/** 1200x630 crop of a Sanity CDN image URL for og:image / twitter:image. */
+function ogCrop(url: string | null | undefined): string | null {
+  if (!url) return null;
+  return `${url}${url.includes('?') ? '&' : '?'}w=1200&h=630&fit=crop&auto=format`;
+}
+
 export function resolveSeo(
-  input: { seo?: SeoInput | null; title?: string; path: string },
+  input: {
+    seo?: SeoInput | null;
+    title?: string;
+    path: string;
+    /** Page lead text used to build the meta description when the CMS field is empty. */
+    description?: string | null;
+    /** Page hero image URL, used for og:image when the CMS has none. */
+    image?: string | null;
+  },
   settings: Partial<Settings> | null,
 ): ResolvedSeo {
   const site = siteUrl();
@@ -45,9 +78,11 @@ export function resolveSeo(
 
   return {
     title,
-    description: seo?.metaDescription || def?.metaDescription || '',
+    description:
+      seo?.metaDescription ||
+      (input.description ? fitDescription(input.description, input.title || name) : def?.metaDescription || ''),
     canonical: seo?.canonicalOverride || `${site}${pathname}`,
-    ogImage: seo?.ogImage?.asset?.url || def?.ogImage?.asset?.url || null,
+    ogImage: seo?.ogImage?.asset?.url || def?.ogImage?.asset?.url || ogCrop(input.image),
     noindex: Boolean(seo?.noindex),
   };
 }

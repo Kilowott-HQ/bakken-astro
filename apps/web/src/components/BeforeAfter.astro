@@ -92,8 +92,10 @@ const sizes = '(min-width: 1280px) 1220px, 94vw';
           max="100"
           step="5"
           value="50"
-          aria-label="Before and after comparison"
+          aria-label="Compare before and after"
+          aria-describedby={`${id}-hint`}
         />
+        <span id={`${id}-hint`} class="visually-hidden">Use the left and right arrow keys to move the comparison slider.</span>
       </div>
     </before-after>
 
@@ -144,6 +146,7 @@ const sizes = '(min-width: 1280px) 1220px, 94vw';
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-photo);
     touch-action: pan-y;
+    background: var(--line-soft);
   }
 
   .ba__frame :global(.ba__img) {

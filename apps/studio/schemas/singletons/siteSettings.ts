@@ -80,7 +80,7 @@ export const siteSettings = defineType({
     }),
     defineField({ name: 'footerText', type: 'text', rows: 3 }),
     defineField({ name: 'footerBadges', title: 'Footer badges', type: 'array', of: [defineArrayMember({ type: 'string' })] }),
-    defineField({ name: 'contactRegion', title: 'Footer contact region line', type: 'string', description: 'Shown above the street address, e.g. Lower Mainland, British Columbia' }),
+    defineField({ name: 'contactRegion', title: 'Footer contact region line', type: 'string', description: 'Shown above the street address, e.g. Chilliwack, British Columbia' }),
     defineField({
       name: 'companyLinks',
       title: 'Footer company links',

@@ -14,7 +14,7 @@ import type { PortableTextBlock } from '@portabletext/types';
 import type { CONTACT_PAGE_QUERY_RESULT } from '../sanity.types';
 
 const [page, { settings }] = await Promise.all([sanityFetch<CONTACT_PAGE_QUERY_RESULT>(CONTACT_PAGE_QUERY), getSiteData()]);
-const seo = resolveSeo({ path: '/contact-us/', title: 'Contact', seo: page?.seo }, settings);
+const seo = resolveSeo({ path: '/contact-us/', title: 'Contact', seo: page?.seo, description: page?.heroText, image: page?.heroImage?.asset?.url }, settings);
 
 const faqs = compact(page?.faqs).filter((f) => f.question);
 const faqBadges = compact(page?.faqBadges).map((label, i) => ({ _key: `fb${i}`, label, icon: null }));

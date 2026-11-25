@@ -112,10 +112,10 @@ if (cur?.email?.endsWith('@example.com') && !dryRun) {
   log('contact details + service-area towns set from WP');
 }
 
-// 3c. Why Bakken button (Figma: About US). Editors can change the link; no about page exists yet.
+// 3c. Why Bakken button (Figma: About us). Editors can change the link; no about page exists yet.
 if (!dryRun) {
   const h = await client.getDocument<{ about?: { ctaLabel?: string } }>('homePage');
-  if (!h?.about?.ctaLabel) await client.patch('homePage').set({ 'about.ctaLabel': 'About US', 'about.ctaHref': '/contact-us/' }).commit();
+  if (!h?.about?.ctaLabel) await client.patch('homePage').set({ 'about.ctaLabel': 'About us', 'about.ctaHref': '/contact-us/' }).commit();
 }
 
 // 3d. Figma copy for remaining elements (only set where empty)
@@ -125,7 +125,7 @@ if (!dryRun) {
     if (!has) await client.patch(id).set({ [path]: value }).commit();
   };
   await set('siteSettings', 'footerCredit', 'Built by iGrow');
-  await set('siteSettings', 'contactRegion', 'Lower Mainland, British Columbia');
+  await set('siteSettings', 'contactRegion', 'Chilliwack, British Columbia');
   await set('siteSettings', 'footerBadges', ['Licensed', 'Insured', 'BBB A+', 'Award Winning', 'Locally Owned', '20+ Years', 'Satisfaction Guaranteed']);
   await set('siteSettings', 'footerText', 'Fully licensed and insured, with 20+ years of happy customers and satisfaction guaranteed.');
   await set('siteSettings', 'companyLinks', [
@@ -158,7 +158,7 @@ if (!dryRun) {
   await setIf('siteSettings', 'quoteEyebrow', '- No obligation');
   await setIf('siteSettings', 'quoteHeading', 'Get a quote');
   await setIf('siteSettings', 'quoteSubmitLabel', 'Request My Quote');
-  await setIf('siteSettings', 'quoteNote', 'We respond within 24 hours \u00b7 Booking Summer 2026');
+  await setIf('siteSettings', 'quoteNote', 'We respond within 24 hours \u00b7 Booking Spring 2027');
   await setIf('siteSettings', 'formLabels', { fullName: 'Full name', phone: 'Phone Number', email: 'Email', service: 'Service of interest', servicePlaceholder: 'Select Service', message: 'Tell us about your project' });
   await setIf('siteSettings', 'credentialBadges', ['Google Reviews', 'BBB A+ Accredited', 'State Licensed', 'Fully Insured', 'ICPI Certified', 'NALP Member', 'Belgard Authorized', 'Techo-Bloc Pro', 'EPA Compliant'].map((label, i) => ({ _key: `cb${i}`, _type: 'badge', label })));
   await setIf('homePage', 'contactQuote', 'Best landscaping decision we ever made.');

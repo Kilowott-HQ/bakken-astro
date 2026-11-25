@@ -46,7 +46,7 @@ const page = isProject ? null : await sanityFetch<PAGE_BY_SLUG_QUERY_RESULT>(PAG
 if (!project && !page) throw new Error(`Document not found for /${slug}/`);
 
 const seo = resolveSeo(
-  { path: `/${slug}/`, title: (project?.title ?? page?.title) ?? undefined, seo: project?.seo ?? page?.seo },
+  { path: `/${slug}/`, title: (project?.title ?? page?.title) ?? undefined, seo: project?.seo ?? page?.seo, description: project?.summary || project?.heroText, image: project?.heroImage?.asset?.url },
   settings,
 );
 

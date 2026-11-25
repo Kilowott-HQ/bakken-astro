@@ -34,7 +34,7 @@ const [service, { settings, services }] = await Promise.all([
 ]);
 if (!service) throw new Error(`Service not found: ${slug}`);
 
-const seo = resolveSeo({ path: `/services/${slug}/`, title: service.title ?? undefined, seo: service.seo }, settings);
+const seo = resolveSeo({ path: `/services/${slug}/`, title: service.title ?? undefined, seo: service.seo, description: service.shortDescription || service.heroText, image: service.hero?.asset?.url }, settings);
 const [lawn, garden, autumn, snow] = await Promise.all((['lawn', 'garden', 'autumn', 'snow'] as const).map(placeholder));
 const fallback = ({ 'seasonal-cleanups': autumn, 'snow-ice-control': snow, 'service-work': garden } as Record<string, string | undefined>)[slug] ?? lawn;
 

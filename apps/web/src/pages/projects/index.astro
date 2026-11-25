@@ -25,7 +25,7 @@ const [page, projects, { settings }] = await Promise.all([
   getSiteData(),
 ]);
 // Canonical is always /projects/ (the ?category= filter is a view, not a separate page).
-const seo = resolveSeo({ path: '/projects/', title: page?.heroHeading ?? 'Projects', seo: page?.seo }, settings);
+const seo = resolveSeo({ path: '/projects/', title: page?.heroHeading ?? 'Projects', seo: page?.seo, description: page?.heroText, image: page?.heroImage?.asset?.url }, settings);
 const [garden, before, after] = await Promise.all((['garden', 'before', 'after'] as const).map(placeholder));
 
 const faqs = compact(page?.faqs).filter((f) => f.question);

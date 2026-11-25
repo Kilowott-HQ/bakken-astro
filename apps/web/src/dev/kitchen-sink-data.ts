@@ -158,7 +158,7 @@ export const included: IncludedItem[] = [
   ['Mowing', 'Regular mowing for a clean, even lawn, kept at the right height all season.'],
   ['Edging', 'Crisp edges along beds, paths and driveways for a sharp, finished look.'],
   ['Trimming', 'Careful string trimming around fences, trees and tight spots the mower can’t reach.'],
-  ['Fertilisation', 'Seasonal feeding programs that build thick, healthy, green turf.'],
+  ['Fertilization', 'Seasonal feeding programs that build thick, healthy, green turf.'],
   ['Weed control', 'Targeted treatments that keep weeds out of lawns and garden beds.'],
   ['Leaf blowing', 'Fast clearing of leaves and debris from lawns, beds and hard surfaces.'],
 ].map(([title, text], i) => ({ _key: `i${i}`, title, text, icon: null }));
