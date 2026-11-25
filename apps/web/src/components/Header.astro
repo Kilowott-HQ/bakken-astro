@@ -2,14 +2,20 @@
 /** Figma: Homepage › "Frame 427319557" › "Header - NAV" (961:21300). */
 import Brand from './Brand.astro';
 import Icon from './Icon.astro';
-import { telHref } from '../lib/content';
+import { compact, telHref } from '../lib/content';
+import type { ServiceSummary } from '../lib/types';
 
 interface Props {
   businessName?: string | null;
   phone?: string | null;
+  /** Services listed in the Services dropdown (same Sanity list, order and routes as the footer). */
+  services?: ReadonlyArray<ServiceSummary> | null;
 }
 
 const { businessName, phone } = Astro.props;
+const serviceLinks = compact(Astro.props.services)
+  .filter((s) => s.slug && s.title)
+  .map((s) => ({ label: s.title as string, href: `/services/${s.slug}/` }));
 const name = businessName || 'Bakken Landscape';
 
 const NAV_LINKS = [
@@ -31,13 +37,40 @@ const isCurrent = (href: string) => !href.includes('#') && current === href;
     <nav class="site-nav" aria-label="Primary">
       <ul>
         {
-          NAV_LINKS.map((l) => (
-            <li>
-              <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
-                {l.label}
-              </a>
-            </li>
-          ))
+          NAV_LINKS.map((l) =>
+            l.label === 'Services' && serviceLinks.length > 0 ? (
+              <li class="site-nav__item--sub" data-submenu>
+                <div class="site-nav__trigger">
+                  <a href={l.href}>{l.label}</a>
+                  <button
+                    type="button"
+                    class="site-nav__chev"
+                    aria-expanded="false"
+                    aria-controls="nav-services"
+                    data-submenu-toggle
+                  >
+                    <Icon name="chevron-down" size={16} />
+                    <span class="visually-hidden">Show services</span>
+                  </button>
+                </div>
+                <ul id="nav-services" class="site-nav__sub">
+                  {serviceLinks.map((s) => (
+                    <li>
+                      <a href={s.href} aria-current={isCurrent(s.href) ? 'page' : undefined}>
+                        {s.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li>
+                <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+                  {l.label}
+                </a>
+              </li>
+            ),
+          )
         }
       </ul>
     </nav>
@@ -66,13 +99,40 @@ const isCurrent = (href: string) => !href.includes('#') && current === href;
         <nav aria-label="Mobile">
           <ul>
             {
-              NAV_LINKS.map((l) => (
-                <li>
-                  <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
-                    {l.label}
-                  </a>
-                </li>
-              ))
+              NAV_LINKS.map((l) =>
+                l.label === 'Services' && serviceLinks.length > 0 ? (
+                  <li data-submenu>
+                    <div class="mnav__trigger">
+                      <a href={l.href}>{l.label}</a>
+                      <button
+                        type="button"
+                        class="mnav__chev"
+                        aria-expanded="false"
+                        data-submenu-target="mnav-services"
+                        data-submenu-toggle
+                      >
+                        <Icon name="chevron-down" size={20} />
+                        <span class="visually-hidden">Show services</span>
+                      </button>
+                    </div>
+                    <ul id="mnav-services" class="mnav__sub" hidden data-submenu-hidden>
+                      {serviceLinks.map((s) => (
+                        <li>
+                          <a href={s.href} aria-current={isCurrent(s.href) ? 'page' : undefined}>
+                            {s.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ) : (
+                  <li>
+                    <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+                      {l.label}
+                    </a>
+                  </li>
+                ),
+              )
             }
           </ul>
         </nav>
@@ -96,6 +156,7 @@ const isCurrent = (href: string) => !href.includes('#') && current === href;
 
 <script>
   import '../elements/mobile-nav';
+  import '../elements/nav-submenu';
 </script>
 
 <style>
@@ -150,6 +211,115 @@ const isCurrent = (href: string) => !href.includes('#') && current === href;
   @media (hover: hover) {
     .site-nav a:hover {
       color: var(--green-800);
+    }
+  }
+
+  /* ---------- Services dropdown (desktop) ---------- */
+  .site-nav__item--sub {
+    position: relative;
+  }
+
+  .site-nav__trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .site-nav__chev {
+    display: inline-grid;
+    place-items: center;
+    width: var(--space-6);
+    min-height: var(--tap);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .site-nav__chev :global(svg) {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .site-nav__chev[aria-expanded='true'] :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  /* Highlight "Services" while on one of its pages. */
+  .site-nav__item--sub:has(.site-nav__sub [aria-current='page']) .site-nav__trigger :is(a, button) {
+    color: var(--green-800);
+  }
+
+  .site-nav__item--sub:has(.site-nav__sub [aria-current='page']) .site-nav__trigger a {
+    font-weight: 600;
+  }
+
+  .site-nav .site-nav__sub {
+    position: absolute;
+    top: 100%;
+    left: calc(-1 * var(--space-4));
+    z-index: var(--z-drawer);
+    display: grid;
+    gap: 0;
+    min-width: 15rem;
+    padding: var(--space-2);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(var(--space-1));
+    transition:
+      opacity var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out),
+      visibility var(--dur-fast);
+  }
+
+  /* Invisible bridge so the pointer can travel from the trigger to the panel without closing it. */
+  .site-nav .site-nav__sub::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 100%;
+    height: var(--space-2);
+  }
+
+  .site-nav__item--sub:has([aria-expanded='true']) .site-nav__sub {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  @media (hover: hover) {
+    .site-nav__item--sub:hover .site-nav__sub {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    .site-nav__item--sub:hover .site-nav__chev {
+      color: var(--green-800);
+    }
+
+    .site-nav .site-nav__sub a:hover {
+      background: var(--green-50);
+    }
+  }
+
+  .site-nav .site-nav__sub a {
+    display: flex;
+    width: 100%;
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-nav .site-nav__sub,
+    .site-nav__chev :global(svg) {
+      transition: none;
     }
   }
 
@@ -227,6 +397,72 @@ const isCurrent = (href: string) => !href.includes('#') && current === href;
 
   .mnav__panel nav a[aria-current='page'] {
     color: var(--green-800);
+  }
+
+  /* ---------- Services sub-menu (mobile drawer) ---------- */
+  .mnav__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .mnav__panel nav .mnav__trigger a {
+    flex: 1;
+  }
+
+  .mnav__chev {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
+    margin-inline-end: calc(-1 * var(--space-2));
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .mnav__chev :global(svg) {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .mnav__chev[aria-expanded='true'] :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  .mnav__panel .mnav__sub {
+    padding: 0 0 var(--space-2) var(--space-4);
+  }
+
+  .mnav__panel .mnav__sub[hidden] {
+    display: none;
+  }
+
+  .mnav__panel .mnav__sub li + li {
+    border-block-start: 0;
+  }
+
+  .mnav__panel nav .mnav__sub a {
+    min-height: var(--tap);
+    font-family: var(--font-ui);
+    font-size: var(--fs-body);
+    font-weight: 400;
+    color: var(--ink-2);
+  }
+
+  .mnav__panel nav .mnav__sub a[aria-current='page'] {
+    color: var(--green-800);
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mnav__chev :global(svg) {
+      transition: none;
+    }
   }
 
   .mnav__actions {
