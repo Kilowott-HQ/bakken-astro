@@ -122,6 +122,13 @@ main:focus {
   outline: none;
 }
 
+/* Mobile: section padding (56px) is smaller than the sticky header (72px); keep anchored headings visible. */
+@media (max-width: 639.98px) {
+  section[id] {
+    scroll-margin-top: max(0px, calc(var(--header-h) - var(--section-space)));
+  }
+}
+
 .skip-link {
   position: absolute;
   top: var(--space-2);
