@@ -27,6 +27,8 @@ export function siteUrl(): string {
 
 const AREA_SUFFIX = 'Landscape maintenance in Chilliwack and the Fraser Valley.';
 const AREA_SUFFIX_SHORT = 'Chilliwack and Fraser Valley landscape maintenance.';
+// Tried longest first when the description is still under 140 characters after the area suffix.
+const QUOTE_PHRASES = ['Call or request a quote today.', 'Request a quote today.', 'Get a quote.'];
 
 /** Page-derived meta description: the page's own lead text, padded/trimmed to 140-160 characters. */
 export function fitDescription(text: string | null | undefined, title: string): string {
@@ -36,6 +38,10 @@ export function fitDescription(text: string | null | undefined, title: string): 
   if (out.length < 140) {
     const long = `${out} ${AREA_SUFFIX}`;
     out = long.length <= 160 ? long : `${out} ${AREA_SUFFIX_SHORT}`;
+    if (out.length < 140) {
+      const phrase = QUOTE_PHRASES.find((p) => out.length + 1 + p.length <= 160);
+      if (phrase) out = `${out} ${phrase}`;
+    }
   }
   if (out.length > 160) {
     const cut = out.slice(0, 159);
