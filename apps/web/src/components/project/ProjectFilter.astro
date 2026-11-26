@@ -23,7 +23,6 @@ const showTabs = categories.length > 0 && Boolean(allLabel);
 
 <Section when={projects} id={id} tone="light">
   <div class="container">
-    <p class="filter__note">Project images are illustrative.</p>
     <project-filter>
       {
         showTabs && (
@@ -57,14 +56,6 @@ const showTabs = categories.length > 0 && Boolean(allLabel);
 </script>
 
 <style>
-  .filter__note {
-    margin: 0 0 var(--space-6);
-    font-family: var(--font-ui);
-    font-size: var(--fs-ui);
-    line-height: var(--lh-ui);
-    color: var(--muted);
-  }
-
   .filter {
     display: flex;
     flex-wrap: wrap;
