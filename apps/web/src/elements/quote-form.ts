@@ -26,18 +26,83 @@ export class QuoteForm extends HTMLElement {
       void this.#submit(form);
     });
 
-    // Country-code select: keep the visible dial prefix in step with the selection.
-    const dial = form.querySelector<HTMLSelectElement>('[data-dial]');
-    const dialLabel = form.querySelector<HTMLElement>('[data-dial-label]');
-    dial?.addEventListener('change', () => {
-      if (dialLabel) dialLabel.textContent = dial.value;
-    });
+    this.#initPhone(form);
 
     const q = new URLSearchParams(location.search);
     if (q.has('sent')) this.#showSuccess(form);
     else if (q.has('error')) this.#show('error');
 
     if (this.dataset.sitekey) this.#lazyTurnstile();
+  }
+
+  /** Phone field: "IN ▼" button opens a searchable country list; choosing one swaps the +code at the start of the number. */
+  #initPhone(form: HTMLFormElement) {
+    const root = form.querySelector<HTMLElement>('[data-phone]');
+    const button = root?.querySelector<HTMLButtonElement>('[data-cc-button]');
+    const panel = root?.querySelector<HTMLElement>('[data-cc-panel]');
+    const search = root?.querySelector<HTMLInputElement>('[data-cc-search]');
+    const iso = root?.querySelector<HTMLElement>('[data-cc-iso]');
+    const number = root?.querySelector<HTMLInputElement>('input[name="phone"]');
+    if (!root || !button || !panel || !search || !iso || !number) return;
+    const items = [...panel.querySelectorAll<HTMLButtonElement>('.qf__ccitem')];
+
+    const close = (focusButton = false) => {
+      if (panel.hidden) return;
+      panel.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
+      if (focusButton) button.focus();
+    };
+    const open = () => {
+      panel.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      search.value = '';
+      items.forEach((i) => (i.parentElement!.hidden = false));
+      search.focus();
+      panel.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+    };
+    const choose = (item: HTMLButtonElement) => {
+      items.forEach((i) => i.removeAttribute('aria-selected'));
+      item.setAttribute('aria-selected', 'true');
+      iso.textContent = item.dataset.iso ?? '';
+      number.value = number.value.replace(/^\+\d*\s*/, '').replace(/^/, `+${item.dataset.dial} `);
+      close(true);
+      number.focus();
+      number.setSelectionRange(number.value.length, number.value.length);
+    };
+    // While the box holds only the +code, keep the caret after it so typing continues the number.
+    number.addEventListener('focus', () => {
+      if (/^\+\d+\s*$/.test(number.value)) requestAnimationFrame(() => number.setSelectionRange(number.value.length, number.value.length));
+    });
+
+    items.find((i) => i.dataset.iso === iso.textContent)?.setAttribute('aria-selected', 'true');
+    button.addEventListener('click', () => (panel.hidden ? open() : close()));
+    items.forEach((i) => i.addEventListener('click', () => choose(i)));
+    search.addEventListener('input', () => {
+      const t = search.value.trim().toLowerCase().replace(/^\+/, '');
+      items.forEach((i) => {
+        const hit = !t || i.dataset.name!.includes(t) || i.dataset.iso!.toLowerCase() === t || i.dataset.dial!.startsWith(t);
+        i.parentElement!.hidden = !hit;
+      });
+    });
+    search.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const first = items.find((i) => !i.parentElement!.hidden);
+        if (first) choose(first);
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        items.find((i) => !i.parentElement!.hidden)?.focus();
+      }
+    });
+    panel.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        close(true);
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!root.contains(e.target as Node)) close();
+    });
   }
 
   #lazyTurnstile() {
@@ -109,10 +174,6 @@ export class QuoteForm extends HTMLElement {
     this.#show('success', '');
     const body = Object.fromEntries(new FormData(form).entries());
     body.pageUri = location.href;
-    // Send the number with its country code (unless the visitor already typed a leading +).
-    const dialCode = form.querySelector<HTMLSelectElement>('[data-dial]')?.value;
-    const typed = String(body.phone ?? '').trim();
-    if (dialCode && typed && !typed.startsWith('+')) body.phone = `${dialCode} ${typed}`;
     try {
       const res = await fetch(form.action, {
         method: 'POST',

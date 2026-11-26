@@ -5,6 +5,7 @@
  */
 import { getSiteData } from '../lib/site';
 import { telHref } from '../lib/content';
+import { getCountries } from '../lib/countries';
 
 interface Props {
   /** Unique id prefix so the form can appear once per page without id clashes. */
@@ -38,6 +39,9 @@ const note = settings?.quoteNote;
 const options = [...services.map((s) => s.title).filter(Boolean), 'Not sure yet'];
 const placeholderOption = L?.servicePlaceholder || 'Select Service';
 const id = (n: string) => `${idPrefix}-${n}`;
+const countries = getCountries();
+const DEFAULT_ISO = 'IN';
+const defaultDial = countries.find((c) => c.iso === DEFAULT_ISO)?.dial ?? '91';
 ---
 
 <quote-form data-sitekey={siteKey} data-success={success} data-error={errorMsg} class="qf">
@@ -57,16 +61,24 @@ const id = (n: string) => `${idPrefix}-${n}`;
     </div>
     <div class="qf__field">
       <label for={id('phone')}>{L?.phone || 'Phone Number'}</label>
-      <div class="qf__phone">
-        <select class="qf__cc" aria-label="Country code" data-dial>
-          <option value="+1" selected>CA</option>
-          <option value="+1">US</option>
-          <option value="+44">GB</option>
-          <option value="+61">AU</option>
-          <option value="+91">IN</option>
-        </select>
-        <span class="qf__dial" aria-hidden="true" data-dial-label>+1</span>
-        <input id={id('phone')} name="phone" type="tel" placeholder="(604) 555-0123" inputmode="tel" autocomplete="tel" required aria-required="true" aria-describedby={id('phone-err')} />
+      <div class="qf__phone" data-phone>
+        <button type="button" class="qf__cc" aria-haspopup="true" aria-expanded="false" aria-label="Country code" data-cc-button>
+          <span class="qf__cc-iso" data-cc-iso>{DEFAULT_ISO}</span>
+          <svg class="qf__cc-caret" viewBox="0 0 10 5" width="10" height="5" aria-hidden="true" focusable="false"><path d="M0 0h10L5 5z" fill="currentColor" /></svg>
+        </button>
+        <input value={`+${defaultDial} `} id={id('phone')} name="phone" type="tel" placeholder="(604) 555-0123" inputmode="tel" autocomplete="tel" required aria-required="true" aria-describedby={id('phone-err')} />
+        <div class="qf__ccpanel" data-cc-panel hidden>
+          <input type="search" class="qf__ccsearch" placeholder="Search" aria-label="Search countries" autocomplete="off" data-cc-search />
+          <ul class="qf__cclist" role="list" data-cc-list>
+            {countries.map((c) => (
+              <li>
+                <button type="button" class="qf__ccitem" data-iso={c.iso} data-dial={c.dial} data-name={c.name.toLowerCase()}>
+                  <span class="qf__ccitem-iso">{c.iso}</span> {c.name} +{c.dial}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
       <p class="qf__err" id={id('phone-err')} hidden>Please enter a valid phone number.</p>
     </div>
@@ -227,41 +239,94 @@ const id = (n: string) => `${idPrefix}-${n}`;
   .qf textarea:focus-visible {
     border-color: var(--green-600);
   }
-  /* Phone field: country code + dial prefix + number in one filled field (as in the reference form). */
+  /* Phone field (as in the reference form): "IN ▼" button + number box, and a searchable country list. */
   .qf__phone {
+    position: relative;
     display: flex;
-    align-items: center;
-    gap: var(--space-1);
-    padding-inline: var(--space-3) 0;
+    align-items: stretch;
     background: var(--field-bg);
     border: 1px solid transparent;
     border-radius: var(--radius-md);
   }
-  .qf .qf__phone select {
-    width: auto;
-    min-height: calc(var(--tap) - 2px);
-    padding: 0 var(--space-1);
-    border: 0;
-    background: transparent;
-    font-family: var(--font-heading);
-    font-size: var(--fs-ui);
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .qf__dial {
-    font-size: 1rem;
-    color: var(--ink);
-  }
-  .qf .qf__phone input:not([type=hidden]) {
+  .qf .qf__phone input:not([type='hidden']) {
     min-width: 0;
     border: 0;
     background: transparent;
-    padding-inline: var(--space-2);
+  }
+  .qf__cc {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-3);
+    border: 0;
+    border-right: 1px solid rgb(0 0 0 / 12%);
+    border-radius: var(--radius-md) 0 0 var(--radius-md);
+    background: transparent;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .qf__cc-caret {
+    flex: none;
+    width: 10px;
+    height: 5px;
+  }
+  .qf__ccpanel {
+    position: absolute;
+    inset-block-start: calc(100% + var(--space-2));
+    inset-inline: 0;
+    z-index: 20;
+    min-width: 14rem;
+    padding: var(--space-3);
+    border: 1px solid rgb(0 0 0 / 12%);
+    border-radius: var(--radius-md);
+    background: #f3f3f3;
+    box-shadow: 0 12px 30px rgb(0 0 0 / 18%);
+  }
+  .qf__ccpanel[hidden] {
+    display: none;
+  }
+  .qf .qf__ccsearch {
+    margin-block-end: var(--space-2);
+    background: var(--field-bg);
+    border-radius: var(--radius-md);
+  }
+  .qf__cclist {
+    max-height: 18rem;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+  .qf__ccitem {
+    display: block;
+    width: 100%;
+    padding: var(--space-3);
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.25;
+    text-align: start;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .qf__ccitem:hover,
+  .qf__ccitem:focus-visible,
+  .qf__ccitem[aria-selected='true'] {
+    background: rgb(0 0 0 / 10%);
+  }
+  .qf__ccitem-iso {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-transform: uppercase;
   }
   .qf__phone :focus-visible {
     outline: none;
   }
-  .qf__phone:has(:focus-visible) {
+  .qf__phone:has(.qf__cc:focus-visible, input[name='phone']:focus-visible) {
     outline: var(--focus-ring);
     outline-offset: 2px;
     border-color: var(--green-600);
