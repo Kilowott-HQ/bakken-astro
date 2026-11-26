@@ -14,16 +14,18 @@ interface Props {
   heading?: string | null;
   text?: string | null;
   tone?: Tone;
+  /** Restore the section's top padding when it follows another section of the same tone (which collapses it). */
+  padTop?: boolean;
 }
 
-const { id = 'process', eyebrow, heading, text, tone = 'dark' } = Astro.props;
+const { id = 'process', eyebrow, heading, text, tone = 'dark', padTop = false } = Astro.props;
 const steps = compact(Astro.props.steps).filter((s) => s.title);
 const split = steps.length <= 3;
 const headingId = `${id}-title`;
 ---
 
 <Section when={steps} id={id} tone={tone} labelledby={heading ? headingId : undefined}>
-  <div class:list={['container how', split ? 'how--split' : 'how--stacked']}>
+  <div class:list={['container how', split ? 'how--split' : 'how--stacked', { 'how--pad': padTop }]}>
     {
       heading && (
         <header class="section-head how__head">
@@ -53,6 +55,10 @@ const headingId = `${id}-title`;
   .how {
     display: grid;
     gap: var(--space-10);
+  }
+
+  .how--pad {
+    padding-block-start: var(--section-space);
   }
 
   .how__steps {

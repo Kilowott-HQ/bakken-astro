@@ -427,4 +427,11 @@ const inServices = current.startsWith('/services/');
       padding: 0;
     }
   }
+
+  /* With the number shown, optically centre the icon on the digits (the text box sits ~1px low of the digit centre). */
+  @media (min-width: 1280px) {
+    .header-phone :global(svg) {
+      transform: translateY(-1px);
+    }
+  }
 </style>
