@@ -52,7 +52,7 @@ const PILLS = pillsAfter ? ALL_POINTS.slice(pillsAfter, pillsAfter + 3) : [];
 const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
 ---
 
-<section id="hero" class="hero" aria-labelledby="hero-title">
+<section id="hero" class:list={['hero', eyebrowStyle === 'label' ? 'hero--work' : 'hero--home']} aria-labelledby="hero-title">
   <div class="hero__media" aria-hidden="true">
     <Img image={image} alt="" priority sizes="100vw" width={1440} height={904} fallbackSrc={fallbackSrc} />
   </div>
@@ -88,8 +88,11 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
         POINTS.map((p, i) => (
           <li>
             {i === 0 && showStars && rating && <Stars value={rating.value ?? 0} showValue={false} />}
-            {i === 1 && <Icon name="award" size={16} />}
-            {i === 2 && <Icon name="shield" size={16} />}
+            {(i === 1 || i === 2) && (
+              <svg class="hero__check" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M13.33 4 6 11.33 2.67 8" />
+              </svg>
+            )}
             <span>{p}</span>
           </li>
         ))
@@ -111,7 +114,356 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
 </section>
 
 <style>
-  .hero {
+  /* ===== Home hero (reference .hero values) ===== */
+  /* Hero: values copied from the reference (.hero, .hero-copy, .hero-badge, .hero-ctas, .hero-trust). */
+  .hero--home {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 904px;
+    padding: 106.5px 78px 80px;
+    background: #111;
+    color: var(--on-dark);
+  }
+
+ @media (min-width: 1440px) {
+    .hero--home {
+      padding-inline: calc(50% - 642px);
+    }
+  }
+
+ @media (max-width: 1180px) {
+    .hero--home {
+      min-height: 820px;
+      padding: 90px 60px 70px;
+    }
+  }
+
+ @media (max-width: 1024px) {
+    .hero--home {
+      min-height: 720px;
+      padding: 72px 40px 60px;
+    }
+  }
+
+ @media (max-width: 768px) {
+    .hero--home {
+      min-height: 0;
+      padding: 56px 20px 48px;
+    }
+  }
+
+ @media (max-width: 390px) {
+    .hero--home {
+      padding: 48px 16px 40px;
+    }
+  }
+
+  .hero--home .hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero--home .hero__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+ @media (max-width: 768px) {
+    .hero--home .hero__media :global(img) {
+      object-position: 62% center;
+    }
+  }
+
+  /* Reference overlays: a 40% black diagonal scrim, plus a large blurred dark ellipse behind the copy. */
+  .hero::before,
+  .hero--home::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .hero--home::before {
+    inset: 0;
+    background: linear-gradient(127.21deg, rgb(0 0 0) 143px, rgb(0 0 0 / 0%) 1119px);
+    opacity: 0.4;
+  }
+
+  .hero--home::after {
+    top: 0.5px;
+    left: -249px;
+    width: 1122px;
+    height: 600px;
+    border-radius: 50%;
+    background: #111;
+    filter: blur(200px);
+    opacity: 0.5;
+  }
+
+ @media (min-width: 1440px) {
+    .hero--home::after {
+      left: calc(50% - 969px);
+    }
+  }
+
+ @media (max-width: 1024px) {
+    .hero--home::before {
+      opacity: 0.5;
+    }
+  }
+
+ @media (max-width: 768px) {
+    .hero--home::before {
+      background: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 35%));
+      opacity: 1;
+    }
+  }
+
+  .hero--home .hero__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero--home .hero__copy {
+    width: 720px;
+    max-width: 100%;
+  }
+
+  /* The shared eyebrow style sits 8px above its heading (Projects hero label). */
+  .hero--home .hero__label {
+    margin: 0;
+  }
+
+  .hero--home .hero__label + h1 {
+    margin-block-start: var(--space-2);
+  }
+
+  /* Home badge: 36px glass pill, 12px Google Sans Flex medium. */
+  .hero--home .hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    margin: 0 0 12px;
+    padding: 0 20px;
+    border: 0.5px solid rgb(255 255 255 / 20%);
+    border-radius: 50px;
+    background: rgb(0 0 0 / 9%);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0;
+    color: #fff;
+  }
+
+  .hero--home h1 {
+    max-width: 11.5em; /* breaks after "properties," like the reference, at every size */
+    margin: 0 0 12px;
+    font-size: 64px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -1.4px;
+    color: #fff;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+ @media (max-width: 1180px) {
+    .hero--home h1 {
+      font-size: 56px;
+    }
+  }
+
+ @media (max-width: 1024px) {
+    .hero--home h1 {
+      font-size: 44px;
+    }
+  }
+
+ @media (max-width: 768px) {
+    .hero--home h1 {
+      font-size: 34px;
+      letter-spacing: -1px;
+    }
+  }
+
+ @media (max-width: 390px) {
+    .hero--home h1 {
+      font-size: clamp(26px, 8.3vw, 30px);
+      letter-spacing: -0.8px;
+    }
+  }
+
+  .hero--home .hero__sub {
+    max-width: 596px;
+    margin: 0 0 48px;
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.5;
+    color: #fff;
+    overflow-wrap: anywhere;
+  }
+
+ @media (max-width: 768px) {
+    .hero--home .hero__sub {
+      margin-bottom: 32px;
+    }
+  }
+
+ @media (max-width: 390px) {
+    .hero--home .hero__sub {
+      margin-bottom: 28px;
+      font-size: 15px;
+    }
+  }
+
+  .hero--home .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    width: 720px;
+    max-width: 100%;
+    margin-bottom: 32px;
+  }
+
+  .hero--home .hero__actions :global(.btn) {
+    height: 44px;
+    padding: 0 24px;
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  .hero--home .hero__actions :global(.btn--light) {
+    gap: 7px;
+    border: 0;
+    border-radius: 46px;
+    box-shadow: 0 20px 60px rgb(2 28 9 / 25%);
+    font-weight: 500;
+  }
+
+  /* Call Now: the reference's glass ghost button (5% white fill, 30% white border, blur 4px, 14px regular text). */
+  .hero--home .hero__actions .hero__call {
+    gap: 10px;
+    border: 1px solid rgb(255 255 255 / 30%);
+    border-radius: 46px;
+    background: rgb(255 255 255 / 5%);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    font-weight: 400;
+    line-height: 20px;
+    color: rgb(255 255 255 / 90%);
+  }
+
+  /* The reference button has no hover fill change. */
+  .hero--home .hero__actions .hero__call:hover {
+    background: rgb(255 255 255 / 5%);
+  }
+
+  .hero--home .hero__points {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 23px;
+    width: 720px;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-heading);
+    font-size: 14px;
+    line-height: 20px;
+    --star: #ffd230;
+  }
+
+  .hero--home .hero__points li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero--home .hero__points li:has(:global(.stars)) {
+    gap: 5px;
+  }
+
+  .hero--home .hero__points :global(.stars__glyphs) {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .hero--home .hero__check {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+  }
+
+ @media (max-width: 768px) {
+    .hero--home .hero__actions {
+      align-items: stretch;
+      margin-bottom: 0;
+      order: 2;
+    }
+
+    .hero--home .hero__points {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 28px;
+      order: 1;
+    }
+  }
+
+ @media (max-width: 390px) {
+    .hero--home .hero__actions :global(.btn) {
+      padding: 0 18px;
+    }
+  }
+
+  .hero--home .hero__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    order: 3;
+    margin: var(--space-10) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero--home .hero__pills li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--on-dark-faint);
+    border-radius: var(--radius-pill);
+    background: var(--on-dark-line);
+    font-family: var(--font-ui);
+    font-size: var(--fs-trust);
+    font-weight: 600;
+  }
+
+  .hero--home .hero__label {
+    color: var(--mint);
+  }
+
+  /* ===== Projects hero ("label" variant): previous styles, unchanged ===== */
+  .hero--work {
     position: relative;
     isolation: isolate;
     display: grid;
@@ -122,13 +474,13 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
     color: var(--on-dark);
   }
 
-  .hero__media {
+  .hero--work .hero__media {
     position: absolute;
     inset: 0;
     z-index: -1;
   }
 
-  .hero__media :global(img) {
+  .hero--work .hero__media :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -137,7 +489,7 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
   }
 
   /* Figma: 40% linear scrim plus a large dark ellipse behind the copy (top-left). */
-  .hero__media::after {
+  .hero--work .hero__media::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -146,18 +498,18 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
       linear-gradient(90deg, var(--scrim-strong), transparent 75%);
   }
 
-  .hero__inner {
+  .hero--work .hero__inner {
     display: grid;
     gap: var(--space-8);
     padding-block: clamp(var(--space-10), 7.4vw, 6.7rem) var(--space-14);
   }
 
-  .hero__actions :global(.btn) {
+  .hero--work .hero__actions :global(.btn) {
     gap: var(--space-2);
   }
 
   /* Call Now: the reference's glass ghost button (5% white fill, 30% white border, blur 4px, 14px regular text). */
-  .hero__actions .hero__call {
+  .hero--work .hero__actions .hero__call {
     gap: 10px;
     padding: 0 24px;
     border: 1px solid rgb(255 255 255 / 30%);
@@ -172,11 +524,11 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
   }
 
   /* The reference button has no hover fill change. */
-  .hero__actions .hero__call:hover {
+  .hero--work .hero__actions .hero__call:hover {
     background: rgb(255 255 255 / 5%);
   }
 
-  .hero__pills {
+  .hero--work .hero__pills {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
@@ -185,7 +537,7 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
     list-style: none;
   }
 
-  .hero__pills li {
+  .hero--work .hero__pills li {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
@@ -198,25 +550,25 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
     font-weight: 600;
   }
 
-  @media (max-width: 767.98px) {
+ @media (max-width: 767.98px) {
     /* On phones the copy fills the frame; a fuller scrim keeps text legible. */
-    .hero__media::after {
+    .hero--work .hero__media::after {
       background: linear-gradient(180deg, var(--scrim-strong), var(--scrim-strong));
     }
   }
 
-  .hero__copy {
+  .hero--work .hero__copy {
     display: grid;
     gap: var(--space-5);
     max-width: 40rem;
   }
 
   /* The shared eyebrow style sits 8px above its heading; this block's 20px gap is for the home pill. */
-  .hero__label + h1 {
+  .hero--work .hero__label + h1 {
     margin-block-start: calc(var(--space-2) - var(--space-5));
   }
 
-  .hero__eyebrow {
+  .hero--work .hero__eyebrow {
     justify-self: start;
     padding: var(--space-2) var(--space-5);
     border: 1px solid var(--on-dark-faint);
@@ -226,11 +578,11 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
     background: var(--on-dark-line);
   }
 
-  .hero__label {
+  .hero--work .hero__label {
     color: var(--mint);
   }
 
-  .hero h1 {
+  .hero--work h1 {
     font-size: var(--fs-display);
     font-weight: 500;
     line-height: var(--lh-display);
@@ -239,7 +591,7 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
     text-wrap: balance;
   }
 
-  .hero__sub {
+  .hero--work .hero__sub {
     max-width: 36rem;
     font-family: var(--font-ui);
     font-size: var(--fs-lead);
@@ -247,13 +599,13 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
     color: var(--on-dark-muted);
   }
 
-  .hero__actions {
+  .hero--work .hero__actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
   }
 
-  .hero__points {
+  .hero--work .hero__points {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3) var(--space-6);
@@ -264,7 +616,7 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
     font-size: var(--fs-ui);
   }
 
-  .hero__points li {
+  .hero--work .hero__points li {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);

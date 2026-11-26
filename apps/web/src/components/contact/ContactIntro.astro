@@ -123,7 +123,13 @@ const NOTE_ICONS = ['dollar', 'shield'] as const;
     inset: 0;
     z-index: -1;
     /* Figma: photo stays visible; only a soft dark wash behind the copy. */
-    background: linear-gradient(90deg, rgb(11 20 13 / 72%), rgb(11 20 13 / 30%) 70%, rgb(11 20 13 / 15%));
+    background: linear-gradient(269.68deg, rgb(17 17 17 / 14%) 0.16%, rgb(17 17 17 / 70%) 99.86%);
+  }
+
+  @media (max-width: 1180px) {
+    .contact-intro-wrap:has(.contact-intro__bg)::before {
+      background: linear-gradient(rgb(17 17 17 / 74%), rgb(17 17 17 / 80%));
+    }
   }
 
   .contact-intro__pills {
@@ -155,15 +161,30 @@ const NOTE_ICONS = ['dollar', 'shield'] as const;
     background: var(--green-800);
   }
 
+  /* Reference .contact-section--image: copy column + 631px form card, 80px apart on desktop. */
   .contact-intro {
     display: grid;
-    gap: var(--space-10);
+    gap: 48px;
     align-items: start;
   }
 
   .contact-intro__copy {
-    display: grid;
-    gap: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    min-width: 0;
+  }
+
+  .contact-intro__copy :global(.section-lead) {
+    margin-block-start: 8px;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    line-height: 24px;
+    color: rgb(255 255 255 / 80%);
+  }
+
+  .contact-intro__details :global(.contact-icon) {
+    color: #fff;
   }
 
   .contact-intro h1 {
@@ -222,10 +243,14 @@ const NOTE_ICONS = ['dollar', 'shield'] as const;
   .contact-intro__quote {
     display: grid;
     gap: var(--space-4);
-    padding: var(--space-8) var(--space-6);
-    border-radius: var(--radius-card);
-    background: var(--white);
-    color: var(--ink);
+    min-width: 0;
+    padding: 32px 38.4px 12px;
+    border-radius: 28px;
+    background: #fff;
+    box-shadow:
+      0 40px 80px rgb(40 30 30 / 26%),
+      0 2px 6px rgb(40 30 30 / 7%);
+    color: #000;
     scroll-margin-block-start: var(--space-16);
   }
 
@@ -252,21 +277,29 @@ const NOTE_ICONS = ['dollar', 'shield'] as const;
     }
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1181px) {
     .contact-intro {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
-      gap: var(--space-12);
+      align-items: center;
+      gap: clamp(40px, 15vw - 137px, 80px);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 631px);
     }
 
-    .contact-intro__quote {
-      padding: var(--space-8) var(--space-10);
+    .contact-intro__copy {
+      gap: 40px;
     }
   }
 
-  @media (min-width: 1280px) {
-    /* Figma: form card ≈576px wide at 1440 (copy column takes the rest). */
+  @media (max-width: 480px) {
+    .contact-intro__quote {
+      padding: 24px 20px;
+      border-radius: 24px;
+    }
+  }
+
+  @media (min-width: 1440px) {
     .contact-intro {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
+      gap: 80px;
+      grid-template-columns: 549px 631.2px;
     }
   }
 </style>
