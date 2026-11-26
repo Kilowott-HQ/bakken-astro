@@ -11,9 +11,11 @@ interface Props {
   headingLevel?: 'h2' | 'h3';
   priority?: boolean;
   fallbackSrc?: string;
+  /** Show the "Illustrative image" corner label (the /projects/ grid states it once in a line instead). */
+  showIllustrative?: boolean;
 }
 
-const { project, summary: summaryProp, headingLevel = 'h3', priority = false, fallbackSrc } = Astro.props;
+const { project, summary: summaryProp, headingLevel = 'h3', priority = false, fallbackSrc, showIllustrative = true } = Astro.props;
 const Heading = headingLevel;
 const summary = summaryProp ?? project.summary;
 const href = project.slug ? `/${project.slug}/` : null;
@@ -37,7 +39,7 @@ const illustrative = !!project.slug && ILLUSTRATIVE.includes(project.slug);
         />
         {project.category?.title && <span class="project-card__tag project-card__tag--dark">{project.category.title}</span>}
         {project.duration && <span class="project-card__tag project-card__tag--light">{project.duration}</span>}
-        {illustrative && <span class="project-card__tag project-card__tag--illustrative">Illustrative image</span>}
+        {showIllustrative && illustrative && <span class="project-card__tag project-card__tag--illustrative">Illustrative image</span>}
       </div>
       <div class="project-card__body">
         {project.location && (
