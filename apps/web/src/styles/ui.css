@@ -39,11 +39,14 @@
 }
 
 .eyebrow {
+  /* One eyebrow style everywhere (reference: Google Sans Flex 12/600, 3px tracking). The 8px gap to the heading
+     comes from the parent's gap, so the margin stays 0. */
+  margin-block-end: 0;
   font-family: var(--font-heading);
-  font-size: var(--fs-label);
+  font-size: 0.75rem;
   font-weight: 600;
-  line-height: var(--lh-ui);
-  letter-spacing: var(--ls-eyebrow);
+  line-height: 1rem;
+  letter-spacing: 3px;
   text-transform: uppercase;
   color: var(--eyebrow-color, var(--green-700));
 }

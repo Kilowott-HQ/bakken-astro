@@ -92,7 +92,6 @@ const WIDTHS = [480, 768, 1024, 1440, 1920, 2000];
         <span class="ba__divider" aria-hidden="true">
           <span class="ba__handle">Drag</span>
         </span>
-        {illustrative && <span class="ba__label">Illustrative image</span>}
         <input
           class="ba__range"
           type="range"
@@ -108,7 +107,7 @@ const WIDTHS = [480, 768, 1024, 1440, 1920, 2000];
     </before-after>
 
     {
-      (location || duration || services.length > 0) && (
+      (location || duration || services.length > 0 || illustrative) && (
         <ul class="pill-list ba__meta">
           {location && (
             <li class="pill">
@@ -126,6 +125,12 @@ const WIDTHS = [480, 768, 1024, 1440, 1920, 2000];
             <li class="pill">
               <Icon name="check" />
               <span class="ba__meta-key">Services:</span> {services.join(' · ')}
+            </li>
+          )}
+          {illustrative && (
+            <li class="pill">
+              <Icon name="sparkle" />
+              Illustrative image
             </li>
           )}
         </ul>
@@ -190,21 +195,6 @@ const WIDTHS = [480, 768, 1024, 1440, 1920, 2000];
 
   .ba__tag--after {
     right: var(--space-4);
-  }
-
-  .ba__label {
-    position: absolute;
-    right: var(--space-2);
-    bottom: var(--space-2);
-    padding: var(--space-1) var(--space-2);
-    border-radius: var(--radius-pill);
-    background: var(--hero-shade);
-    font-family: var(--font-ui);
-    font-size: var(--fs-trust);
-    font-weight: 500;
-    line-height: 1.3;
-    color: var(--white);
-    pointer-events: none;
   }
 
   .ba__divider {

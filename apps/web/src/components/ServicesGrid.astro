@@ -56,7 +56,15 @@ const headingId = `${id}-title`;
                 <a href={`/services/${s.slug}/`}>{s.title}</a>
                 <Icon name="arrow-right" size={20} />
               </h3>
-              {s.shortDescription && <p class="service-card__text">{s.shortDescription}</p>}
+              {
+                s.shortDescription && (
+                  <div class="service-card__desc">
+                    <div class="service-card__clip">
+                      <p class="service-card__text">{s.shortDescription}</p>
+                    </div>
+                  </div>
+                )
+              }
             </div>
           </li>
         ))
@@ -90,10 +98,6 @@ const headingId = `${id}-title`;
     aspect-ratio: 4 / 3;
   }
 
-  .service-card__media :global(img) {
-    transition: transform var(--dur-med) var(--ease-out);
-  }
-
   .service-card__media::after {
     content: '';
     position: absolute;
@@ -105,6 +109,7 @@ const headingId = `${id}-title`;
     position: absolute;
     inset-inline: 0;
     bottom: 0;
+    z-index: 1;
     display: grid;
     gap: var(--space-2);
     padding: var(--space-5) var(--space-5) var(--space-4);
@@ -141,7 +146,6 @@ const headingId = `${id}-title`;
 
   .service-card__title :global(svg) {
     flex: none;
-    transition: transform var(--dur-fast) var(--ease-out);
   }
 
   .service-card__text {
@@ -182,36 +186,88 @@ const headingId = `${id}-title`;
       flex-basis: calc((100% - 3 * var(--space-4)) / 4);
     }
 
-    /* Desktop: description reveals on hover/focus, as in the Figma card. */
-    .service-card__text {
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition:
-        max-height var(--dur-med) var(--ease-out),
-        opacity var(--dur-med) var(--ease-out);
+    /* Desktop hover/focus, copied from the reference card: the resting shade fades out and a darker scrim fades in,
+       and the description opens (grid rows 0fr -> 1fr) while it fades in. 0.4s ease-in-out; no image zoom, arrow
+       movement or title colour change. Reduced motion is handled by the global rule in base.css. */
+    .service-card__media::after {
+      transition: opacity 0.4s ease-in-out;
     }
 
-    .service-card:focus-within .service-card__text {
-      max-height: 6lh;
+    .service-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        linear-gradient(var(--svc-hover-angle, 358deg), rgb(0 0 0 / 75%) var(--svc-hover-from, 0%), rgb(0 0 0 / 0%) var(--svc-hover-shade, 72%)),
+        linear-gradient(0deg, rgb(0 0 0 / 38%) 0, rgb(0 0 0 / 38%) 170px, rgb(0 0 0 / 0%) 230px);
+      transition: opacity 0.4s ease-in-out;
+    }
+
+    .service-card:nth-child(2) {
+      --svc-hover-from: 3.2%;
+      --svc-hover-shade: 70.6%;
+    }
+
+    .service-card:nth-child(3) {
+      --svc-hover-angle: 1deg;
+      --svc-hover-shade: 75.2%;
+    }
+
+    .service-card:nth-child(4) {
+      --svc-hover-shade: 81.3%;
+    }
+
+    .service-card__desc {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.4s ease-in-out;
+    }
+
+    .service-card__clip {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .service-card__text {
+      opacity: 0;
+      transition: opacity 0.4s ease-in-out;
+    }
+
+    .service-card:has(:focus-visible) .service-card__media::after {
+      opacity: 0;
+    }
+
+    .service-card:has(:focus-visible)::after {
+      opacity: 1;
+    }
+
+    .service-card:has(:focus-visible) .service-card__desc {
+      grid-template-rows: 1fr;
+    }
+
+    .service-card:has(:focus-visible) .service-card__text {
       opacity: 1;
     }
   }
 
   @media (hover: hover) and (min-width: 1024px) {
-    .service-card:hover .service-card__text {
-      max-height: 6lh;
+    .service-card:hover .service-card__media::after {
+      opacity: 0;
+    }
+
+    .service-card:hover::after {
       opacity: 1;
     }
-  }
 
-  @media (hover: hover) {
-    .service-card:hover .service-card__media :global(img) {
-      transform: scale(1.04);
+    .service-card:hover .service-card__desc {
+      grid-template-rows: 1fr;
     }
 
-    .service-card:hover .service-card__title :global(svg) {
-      transform: translateX(4px);
+    .service-card:hover .service-card__text {
+      opacity: 1;
     }
   }
 </style>

@@ -2,6 +2,7 @@
 /** Figma: Homepage › Footer (961:21830). */
 import Brand from './Brand.astro';
 import Icon from './Icon.astro';
+import Stars from './Stars.astro';
 import { compact, telHref } from '../lib/content';
 import type { ServiceSummary, SiteSettings } from '../lib/types';
 
@@ -23,6 +24,13 @@ const addressLine = address
       .join(', ')
   : '';
 const year = new Date().getFullYear();
+
+// Same source and condition as the Client Stories badge (Testimonials.astro): shown only for a verified rating.
+const rating = settings?.rating;
+const showRating = Boolean(rating?.verified && typeof rating.value === 'number');
+const ratingUrl = rating?.reviewsUrl && rating.reviewsUrl.startsWith('https://') ? rating.reviewsUrl : '#';
+// The same Google wordmark as the Client Stories badge.
+const GOOGLE = [['G', '#4285F4'], ['o', '#EA4335'], ['o', '#FBBC05'], ['g', '#4285F4'], ['l', '#34A853'], ['e', '#EA4335']];
 
 const COMPANY = compact(settings?.companyLinks).filter((l) => l.label && l.href);
 
@@ -46,6 +54,25 @@ const socialIcon = (label: string | null) => {
               <li>{b}</li>
             ))}
           </ul>
+        )
+      }
+      {
+        showRating && rating && (
+          <div class="site-footer__rating">
+            <p class="site-footer__rating-top">
+              <svg class="site-footer__google" viewBox="0 0 72 24" role="img" aria-label="Google" width="72" height="24">
+                <text x="0" y="19" font-size="22" font-weight="500" font-family="Arial, Helvetica, sans-serif" textLength="70" lengthAdjust="spacingAndGlyphs">
+                  {GOOGLE.map(([ch, fill]) => <tspan fill={fill}>{ch}</tspan>)}
+                </text>
+              </svg>
+              <span class="site-footer__rating-label">Rating</span>
+            </p>
+            <div class="site-footer__rating-bottom">
+              <span class="site-footer__rating-number" aria-hidden="true">{(rating.value ?? 0).toFixed(1)}</span>
+              <Stars value={rating.value ?? 0} size="md" showValue={false} />
+              <a class="site-footer__rating-link" href={ratingUrl} target={ratingUrl === '#' ? undefined : '_blank'} rel="noopener noreferrer">See reviews</a>
+            </div>
+          </div>
         )
       }
     </div>
@@ -185,6 +212,65 @@ const socialIcon = (label: string | null) => {
     border-radius: var(--radius-pill);
     font-family: var(--font-ui);
     line-height: var(--lh-ui);
+  }
+
+  /* Google rating block: values copied from the reference's .footer-rating. */
+  .site-footer__rating {
+    margin-block-start: 33px;
+  }
+
+  .site-footer__rating-top {
+    display: flex;
+    align-items: center;
+    gap: 14.1px;
+    margin: 0;
+  }
+
+  .site-footer__google {
+    flex: 0 0 auto;
+    inline-size: 99.5px;
+    block-size: 36.8px;
+  }
+
+  .site-footer__rating-label {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 36px;
+    color: rgb(83 68 69);
+  }
+
+  .site-footer__rating-bottom {
+    display: flex;
+    align-items: center;
+    gap: 11.3px;
+  }
+
+  .site-footer__rating-number {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 22px;
+    color: rgb(83 68 69);
+  }
+
+  .site-footer__rating-bottom :global(.stars--md .stars__glyphs) {
+    flex: 0 0 110.9px;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 31px;
+    letter-spacing: 4.9px;
+    white-space: nowrap;
+  }
+
+  .site-footer__rating-link {
+    margin-inline-start: 2.8px;
+    font-family: var(--font-heading);
+    font-size: 14px;
+    line-height: 22.5px;
+    color: rgb(0 134 248);
+    text-decoration: underline;
   }
 
   .site-footer__title {

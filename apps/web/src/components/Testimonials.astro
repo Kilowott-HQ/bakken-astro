@@ -55,7 +55,10 @@ const playLabel = (name: string | null) =>
               <span>Rating</span>
             </p>
             <div class="reviews__rating-row">
-              <Stars value={rating.value ?? 0} size="md" />
+              <span class="reviews__stars-row">
+                <span class="reviews__score" aria-hidden="true">{(rating.value ?? 0).toFixed(1)}</span>
+                <Stars value={rating.value ?? 0} size="md" showValue={false} />
+              </span>
               {typeof rating.count === 'number' &&
                 (ratingUrl ? (
                   <a class="reviews__count" href={ratingUrl} target="_blank" rel="noopener noreferrer">{ratingLabel}</a>
@@ -131,45 +134,81 @@ const playLabel = (name: string | null) =>
     margin-block-end: var(--space-10);
   }
 
+  /* Rating badge: values copied from the reference's .rating-card. */
   .reviews__rating {
-    display: grid;
-    gap: var(--space-1);
-    padding: var(--space-6) var(--space-7);
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+    padding: 28px;
     border-radius: var(--radius-xl);
     background: var(--white);
   }
 
   .reviews__rating-title {
-    font-family: var(--font-heading);
-    font-size: var(--fs-h3);
-    font-weight: 600;
-    color: var(--ink-2);
-  }
-
-  .reviews__rating-title {
     display: flex;
-    align-items: center;
-    gap: var(--space-2);
+    align-items: flex-start;
+    gap: 14.1px;
+    min-height: 37px;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 36px;
+    color: rgb(83 68 69);
   }
 
   .reviews__google {
-    inline-size: 4.5rem;
-    block-size: 1.5rem;
+    flex: 0 0 auto;
+    inline-size: 99.5px;
+    block-size: 36.8px;
   }
 
   .reviews__rating-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-2) var(--space-4);
+    gap: 4px 14.1px;
+    min-height: 31px;
+    min-width: 0;
+  }
+
+  .reviews__stars-row {
+    display: flex;
+    align-items: center;
+    gap: 11.3px;
+  }
+
+  .reviews__score {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 22px;
+    color: rgb(83 68 69);
+  }
+
+  .reviews__rating-row :global(.stars--md .stars__glyphs) {
+    width: 87px;
+    margin-inline-end: 23.9px;
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 16.6px;
+    letter-spacing: 0;
+    text-align: justify;
+    text-align-last: justify;
   }
 
   .reviews__count {
     font-family: var(--font-heading);
-    font-size: var(--fs-ui);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22.54px;
     color: var(--muted);
+  }
+
+  a.reviews__count {
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-underline-offset: 2px;
   }
 
   .reviews__list {
@@ -286,6 +325,24 @@ const playLabel = (name: string | null) =>
     .reviews__list {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--space-11);
+    }
+  }
+
+  @media (min-width: 481px) and (max-width: 1023.98px) {
+    .reviews__rating {
+      justify-self: start;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .reviews__rating {
+      width: 474.9px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .reviews__rating {
+      padding: 22px 20px;
     }
   }
 </style>

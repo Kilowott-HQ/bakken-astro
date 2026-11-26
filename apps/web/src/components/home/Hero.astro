@@ -186,6 +186,11 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
     max-width: 40rem;
   }
 
+  /* The shared eyebrow style sits 8px above its heading; this block's 20px gap is for the home pill. */
+  .hero__label + h1 {
+    margin-block-start: calc(var(--space-2) - var(--space-5));
+  }
+
   .hero__eyebrow {
     justify-self: start;
     padding: var(--space-2) var(--space-5);

@@ -103,10 +103,15 @@ const headingId = `${id}-title`;
     color: var(--ink);
   }
 
-  .aud__card p {
+  .aud__card p:not(.eyebrow) {
     font-family: var(--font-ui);
     font-size: var(--fs-body);
     line-height: var(--lh-body);
+    color: var(--ink-2);
+  }
+
+  /* The card label keeps its grey colour; size, weight, tracking and font come from the shared .eyebrow style. */
+  .aud__card .eyebrow {
     color: var(--ink-2);
   }
 
