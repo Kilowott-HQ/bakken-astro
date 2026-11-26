@@ -122,6 +122,23 @@ const headingId = `${id}-title`;
     }
   }
 
+  /* Three steps stay on one row from tablet up instead of leaving the third alone on a second row. */
+  @media (min-width: 640px) {
+    .how--split .how__steps {
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      column-gap: var(--space-6);
+      row-gap: 0;
+    }
+
+    /* Each step spans four shared rows (number, title, duration, text), so numbers, titles and text line up across
+       columns even when a title wraps to two lines. */
+    .how--split .how__step {
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: var(--space-2);
+    }
+  }
+
   @media (min-width: 1024px) {
     .how--split {
       grid-template-columns: minmax(0, 494fr) minmax(0, 702fr);
