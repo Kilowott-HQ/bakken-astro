@@ -26,6 +26,13 @@ export class QuoteForm extends HTMLElement {
       void this.#submit(form);
     });
 
+    // Country-code select: keep the visible dial prefix in step with the selection.
+    const dial = form.querySelector<HTMLSelectElement>('[data-dial]');
+    const dialLabel = form.querySelector<HTMLElement>('[data-dial-label]');
+    dial?.addEventListener('change', () => {
+      if (dialLabel) dialLabel.textContent = dial.value;
+    });
+
     const q = new URLSearchParams(location.search);
     if (q.has('sent')) this.#showSuccess(form);
     else if (q.has('error')) this.#show('error');
@@ -102,6 +109,10 @@ export class QuoteForm extends HTMLElement {
     this.#show('success', '');
     const body = Object.fromEntries(new FormData(form).entries());
     body.pageUri = location.href;
+    // Send the number with its country code (unless the visitor already typed a leading +).
+    const dialCode = form.querySelector<HTMLSelectElement>('[data-dial]')?.value;
+    const typed = String(body.phone ?? '').trim();
+    if (dialCode && typed && !typed.startsWith('+')) body.phone = `${dialCode} ${typed}`;
     try {
       const res = await fetch(form.action, {
         method: 'POST',

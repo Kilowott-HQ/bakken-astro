@@ -4,6 +4,7 @@
  * The quote card is a placeholder: Task 11 mounts the HubSpot form inside #quote.
  */
 import Icon from '../Icon.astro';
+import ContactIcon from '../ContactIcon.astro';
 import QuoteForm from '../QuoteForm.astro';
 import ReviewPill from '../ReviewPill.astro';
 import Img from '../Img.astro';
@@ -46,7 +47,7 @@ const NOTE_ICONS = ['dollar', 'shield'] as const;
           phone && (
             <li>
               <a href={telHref(phone)}>
-                <Icon name="phone" size={20} />
+                <ContactIcon name="phone" />
                 <span>{phone}</span>
               </a>
             </li>
@@ -56,7 +57,7 @@ const NOTE_ICONS = ['dollar', 'shield'] as const;
           email && (
             <li>
               <a href={`mailto:${email}`}>
-                <Icon name="mail" size={20} />
+                <ContactIcon name="mail" />
                 <span>{email}</span>
               </a>
             </li>
@@ -66,7 +67,7 @@ const NOTE_ICONS = ['dollar', 'shield'] as const;
           area && (
             <li>
               <span class="contact-intro__static">
-                <Icon name="map-pin" size={20} />
+                <ContactIcon name="pin" />
                 <span>{area}</span>
               </span>
             </li>
@@ -98,6 +99,13 @@ const NOTE_ICONS = ['dollar', 'shield'] as const;
   .contact-intro-wrap {
     position: relative;
     isolation: isolate;
+    padding-block: 56px; /* reference: 56px on mobile, 80px on desktop */
+  }
+
+  @media (min-width: 1024px) {
+    .contact-intro-wrap {
+      padding-block: 80px;
+    }
   }
 
   .contact-intro__bg {
@@ -162,14 +170,16 @@ const NOTE_ICONS = ['dollar', 'shield'] as const;
     color: var(--on-dark);
   }
 
+  /* Reference: 16px Google Sans Flex, 90% white, 12px between rows and between icon and text. */
   .contact-intro__details {
     display: grid;
-    gap: var(--space-1);
+    gap: var(--space-3);
     margin: 0;
     padding: 0;
     list-style: none;
-    font-family: var(--font-ui);
-    font-size: var(--fs-ui);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    line-height: 1.5;
   }
 
   .contact-intro__details a,
@@ -177,8 +187,8 @@ const NOTE_ICONS = ['dollar', 'shield'] as const;
     display: inline-flex;
     align-items: center;
     gap: var(--space-3);
-    min-height: var(--tap);
-    color: var(--on-dark);
+    min-height: 24px;
+    color: rgb(255 255 255 / 90%);
     text-decoration: none;
   }
 
@@ -249,7 +259,7 @@ const NOTE_ICONS = ['dollar', 'shield'] as const;
     }
 
     .contact-intro__quote {
-      padding: var(--space-10);
+      padding: var(--space-8) var(--space-10);
     }
   }
 

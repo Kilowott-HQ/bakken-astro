@@ -57,7 +57,17 @@ const id = (n: string) => `${idPrefix}-${n}`;
     </div>
     <div class="qf__field">
       <label for={id('phone')}>{L?.phone || 'Phone Number'}</label>
-      <input id={id('phone')} name="phone" type="tel" placeholder="(604) 555-0123" inputmode="tel" autocomplete="tel" required aria-required="true" aria-describedby={id('phone-err')} />
+      <div class="qf__phone">
+        <select class="qf__cc" aria-label="Country code" data-dial>
+          <option value="+1" selected>CA</option>
+          <option value="+1">US</option>
+          <option value="+44">GB</option>
+          <option value="+61">AU</option>
+          <option value="+91">IN</option>
+        </select>
+        <span class="qf__dial" aria-hidden="true" data-dial-label>+1</span>
+        <input id={id('phone')} name="phone" type="tel" placeholder="(604) 555-0123" inputmode="tel" autocomplete="tel" required aria-required="true" aria-describedby={id('phone-err')} />
+      </div>
       <p class="qf__err" id={id('phone-err')} hidden>Please enter a valid phone number.</p>
     </div>
     </div>
@@ -96,7 +106,7 @@ const id = (n: string) => `${idPrefix}-${n}`;
 <style>
   .qf form {
     display: grid;
-    gap: var(--space-4);
+    gap: 14px; /* reference form spacing */
   }
   .qf form[hidden] {
     display: none;
@@ -138,6 +148,11 @@ const id = (n: string) => `${idPrefix}-${n}`;
   }
   .qf textarea {
     resize: vertical;
+  }
+  @media (max-width: 1023.98px) {
+    .qf textarea {
+      height: calc(var(--tap) * 2);
+    }
   }
   .qf input[aria-invalid='true'] {
     border-color: #b3261e;
@@ -211,6 +226,48 @@ const id = (n: string) => `${idPrefix}-${n}`;
   .qf select:focus-visible,
   .qf textarea:focus-visible {
     border-color: var(--green-600);
+  }
+  /* Phone field: country code + dial prefix + number in one filled field (as in the reference form). */
+  .qf__phone {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding-inline: var(--space-3) 0;
+    background: var(--field-bg);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+  }
+  .qf .qf__phone select {
+    width: auto;
+    min-height: calc(var(--tap) - 2px);
+    padding: 0 var(--space-1);
+    border: 0;
+    background: transparent;
+    font-family: var(--font-heading);
+    font-size: var(--fs-ui);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .qf__dial {
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .qf .qf__phone input:not([type=hidden]) {
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    padding-inline: var(--space-2);
+  }
+  .qf__phone :focus-visible {
+    outline: none;
+  }
+  .qf__phone:has(:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+    border-color: var(--green-600);
+  }
+  .qf__phone:has(input[aria-invalid='true']) {
+    border-color: #b3261e;
   }
   .qf__submit[disabled] {
     opacity: 0.6;

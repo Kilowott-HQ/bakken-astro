@@ -3,6 +3,7 @@ import QuoteForm from '../QuoteForm.astro';
 /** Figma: Homepage › contact (961:21751). Copy + contact details; the quote form mounts in #quote-form-slot (Task 11). */
 import Section from '../Section.astro';
 import Icon from '../Icon.astro';
+import ContactIcon from '../ContactIcon.astro';
 import ReviewPill from '../ReviewPill.astro';
 import { telHref } from '../../lib/content';
 import type { Rating } from '../../lib/types';
@@ -39,7 +40,7 @@ const headingId = `${id}-title`;
           phone && (
             <li>
               <a href={telHref(phone)}>
-                <Icon name="phone" size={20} />
+                <ContactIcon name="phone" />
                 <span>{phone}</span>
               </a>
             </li>
@@ -49,7 +50,7 @@ const headingId = `${id}-title`;
           email && (
             <li>
               <a href={`mailto:${email}`}>
-                <Icon name="mail" size={20} />
+                <ContactIcon name="mail" />
                 <span>{email}</span>
               </a>
             </li>
@@ -59,7 +60,7 @@ const headingId = `${id}-title`;
           area && (
             <li>
               <span class="contact__static">
-                <Icon name="map-pin" size={20} />
+                <ContactIcon name="pin" />
                 <span>{area}</span>
               </span>
             </li>
@@ -85,14 +86,16 @@ const headingId = `${id}-title`;
     gap: var(--space-6);
   }
 
+  /* Reference: 16px Google Sans Flex, 90% white, 12px between rows and between icon and text. */
   .contact__details {
     display: grid;
-    gap: var(--space-1);
+    gap: var(--space-3);
     margin: 0;
     padding: 0;
     list-style: none;
-    font-family: var(--font-ui);
-    font-size: var(--fs-lead);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    line-height: 1.5;
   }
 
   .contact__details a,
@@ -100,8 +103,8 @@ const headingId = `${id}-title`;
     display: inline-flex;
     align-items: center;
     gap: var(--space-3);
-    min-height: var(--tap);
-    color: var(--on-dark);
+    min-height: 24px;
+    color: rgb(255 255 255 / 90%);
     text-decoration: none;
     overflow-wrap: anywhere;
   }

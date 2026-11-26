@@ -72,8 +72,13 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
       }
       {
         secondaryCtaLabel && callHref && (
-          <a class="btn btn--outline-light" href={callHref}>
-            {callHref.startsWith("tel:") && <Icon name="phone" size={16} />} {secondaryCtaLabel}
+          <a class="btn btn--outline-light hero__call" href={callHref}>
+            {callHref.startsWith("tel:") && (
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M13.3 10.9c-.9 0-1.8-.15-2.6-.43a.7.7 0 0 0-.72.17l-1.1 1.1a9.4 9.4 0 0 1-4.1-4.1l1.1-1.1a.7.7 0 0 0 .17-.72A8.2 8.2 0 0 1 5.6 3.2a.7.7 0 0 0-.7-.7H2.7a.7.7 0 0 0-.7.7C2 9.2 6.8 14 12.8 14a.7.7 0 0 0 .7-.7v-2.2a.7.7 0 0 0-.2-.2Z" />
+              </svg>
+            )}
+            {secondaryCtaLabel}
           </a>
         )
       }
@@ -149,6 +154,26 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
 
   .hero__actions :global(.btn) {
     gap: var(--space-2);
+  }
+
+  /* Call Now: the reference's glass ghost button (5% white fill, 30% white border, blur 4px, 14px regular text). */
+  .hero__actions .hero__call {
+    gap: 10px;
+    padding: 0 24px;
+    border: 1px solid rgb(255 255 255 / 30%);
+    border-radius: 46px;
+    background: rgb(255 255 255 / 5%);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: rgb(255 255 255 / 90%);
+  }
+
+  /* The reference button has no hover fill change. */
+  .hero__actions .hero__call:hover {
+    background: rgb(255 255 255 / 5%);
   }
 
   .hero__pills {
