@@ -77,7 +77,6 @@ const headingId = `${id}-title`;
                   <span class="included__caption-text">{caption}</span>
                 </figcaption>
               )}
-              <span class="included__label" hidden={!illustrativeDefault}>Illustrative image</span>
             </figure>
           </div>
         )
@@ -192,25 +191,6 @@ const headingId = `${id}-title`;
     aspect-ratio: 500 / 520;
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-feature);
-  }
-
-  .included__label {
-    position: absolute;
-    right: var(--space-2);
-    bottom: var(--space-2);
-    padding: var(--space-1) var(--space-2);
-    border-radius: var(--radius-pill);
-    background: var(--hero-shade);
-    font-family: var(--font-ui);
-    font-size: var(--fs-trust);
-    font-weight: 500;
-    line-height: 1.3;
-    color: var(--white);
-    pointer-events: none;
-  }
-
-  .included__label[hidden] {
-    display: none;
   }
 
   .included__caption {

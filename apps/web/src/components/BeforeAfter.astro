@@ -107,7 +107,7 @@ const WIDTHS = [480, 768, 1024, 1440, 1920, 2000];
     </before-after>
 
     {
-      (location || duration || services.length > 0 || illustrative) && (
+      (location || duration || services.length > 0) && (
         <ul class="pill-list ba__meta">
           {location && (
             <li class="pill">
@@ -125,12 +125,6 @@ const WIDTHS = [480, 768, 1024, 1440, 1920, 2000];
             <li class="pill">
               <Icon name="check" />
               <span class="ba__meta-key">Services:</span> {services.join(' · ')}
-            </li>
-          )}
-          {illustrative && (
-            <li class="pill">
-              <Icon name="sparkle" />
-              Illustrative image
             </li>
           )}
         </ul>
