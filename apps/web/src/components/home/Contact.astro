@@ -67,7 +67,7 @@ const headingId = `${id}-title`;
           )
         }
       </ul>
-      <ReviewPill avatars={avatars} count={rating?.count} quote={quote} />
+      <ReviewPill avatars={avatars} count={rating?.count} value={rating?.verified ? rating.value : null} quote={quote} />
       {note && <p class="contact__note">{note}</p>}
     </div>
     <div id="quote-form-slot" class="contact__form"><QuoteForm idPrefix="home-qf" pageName="Home" /></div>

@@ -74,7 +74,7 @@ const NOTE_ICONS = ['dollar', 'shield'] as const;
           )
         }
       </ul>
-      <ReviewPill avatars={avatars} count={rating?.count} quote={pullQuote} />
+      <ReviewPill avatars={avatars} count={rating?.count} value={rating?.verified ? rating.value : null} quote={pullQuote} />
       {
         notes.length > 0 && (
           <ul class="contact-intro__pills" role="list">

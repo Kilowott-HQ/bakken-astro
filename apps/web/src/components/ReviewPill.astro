@@ -8,15 +8,19 @@ import type { ImageWithAlt } from '../lib/types';
 interface Props {
   avatars?: ReadonlyArray<(ImageWithAlt & { _key?: string }) | null> | null;
   count?: number | null;
+  /** Site rating value (e.g. 4.7): drives the stars, so they never show more than the real rating. */
+  value?: number | null;
   quote?: string | null;
   label?: string | null;
 }
 
-const { count, quote, label } = Astro.props;
+const { count, value, quote, label } = Astro.props;
 const avatars = compact(Astro.props.avatars)
   .filter((a) => a.asset)
   .slice(0, 4);
-const text = label || (typeof count === 'number' ? `${count}+ 5-star reviews` : null);
+// Never claim "5-star reviews": the count is all Google reviews, at the site's real average.
+const text = label || (typeof count === 'number' ? `${count}+ Google reviews` : null);
+const stars = typeof value === 'number' ? value : null;
 ---
 
 {
@@ -31,7 +35,8 @@ const text = label || (typeof count === 'number' ? `${count}+ 5-star reviews` : 
       </ul>
       <div class="rpill__text">
         <p class="rpill__stars">
-          <Stars value={5} showValue={false} /> <span>— {text}</span>
+          {stars !== null && <Stars value={stars} showValue={false} />}
+          <span>{stars !== null ? `${stars.toFixed(1)} · ${text}` : text}</span>
         </p>
         {quote && <p class="rpill__quote">&ldquo;{quote}&rdquo;</p>}
       </div>
