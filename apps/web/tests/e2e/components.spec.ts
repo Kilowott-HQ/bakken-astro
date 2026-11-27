@@ -6,7 +6,7 @@ test.describe('before/after slider', () => {
   test('range starts at 50 and ArrowRight x6 moves it to 80', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(SINK);
-    const range = page.getByRole('slider', { name: 'Before and after comparison' }).first();
+    const range = page.getByRole('slider', { name: 'Compare before and after' }).first();
     await expect(range).toHaveValue('50');
     await range.focus();
     for (let i = 0; i < 6; i++) await range.press('ArrowRight');
@@ -41,7 +41,8 @@ test.describe('mobile nav', () => {
     await page.goto(SINK);
     await expect(page.locator('mobile-nav button[aria-controls]')).toBeHidden();
     const nav = page.getByRole('navigation', { name: 'Primary' });
-    await expect(nav.getByRole('link', { name: 'Services' })).toHaveAttribute('href', '/#services');
+    // "Services" is a dropdown toggle (button) listing the service pages.
+    await expect(nav.getByRole('button', { name: 'Services' })).toHaveAttribute('aria-expanded', 'false');
     await expect(nav.getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/projects/');
     await expect(nav.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact-us/');
     await expect(page.locator('header').getByRole('link', { name: /Get a Quote/ })).toHaveAttribute(

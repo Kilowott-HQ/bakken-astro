@@ -28,7 +28,8 @@ const year = new Date().getFullYear();
 // Same source and condition as the Client Stories badge (Testimonials.astro): shown only for a verified rating.
 const rating = settings?.rating;
 const showRating = Boolean(rating?.verified && typeof rating.value === 'number');
-const ratingUrl = rating?.reviewsUrl && rating.reviewsUrl.startsWith('https://') ? rating.reviewsUrl : '#';
+// No link at all without a real reviews URL (never href="#").
+const ratingUrl = rating?.reviewsUrl && rating.reviewsUrl.startsWith('https://') ? rating.reviewsUrl : null;
 // The same Google wordmark as the Client Stories badge.
 const GOOGLE = [['G', '#4285F4'], ['o', '#EA4335'], ['o', '#FBBC05'], ['g', '#4285F4'], ['l', '#34A853'], ['e', '#EA4335']];
 
@@ -70,7 +71,11 @@ const socialIcon = (label: string | null) => {
             <div class="site-footer__rating-bottom">
               <span class="site-footer__rating-number" aria-hidden="true">{(rating.value ?? 0).toFixed(1)}</span>
               <Stars value={rating.value ?? 0} size="md" showValue={false} />
-              <a class="site-footer__rating-link" href={ratingUrl} target={ratingUrl === '#' ? undefined : '_blank'} rel="noopener noreferrer">See reviews</a>
+              {ratingUrl && (
+                <a class="site-footer__rating-link" href={ratingUrl} target="_blank" rel="noopener noreferrer">
+                  See reviews<span class="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              )}
             </div>
           </div>
         )
@@ -107,18 +112,20 @@ const socialIcon = (label: string | null) => {
       )
     }
 
-    <nav class="site-footer__col" aria-labelledby="footer-company">
-      <h2 id="footer-company" class="site-footer__title">Company</h2>
-      <ul>
-        {
-          COMPANY.map((l) => (
-            <li>
-              <a href={l.href}>{l.label}</a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+    {
+      COMPANY.length > 0 && (
+        <nav class="site-footer__col" aria-labelledby="footer-company">
+          <h2 id="footer-company" class="site-footer__title">Company</h2>
+          <ul>
+            {COMPANY.map((l) => (
+              <li>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
 
     <div class="site-footer__col site-footer__contact">
       <h2 class="site-footer__title">Contact</h2>
@@ -269,8 +276,18 @@ const socialIcon = (label: string | null) => {
     font-family: var(--font-heading);
     font-size: 14px;
     line-height: 22.5px;
-    color: rgb(0 134 248);
+    /* Darker link blue: 5.6:1 on white (the reference's rgb(0 134 248) is 3.6:1 and fails WCAG AA). */
+    color: rgb(0 102 204);
     text-decoration: underline;
+  }
+
+  /* 44px tap target on touch-size screens. */
+  @media (max-width: 767.98px) {
+    .site-footer__rating-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--tap);
+    }
   }
 
   .site-footer__title {

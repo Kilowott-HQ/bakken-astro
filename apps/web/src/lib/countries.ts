@@ -8,13 +8,18 @@ export interface Country {
   dial: string;
 }
 
-/** All countries sorted by English name (names from Intl.DisplayNames). */
+/** Shown first in the list: the countries Bakken's customers call from. */
+const PINNED = ['CA', 'US'];
+
+/** Canada and the US first, then all other countries sorted by English name (names from Intl.DisplayNames). */
 export function getCountries(): Country[] {
   const names = new Intl.DisplayNames(['en'], { type: 'region' });
-  return RAW.split(',')
+  const all = RAW.split(',')
     .map((pair) => {
       const [iso, dial] = pair.split(':');
       return { iso, dial, name: names.of(iso) ?? iso };
     })
     .sort((a, b) => a.name.localeCompare(b.name));
+  const pinned = PINNED.map((iso) => all.find((c) => c.iso === iso)).filter((c): c is Country => Boolean(c));
+  return [...pinned, ...all.filter((c) => !PINNED.includes(c.iso))];
 }

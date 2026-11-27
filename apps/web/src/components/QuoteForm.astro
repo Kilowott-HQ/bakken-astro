@@ -40,8 +40,9 @@ const options = [...services.map((s) => s.title).filter(Boolean), 'Not sure yet'
 const placeholderOption = L?.servicePlaceholder || 'Select Service';
 const id = (n: string) => `${idPrefix}-${n}`;
 const countries = getCountries();
-const DEFAULT_ISO = 'IN';
-const defaultDial = countries.find((c) => c.iso === DEFAULT_ISO)?.dial ?? '91';
+// Bakken serves Chilliwack and the Fraser Valley (BC), so Canada is the default country.
+const DEFAULT_ISO = 'CA';
+const defaultDial = countries.find((c) => c.iso === DEFAULT_ISO)?.dial ?? '1';
 ---
 
 <quote-form data-sitekey={siteKey} data-success={success} data-error={errorMsg} class="qf">
@@ -62,7 +63,8 @@ const defaultDial = countries.find((c) => c.iso === DEFAULT_ISO)?.dial ?? '91';
     <div class="qf__field">
       <label for={id('phone')}>{L?.phone || 'Phone Number'}<span class="qf__req" aria-hidden="true">*</span></label>
       <div class="qf__phone" data-phone>
-        <button type="button" class="qf__cc" aria-haspopup="true" aria-expanded="false" aria-label="Country code" data-cc-button>
+        <button type="button" class="qf__cc" aria-haspopup="true" aria-expanded="false" data-cc-button>
+          <span class="visually-hidden">Country code </span>
           <span class="qf__cc-iso" data-cc-iso>{DEFAULT_ISO}</span>
           <svg class="qf__cc-caret" viewBox="0 0 10 5" width="10" height="5" aria-hidden="true" focusable="false"><path d="M0 0h10L5 5z" fill="currentColor" /></svg>
         </button>
@@ -238,6 +240,13 @@ const defaultDial = countries.find((c) => c.iso === DEFAULT_ISO)?.dial ?? '91';
     line-height: normal;
     color: rgb(245 245 245);
     transition: transform 0.2s ease;
+  }
+  /* 44px minimum tap target on touch-size screens (desktop keeps the reference's 42px). */
+  @media (max-width: 767.98px) {
+    .qf__submit {
+      height: var(--tap);
+      min-height: var(--tap);
+    }
   }
   @media (hover: hover) {
     .qf__submit:hover {

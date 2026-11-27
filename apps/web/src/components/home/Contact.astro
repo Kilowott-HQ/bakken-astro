@@ -183,6 +183,17 @@ const headingId = `${id}-title`;
     overflow-wrap: anywhere;
   }
 
+  /* 44px tap targets on touch-size screens; the row gap shrinks so the list keeps its height. */
+  @media (max-width: 767.98px) {
+    .contact__details {
+      gap: 0;
+    }
+    .contact__details a,
+    .contact__static {
+      min-height: var(--tap);
+    }
+  }
+
   @media (hover: hover) {
     .contact__details a:hover {
       text-decoration: underline;

@@ -213,6 +213,17 @@ const NOTE_ICONS = ['dollar', 'shield'] as const;
     text-decoration: none;
   }
 
+  /* 44px tap targets on touch-size screens; the row gap shrinks so the list keeps its height. */
+  @media (max-width: 767.98px) {
+    .contact-intro__details {
+      gap: 0;
+    }
+    .contact-intro__details a,
+    .contact-intro__static {
+      min-height: var(--tap);
+    }
+  }
+
   .contact-intro__proof {
     display: grid;
     gap: var(--space-2);

@@ -44,7 +44,7 @@ test.describe('case studies', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/cultus-lake-patio-fire-pit/');
     await expect(page.locator('h1')).toHaveText(bySlug['cultus-lake-patio-fire-pit'].title);
-    await expect(page.getByRole('slider', { name: 'Before and after comparison' })).toHaveCount(1);
+    await expect(page.getByRole('slider', { name: 'Compare before and after' })).toHaveCount(1);
     await expect(page.getByRole('heading', { name: bySlug['cultus-lake-patio-fire-pit'].galleryHeading })).toBeVisible();
     const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((b) => JSON.parse(b));
     expect(ld.some((d) => d['@type'] === 'CreativeWork')).toBe(true);
@@ -59,7 +59,7 @@ test.describe('case studies', () => {
   test('sections follow the Figma order and "more projects" shows 3 others', async ({ page }) => {
     await page.goto('/willow-creek-retreat/');
     const ids = await page.locator('main > section[id]').evaluateAll((els) => els.map((e) => e.id));
-    expect(ids).toEqual(['hero', 'brief', 'our-work', 'scope', 'phases', 'by-the-numbers', 'reviews', 'more-projects', 'get-started']);
+    expect(ids).toEqual(['hero', 'brief', 'our-work', 'scope', 'phases', 'by-the-numbers', 'client-story', 'more-projects', 'get-started']);
     const links = await page.locator('#more-projects [data-project-card] h3 a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
     expect(links).toHaveLength(3);
     expect(links).not.toContain('/willow-creek-retreat/');

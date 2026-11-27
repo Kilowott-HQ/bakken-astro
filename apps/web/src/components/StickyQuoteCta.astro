@@ -36,6 +36,11 @@ const { phone } = Astro.props;
     box-shadow: var(--shadow-up);
   }
 
+  /* The open mobile menu has its own Call / Get a Quote buttons: hide this bar so they don't appear twice. */
+  :global(body:has(.mnav[open])) .sticky-cta {
+    display: none;
+  }
+
   .sticky-cta__inner {
     display: flex;
     gap: var(--space-3);

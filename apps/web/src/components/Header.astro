@@ -301,9 +301,18 @@ const inServices = current.startsWith('/services/');
     border-inline-start: 2px solid var(--green-50);
   }
 
-  .mnav__sub a {
+  /* Specific enough to beat `.mnav__panel nav a`, which otherwise styles sub-links like top-level ones. */
+  .mnav__panel nav .mnav__sub a {
+    min-height: var(--tap);
+    font-family: var(--font-ui);
     font-size: var(--fs-ui);
+    font-weight: 400;
     color: var(--muted);
+  }
+
+  .mnav__panel nav .mnav__sub a[aria-current='page'] {
+    color: var(--green-800);
+    font-weight: 600;
   }
 
   .site-header__actions {

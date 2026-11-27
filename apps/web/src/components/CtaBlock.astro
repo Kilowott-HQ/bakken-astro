@@ -12,7 +12,7 @@ interface Props {
   ctaLabel?: string;
   ctaHref?: string;
   phone?: string | null;
-  /** Shown as "★★★★★ 5-star reviews (480+)" only when verified. */
+  /** Shown as "★★★★★ 4.7 on Google (480+ reviews)" only when verified. */
   rating?: Rating;
   note?: string | null;
   id?: string;
@@ -58,8 +58,9 @@ const showRating = Boolean(rating?.verified && typeof rating.value === 'number')
           <p class="cta__rating">
             <Stars value={rating.value ?? 0} showValue={false} />
             <span>
-              {Math.round(rating.value ?? 0)}-star reviews
-              {typeof rating.count === 'number' && ` (${rating.count}+)`}
+              {/* The real value (e.g. 4.7), never rounded up to "5-star". */}
+              {(rating.value ?? 0).toFixed(1)} on Google
+              {typeof rating.count === 'number' && ` (${rating.count}+ reviews)`}
             </span>
           </p>
         )
