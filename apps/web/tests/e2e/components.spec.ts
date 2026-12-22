@@ -199,10 +199,9 @@ test('footer: service links, legal links, copyright, no agency credit unless in 
     await expect(footer.locator(`a[href="/services/${slug}/"]`)).toHaveCount(1);
   }
   await expect(footer.locator('a[href="/privacy/"]')).toHaveCount(1);
-  await expect(footer.locator('a[href="/terms/"]')).toHaveCount(1);
   await expect(footer.locator('a[href^="tel:"]')).toHaveCount(1);
   await expect(footer.locator('a[href^="mailto:"]')).toHaveCount(1);
-  await expect(footer).toContainText(`© ${new Date().getFullYear()} Bakken Landscape. All rights reserved.`);
+  await expect(footer).toContainText(`© ${new Date().getFullYear()} Bakken Landscape`);
   await expect(footer).not.toContainText('Built by iGrow');
 });
 

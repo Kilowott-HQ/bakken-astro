@@ -1,8 +1,6 @@
 ---
 /** Figma: Homepage › Footer (961:21830). */
 import Brand from './Brand.astro';
-import Icon from './Icon.astro';
-import Stars from './Stars.astro';
 import { compact, telHref } from '../lib/content';
 import { INDUSTRIES, industryHref } from '../lib/nav';
 import type { ServiceSummary, SiteSettings } from '../lib/types';
@@ -16,25 +14,14 @@ interface Props {
 const { settings, services } = Astro.props;
 const name = Astro.props.businessName || settings?.businessName || 'Bakken Landscape';
 const serviceLinks = compact(services).filter((s) => s.slug && s.title);
-const badges = compact(settings?.footerBadges).filter(Boolean);
 const social = compact(settings?.socialLinks).filter((s) => s.url && /^https?:/i.test(s.url));
 const address = settings?.address;
-const addressLine = address
-  ? [address.street, address.city, [address.region, address.postalCode].filter(Boolean).join(' ')]
-      .filter(Boolean)
-      .join(', ')
+const cityLine = address
+  ? [address.city, [address.region, address.postalCode].filter(Boolean).join(' ')].filter(Boolean).join(', ')
   : '';
 const year = new Date().getFullYear();
 
-// Same source and condition as the Client Stories badge (Testimonials.astro): shown only for a verified rating.
-const rating = settings?.rating;
-const showRating = Boolean(rating?.verified && typeof rating.value === 'number');
-// No link at all without a real reviews URL (never href="#").
-const ratingUrl = rating?.reviewsUrl && rating.reviewsUrl.startsWith('https://') ? rating.reviewsUrl : null;
-// The same Google wordmark as the Client Stories badge.
-const GOOGLE = [['G', '#4285F4'], ['o', '#EA4335'], ['o', '#FBBC05'], ['g', '#4285F4'], ['l', '#34A853'], ['e', '#EA4335']];
-
-// Footer columns follow the new menu (Homepage Sample PDF). Careers is left out until a Careers page exists.
+// Careers is left out until a Careers page exists.
 const COMPANY = [
   { label: 'About', href: '/about/' },
   { label: 'Testimonials', href: '/testimonials/' },
@@ -42,176 +29,77 @@ const COMPANY = [
 ];
 const AREA_TOWNS = compact(settings?.serviceAreaTowns).filter(Boolean).slice(0, 6);
 const hours = settings?.hours?.replace(/\s*\n\s*/g, ', ').trim();
-
-const socialIcon = (label: string | null) => {
-  const l = (label ?? '').toLowerCase();
-  if (l.includes('facebook')) return 'facebook' as const;
-  if (l.includes('instagram')) return 'instagram' as const;
-  return 'link' as const;
-};
 ---
 
 <footer class="site-footer">
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
       <Brand name={name} />
-      {settings?.footerText && <p class="site-footer__text">{settings.footerText}</p>}
-      {
-        badges.length > 0 && (
-          <ul class="site-footer__badges" aria-label="Credentials">
-            {badges.map((b) => (
-              <li>{b}</li>
-            ))}
-          </ul>
-        )
-      }
-      {
-        social.length > 0 && (
-          <ul class="site-footer__social">
-            {social.map((s) => (
-              <li>
-                <a href={s.url} rel="noopener noreferrer" target="_blank" aria-label={s.label ?? 'Social profile'}>
-                  <Icon name={socialIcon(s.label)} size={28} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        )
-      }
-      {
-        showRating && rating && (
-          <div class="site-footer__rating">
-            <p class="site-footer__rating-top">
-              <svg class="site-footer__google" viewBox="0 0 72 24" role="img" aria-label="Google" width="72" height="24">
-                <text x="0" y="19" font-size="22" font-weight="500" font-family="Arial, Helvetica, sans-serif" textLength="70" lengthAdjust="spacingAndGlyphs">
-                  {GOOGLE.map(([ch, fill]) => <tspan fill={fill}>{ch}</tspan>)}
-                </text>
-              </svg>
-              <span class="site-footer__rating-label">Rating</span>
-            </p>
-            <div class="site-footer__rating-bottom">
-              <span class="site-footer__rating-number" aria-hidden="true">{(rating.value ?? 0).toFixed(1)}</span>
-              <Stars value={rating.value ?? 0} size="md" showValue={false} />
-              {ratingUrl && (
-                <a class="site-footer__rating-link" href={ratingUrl} target="_blank" rel="noopener noreferrer">
-                  See reviews<span class="visually-hidden"> (opens in a new tab)</span>
-                </a>
-              )}
-            </div>
-          </div>
-        )
-      }
+      <address class="site-footer__contact">
+        {address?.street && <p>{address.street}</p>}
+        {cityLine && <p>{cityLine}</p>}
+        {settings?.phone && <p><a href={telHref(settings.phone)}>{settings.phone}</a></p>}
+        {settings?.email && <p><a href={`mailto:${settings.email}`}>{settings.email}</a></p>}
+        {hours && <p class="site-footer__hours">Hours: {hours}</p>}
+      </address>
     </div>
 
     {
       serviceLinks.length > 0 && (
         <nav class="site-footer__col" aria-labelledby="footer-services">
-          <h2 id="footer-services" class="site-footer__title">
-            Services
-          </h2>
+          <h2 id="footer-services" class="site-footer__title">Services</h2>
           <ul>
             {serviceLinks.map((s) => (
-              <li>
-                <a href={`/services/${s.slug}/`}>{s.title}</a>
-              </li>
+              <li><a href={`/services/${s.slug}/`}>{s.title}</a></li>
             ))}
           </ul>
         </nav>
       )
     }
 
-    <nav class="site-footer__col" aria-labelledby="footer-industries">
-      <h2 id="footer-industries" class="site-footer__title">Industries</h2>
-      <ul>
-        {INDUSTRIES.map((i) => (
-          <li>
-            <a href={industryHref(i.slug)}>{i.label}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-
-    {
-      COMPANY.length > 0 && (
-        <nav class="site-footer__col" aria-labelledby="footer-company">
-          <h2 id="footer-company" class="site-footer__title">Company</h2>
-          <ul>
-            {COMPANY.map((l) => (
-              <li>
-                <a href={l.href}>{l.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )
-    }
+    <div class="site-footer__col">
+      <nav aria-labelledby="footer-industries">
+        <h2 id="footer-industries" class="site-footer__title">Industries</h2>
+        <ul>
+          {INDUSTRIES.map((i) => (
+            <li><a href={industryHref(i.slug)}>{i.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <nav class="site-footer__sub" aria-labelledby="footer-company">
+        <h2 id="footer-company" class="site-footer__title">Company</h2>
+        <ul>
+          {COMPANY.map((l) => (
+            <li><a href={l.href}>{l.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
 
     {
       AREA_TOWNS.length > 0 && (
         <nav class="site-footer__col" aria-labelledby="footer-areas">
-          <h2 id="footer-areas" class="site-footer__title">Service Areas</h2>
+          <h2 id="footer-areas" class="site-footer__title">Service areas</h2>
           <ul>
             {AREA_TOWNS.map((t) => (
-              <li>
-                <a href="/service-areas/">{t}</a>
-              </li>
+              <li><a href="/service-areas/">{t}</a></li>
             ))}
           </ul>
         </nav>
       )
     }
-
-    <div class="site-footer__col site-footer__contact">
-      <h2 class="site-footer__title">Contact</h2>
-      <ul>
-        {
-          addressLine && (
-            <li class="site-footer__address">
-              <Icon name="map-pin" />
-              <span>{settings?.contactRegion && <>{settings.contactRegion}<br /></>}{addressLine}</span>
-            </li>
-          )
-        }
-        {
-          settings?.email && (
-            <li>
-              <a href={`mailto:${settings.email}`}>
-                <Icon name="mail" />
-                <span>{settings.email}</span>
-              </a>
-            </li>
-          )
-        }
-        {
-          settings?.phone && (
-            <li>
-              <a href={telHref(settings.phone)}>
-                <Icon name="phone" />
-                <span>{settings.phone}</span>
-              </a>
-            </li>
-          )
-        }
-        {
-          hours && (
-            <li class="site-footer__address">
-              <Icon name="clock" />
-              <span>Hours: {hours}</span>
-            </li>
-          )
-        }
-      </ul>
-    </div>
   </div>
 
   <div class="site-footer__bar">
     <div class="container footer__legal">
-      <p>© {year} {name}. All rights reserved.</p>
-      {settings?.footerCredit && <p class="footer__credit">{settings.footerCredit}</p>}
+      <p>© {year} Bakken Landscape · Property maintenance for residential, commercial, and strata properties</p>
       <ul>
-        <li><a href="/privacy/">Privacy</a></li>
-        <li><a href="/terms/">Terms</a></li>
-        <li><a href="/sitemap-index.xml">Sitemap</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        {
+          social.map((s) => (
+            <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></li>
+          ))
+        }
       </ul>
     </div>
   </div>
@@ -228,7 +116,7 @@ const socialIcon = (label: string | null) => {
   .site-footer__grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-10) var(--space-6);
+    gap: var(--space-10);
     padding-block: var(--space-12);
   }
 
@@ -238,164 +126,64 @@ const socialIcon = (label: string | null) => {
     }
   }
 
-  .site-footer__text {
-    max-width: 30rem;
-    margin-block-start: var(--space-4);
-    font-family: var(--font-ui);
-    line-height: var(--lh-ui);
-    color: var(--muted);
-  }
-
-  .site-footer__badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin: var(--space-4) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .site-footer__badges li {
-    padding: var(--space-1) var(--space-3);
-    border: 1px solid var(--line-soft);
-    border-radius: var(--radius-pill);
-    font-family: var(--font-ui);
-    line-height: var(--lh-ui);
-  }
-
-  /* Google rating block: values copied from the reference's .footer-rating. */
-  .site-footer__rating {
-    margin-block-start: 33px;
-  }
-
-  .site-footer__rating-top {
-    display: flex;
-    align-items: center;
-    gap: 14.1px;
-    margin: 0;
-  }
-
-  .site-footer__google {
-    flex: 0 0 auto;
-    inline-size: 99.5px;
-    block-size: 36.8px;
-  }
-
-  .site-footer__rating-label {
-    font-family: var(--font-heading);
-    font-size: 20px;
-    font-weight: 600;
-    line-height: 36px;
-    color: rgb(83 68 69);
-  }
-
-  .site-footer__rating-bottom {
-    display: flex;
-    align-items: center;
-    gap: 11.3px;
-  }
-
-  .site-footer__rating-number {
-    font-family: var(--font-heading);
-    font-size: 20px;
-    font-weight: 600;
-    line-height: 22px;
-    color: rgb(83 68 69);
-  }
-
-  .site-footer__rating-bottom :global(.stars--md .stars__glyphs) {
-    flex: 0 0 110.9px;
-    font-family: var(--font-heading);
-    font-size: 20px;
-    font-weight: 500;
-    line-height: 31px;
-    letter-spacing: 4.9px;
-    white-space: nowrap;
-  }
-
-  .site-footer__rating-link {
-    margin-inline-start: 2.8px;
-    font-family: var(--font-heading);
-    font-size: 14px;
-    line-height: 22.5px;
-    /* Darker link blue: 5.6:1 on white (the reference's rgb(0 134 248) is 3.6:1 and fails WCAG AA). */
-    color: rgb(0 102 204);
-    text-decoration: underline;
-  }
-
-  /* 44px tap target on touch-size screens. */
-  @media (max-width: 767.98px) {
-    .site-footer__rating-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: var(--tap);
+  @media (min-width: 1024px) {
+    .site-footer__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-16);
+      padding-block: var(--space-12) var(--space-16);
     }
   }
 
+  .site-footer__contact {
+    display: grid;
+    gap: var(--space-2);
+    margin-block-start: var(--space-4);
+    font-style: normal;
+    font-family: var(--font-ui);
+    line-height: var(--lh-ui);
+  }
+
+  .site-footer__contact p {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .site-footer__hours {
+    color: var(--muted);
+  }
+
   .site-footer__title {
-    margin-block-end: var(--space-3);
+    margin: 0 0 var(--space-3);
     font-family: var(--font-heading);
     font-size: var(--fs-ui);
-    font-weight: 600;
+    font-weight: 700;
     line-height: var(--lh-ui);
-    letter-spacing: var(--ls-label);
-    text-transform: uppercase;
-    color: var(--muted);
+    color: var(--ink);
+  }
+
+  .site-footer__sub {
+    margin-block-start: var(--space-8);
   }
 
   .site-footer__col ul {
     display: grid;
+    gap: var(--space-2);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .site-footer__col a,
-  .site-footer__address {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: var(--tap);
-    max-width: 100%;
+  .site-footer a {
     color: var(--ink);
+    font-weight: 400;
     text-decoration: none;
   }
 
-  /* Long email/address lines must wrap inside narrow columns instead of overflowing. */
-  .site-footer__contact :is(a, li) > span {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .site-footer__address {
-    align-items: flex-start;
-    padding-block: var(--space-3);
-    line-height: var(--lh-ui);
-  }
-
-  .site-footer__contact :is(a, li) :global(svg) {
-    flex: none;
-    color: var(--green-800);
-  }
-
-  .site-footer__address :global(svg) {
-    margin-block-start: 2px;
-  }
-
-  .site-footer__social {
-    display: flex !important;
-    gap: var(--space-1);
-    margin-block-start: var(--space-4) !important;
-  }
-
-  .site-footer__social {
-    margin-inline-start: calc((var(--tap) - 24px) / -2);
-  }
-
-  .site-footer__social a {
-    justify-content: center;
-    width: var(--tap);
-    color: var(--green-800);
+  .site-footer__col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    max-width: 100%;
   }
 
   @media (hover: hover) {
@@ -411,19 +199,22 @@ const socialIcon = (label: string | null) => {
   }
 
   .footer__legal {
-    text-align: center;
-    justify-content: center;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     gap: var(--space-2) var(--space-6);
-    padding-block: var(--space-3);
+    padding-block: var(--space-4);
     color: var(--muted);
+  }
+
+  .footer__legal p {
+    margin: 0;
   }
 
   .footer__legal ul {
     display: flex;
-    gap: var(--space-4);
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-6);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -434,26 +225,17 @@ const socialIcon = (label: string | null) => {
     align-items: center;
     min-height: var(--tap);
     color: var(--muted);
-    text-decoration: none;
   }
 
   @media (min-width: 1024px) {
     .footer__legal {
+      flex-direction: row;
+      align-items: center;
       justify-content: space-between;
-    }
-
-    .site-footer__grid {
-      grid-template-columns: minmax(0, 1.6fr) repeat(5, minmax(0, 1fr));
-      gap: var(--space-10);
-      padding-block: var(--space-12) var(--space-16);
     }
 
     .site-footer__col a {
       min-height: var(--space-7);
-    }
-
-    .site-footer__social a {
-      min-height: var(--tap);
     }
   }
 </style>
