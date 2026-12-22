@@ -60,11 +60,7 @@ export function buildNav(services: ReadonlyArray<{ title?: string | null; slug?:
     .map((s) => ({ label: s.title, href: `/services/${s.slug}/` }));
   return [
     { label: 'Services', href: '/services/', children: [{ label: 'All services', href: '/services/' }, ...svc] },
-    {
-      label: 'Industries',
-      href: '/industries/',
-      children: [{ label: 'All industries', href: '/industries/' }, ...INDUSTRIES.map((i) => ({ label: i.label, href: industryHref(i.slug) }))],
-    },
+    { label: 'Industries', href: '/industries/' },
     { label: 'Service Areas', href: '/service-areas/' },
     { label: 'About', href: '/about/' },
     { label: 'Testimonials', href: '/testimonials/' },
