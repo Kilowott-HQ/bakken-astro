@@ -17,13 +17,12 @@ interface Props {
   eyebrow?: string | null;
   ratingLabel?: string | null;
   area?: string | null;
-  avatars?: Parameters<typeof ReviewPill>[0]['avatars'];
   quote?: string | null;
   note?: string | null;
   id?: string;
 }
 
-const { heading, text, phone, email, rating, eyebrow, ratingLabel, area, note, avatars, quote, id = 'contact' } = Astro.props;
+const { heading, text, phone, email, rating, eyebrow, ratingLabel, area, note, quote, id = 'contact' } = Astro.props;
 const headingId = `${id}-title`;
 ---
 
@@ -67,7 +66,7 @@ const headingId = `${id}-title`;
           )
         }
       </ul>
-      <ReviewPill avatars={avatars} count={rating?.count} value={rating?.verified ? rating.value : null} quote={quote} />
+      <ReviewPill count={rating?.count} value={rating?.verified ? rating.value : null} quote={quote} />
       {note && <p class="contact__note">{note}</p>}
     </div>
     <div id="quote-form-slot" class="contact__form"><QuoteForm idPrefix="home-qf" pageName="Home" /></div>
@@ -200,7 +199,7 @@ const headingId = `${id}-title`;
     }
   }
 
-  /* Review pill: translucent glass bar, 32px avatars. */
+  /* Review pill: translucent glass bar. */
   .contact__copy :global(.rpill) {
     display: flex;
     width: 100%;
@@ -211,17 +210,6 @@ const headingId = `${id}-title`;
     background: rgb(0 0 0 / 40%);
     -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
-  }
-
-  .contact__copy :global(.rpill__avatars img) {
-    width: 32px;
-    height: 32px;
-    border-width: 1.5px;
-    background: rgb(65 103 91 / 80%);
-  }
-
-  .contact__copy :global(.rpill__avatars li + li) {
-    margin-inline-start: -5px;
   }
 
   .contact__copy :global(.rpill__stars) {

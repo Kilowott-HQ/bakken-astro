@@ -7,6 +7,7 @@ import type {
 } from '../sanity.types';
 import { urlFor } from './image';
 import { siteUrl } from './seo';
+import { GOOGLE_RATING_VALUE, GOOGLE_REVIEW_COUNT } from './rating';
 
 type Settings = Partial<NonNullable<SETTINGS_QUERY_RESULT>>;
 type Service = Pick<NonNullable<SERVICE_BY_SLUG_QUERY_RESULT>, 'title' | 'slug' | 'shortDescription'>;
@@ -79,8 +80,8 @@ export function localBusinessLd(settings: Settings): Json {
   const image = settings.defaultSeo?.ogImage?.asset?.url;
   const r = settings.rating;
   const aggregateRating =
-    r?.verified === true && r.value != null && r.count != null
-      ? { '@type': 'AggregateRating', ratingValue: r.value, reviewCount: r.count, bestRating: 5 }
+    r?.verified === true
+      ? { '@type': 'AggregateRating', ratingValue: GOOGLE_RATING_VALUE, reviewCount: GOOGLE_REVIEW_COUNT, bestRating: 5 }
       : null;
 
   return compact({

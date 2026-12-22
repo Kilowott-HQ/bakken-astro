@@ -20,14 +20,13 @@ interface Props {
   area?: string | null;
   rating?: Rating;
   image?: ImageWithAlt | null;
-  avatars?: Parameters<typeof ReviewPill>[0]['avatars'];
   pullQuote?: string | null;
   notes?: ReadonlyArray<string | null> | null;
   formHeading?: string | null;
   formNote?: string | null;
 }
 
-const { eyebrow, heading, text, phone, email, area, rating, image, avatars, pullQuote, formHeading, formNote } = Astro.props;
+const { eyebrow, heading, text, phone, email, area, rating, image, pullQuote, formHeading, formNote } = Astro.props;
 const notes = compact(Astro.props.notes).filter(Boolean);
 // Figma (Contact): the selling points are outlined pills with icons, pinned under the copy.
 const NOTE_ICONS = ['dollar', 'shield'] as const;
@@ -74,7 +73,7 @@ const NOTE_ICONS = ['dollar', 'shield'] as const;
           )
         }
       </ul>
-      <ReviewPill avatars={avatars} count={rating?.count} value={rating?.verified ? rating.value : null} quote={pullQuote} />
+      <ReviewPill count={rating?.count} value={rating?.verified ? rating.value : null} quote={pullQuote} />
       {
         notes.length > 0 && (
           <ul class="contact-intro__pills" role="list">

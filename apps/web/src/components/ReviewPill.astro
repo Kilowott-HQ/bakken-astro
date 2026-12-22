@@ -1,12 +1,9 @@
 ---
-/** Figma: Homepage + Contact › review pill. Overlapping avatars, 5 gold stars, count and a short quote. Display copy, not JSON-LD. */
-import Img from './Img.astro';
+/** Figma: Homepage + Contact › review pill. Gold stars at the real rating, review summary and a short quote. Display copy, not JSON-LD. */
 import Stars from './Stars.astro';
-import { compact } from '../lib/content';
-import type { ImageWithAlt } from '../lib/types';
+import { RATING_SUMMARY } from '../lib/rating';
 
 interface Props {
-  avatars?: ReadonlyArray<(ImageWithAlt & { _key?: string }) | null> | null;
   count?: number | null;
   /** Site rating value (e.g. 4.7): drives the stars, so they never show more than the real rating. */
   value?: number | null;
@@ -15,28 +12,18 @@ interface Props {
 }
 
 const { count, value, quote, label } = Astro.props;
-const avatars = compact(Astro.props.avatars)
-  .filter((a) => a.asset)
-  .slice(0, 4);
-// Never claim "5-star reviews": the count is all Google reviews, at the site's real average.
-const text = label || (typeof count === 'number' ? `${count}+ Google reviews` : null);
+// Never claim "5-star reviews" or an inflated count: the summary is the confirmed Google rating.
+const text = label || (typeof count === 'number' ? RATING_SUMMARY : null);
 const stars = typeof value === 'number' ? value : null;
 ---
 
 {
-  avatars.length > 0 && text && (
+  text && (
     <div class="rpill">
-      <ul class="rpill__avatars" role="list">
-        {avatars.map((a) => (
-          <li>
-            <Img image={a} alt="" sizes="40px" width={40} height={40} />
-          </li>
-        ))}
-      </ul>
       <div class="rpill__text">
         <p class="rpill__stars">
           {stars !== null && <Stars value={stars} showValue={false} />}
-          <span>{stars !== null ? `${stars.toFixed(1)} · ${text}` : text}</span>
+          <span>{text}</span>
         </p>
         {quote && <p class="rpill__quote">&ldquo;{quote}&rdquo;</p>}
       </div>
@@ -50,30 +37,12 @@ const stars = typeof value === 'number' ? value : null;
     align-items: center;
     gap: var(--space-4);
     max-width: 100%;
-    padding: var(--space-3) var(--space-6) var(--space-3) var(--space-3);
+    padding: var(--space-3) var(--space-6);
     border-radius: var(--radius-pill);
     background: var(--green-950);
     color: var(--on-dark);
     font-family: var(--font-ui);
     font-size: var(--fs-ui);
-  }
-  .rpill__avatars {
-    display: flex;
-    flex: none;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .rpill__avatars li + li {
-    margin-inline-start: calc(var(--space-3) * -1);
-  }
-  .rpill__avatars :global(img) {
-    display: block;
-    width: 2.5rem;
-    height: 2.5rem;
-    border: 2px solid var(--white);
-    border-radius: 50%;
-    object-fit: cover;
   }
   .rpill__text {
     display: grid;

@@ -90,12 +90,7 @@ export const testimonials: Testimonial[] = [
 
 export const badges: Badge[] = [
   'Google Reviews',
-  'BBB A+ Accredited',
-  'State Licensed',
   'Fully Insured',
-  'ICPI Certified',
-  'NALP Member',
-  'Belgard Authorized',
 ].map((label, i) => ({ _key: `b${i}`, label, icon: null }));
 
 export const faqBadges: Badge[] = ['Fully Licensed & Insured', 'Satisfaction Guaranteed', '20+ Years Experience', 'No Hidden Fees'].map(

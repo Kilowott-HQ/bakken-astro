@@ -3,6 +3,7 @@
 import Section from './Section.astro';
 import Stars from './Stars.astro';
 import { telHref } from '../lib/content';
+import { RATING_SUMMARY } from '../lib/rating';
 import type { Rating } from '../lib/types';
 
 interface Props {
@@ -12,7 +13,7 @@ interface Props {
   ctaLabel?: string;
   ctaHref?: string;
   phone?: string | null;
-  /** Shown as "★★★★★ 4.7 on Google (480+ reviews)" only when verified. */
+  /** Shown as "★★★★★ 4.7 stars from 12 reviews" only when verified. */
   rating?: Rating;
   note?: string | null;
   id?: string;
@@ -59,8 +60,7 @@ const showRating = Boolean(rating?.verified && typeof rating.value === 'number')
             <Stars value={rating.value ?? 0} showValue={false} />
             <span>
               {/* The real value (e.g. 4.7), never rounded up to "5-star". */}
-              {(rating.value ?? 0).toFixed(1)} on Google
-              {typeof rating.count === 'number' && ` (${rating.count}+ reviews)`}
+              {RATING_SUMMARY} on Google
             </span>
           </p>
         )

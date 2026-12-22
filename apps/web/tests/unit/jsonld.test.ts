@@ -28,8 +28,8 @@ describe('localBusinessLd', () => {
   });
   it('includes aggregateRating when verified', () => {
     const ld: any = localBusinessLd(settings);
-    expect(ld.aggregateRating.ratingValue).toBe(4.9);
-    expect(ld.aggregateRating.reviewCount).toBe(480);
+    expect(ld.aggregateRating.ratingValue).toBe(4.7);
+    expect(ld.aggregateRating.reviewCount).toBe(12);
     expect(ld.aggregateRating.bestRating).toBe(5);
   });
   it('has type, id, towns and no empty values', () => {

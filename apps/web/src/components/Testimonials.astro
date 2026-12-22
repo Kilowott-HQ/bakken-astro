@@ -5,6 +5,7 @@ import Img from './Img.astro';
 import Icon from './Icon.astro';
 import Stars from './Stars.astro';
 import { compact, initials } from '../lib/content';
+import { RATING_SUMMARY } from '../lib/rating';
 import type { Rating, Testimonial } from '../lib/types';
 
 interface Props {
@@ -22,7 +23,7 @@ const { rating, id = 'reviews', eyebrow, heading, tone = 'cream', fallbackSrc } 
 const items = compact(Astro.props.testimonials).filter((t) => t.quote);
 const headingId = `${id}-title`;
 const showRating = Boolean(rating?.verified && typeof rating.value === 'number');
-const ratingLabel = rating ? (rating.label || 'Based on {count}+ Google reviews').replace('{count}', String(rating.count ?? '')) : '';
+const ratingLabel = RATING_SUMMARY;
 const ratingUrl = rating?.reviewsUrl && rating.reviewsUrl.startsWith("https://") ? rating.reviewsUrl : null;
 const GOOGLE = [['G', '#4285F4'], ['o', '#EA4335'], ['o', '#FBBC05'], ['g', '#4285F4'], ['l', '#34A853'], ['e', '#EA4335']];
 const safeVideo = (url: string | null) => (url && /^https:\/\//i.test(url) ? url : null);
@@ -113,7 +114,7 @@ const playLabel = (name: string | null) =>
                     <span>
                       <span class="review__name">{t.attribution}</span>
                       <span class="review__meta">
-                        {[t.locationOrType, t.verified ? 'Verified customer' : null].filter(Boolean).join(' · ')}
+                        {t.locationOrType}
                       </span>
                     </span>
                   </figcaption>

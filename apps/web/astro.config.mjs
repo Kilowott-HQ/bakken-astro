@@ -31,6 +31,7 @@ function kitchenSink() {
  *  - the /:path*\/feed/ wildcard (only /feed/ itself is moved).
  * Dropped on purpose: /services/ -> /#services (a real /services/ page is built in a later phase).
  */
+/** @type {Record<string, { status: 301; destination: string }>} */
 const redirects = {
   '/our-work/': { status: 301, destination: '/projects/' },
   '/feed/': { status: 301, destination: '/' },
