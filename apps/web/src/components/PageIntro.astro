@@ -1,0 +1,119 @@
+---
+/**
+ * Plain intro band for the content pages (Services, Industries, About, Service Areas, Testimonials).
+ * One H1. Optional eyebrow, lead, monthly-plan line and two CTAs. No image: pages stay light until
+ * Bakken supplies photography.
+ */
+interface Props {
+  heading: string;
+  eyebrow?: string | null;
+  lead?: string | null;
+  /** The monthly-plan message (siteSettings.monthlyPlanMessage or its fallback). */
+  plan?: string | null;
+  primaryLabel?: string | null;
+  primaryHref?: string;
+  secondaryLabel?: string | null;
+  secondaryHref?: string | null;
+  /** Breadcrumb trail shown above the heading (last item is the current page). */
+  crumbs?: Array<{ label: string; href?: string }>;
+}
+
+const { heading, eyebrow, lead, plan, primaryLabel, primaryHref = '/contact-us/#quote', secondaryLabel, secondaryHref, crumbs } = Astro.props;
+---
+
+<section class="tone-cream pintro">
+  <div class="container">
+    <div class="pintro__inner">
+    {
+      crumbs && crumbs.length > 1 && (
+        <nav class="pintro__crumbs" aria-label="Breadcrumb">
+          <ol>
+            {crumbs.map((c, i) => (
+              <li>
+                {c.href && i < crumbs.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1 class="pintro__title">{heading}</h1>
+    {lead && <p class="pintro__lead">{lead}</p>}
+    {plan && <p class="pintro__plan">{plan}</p>}
+    {
+      (primaryLabel || (secondaryLabel && secondaryHref)) && (
+        <div class="pintro__actions">
+          {primaryLabel && (
+            <a class="btn btn--primary" href={primaryHref}>
+              {primaryLabel} <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+          )}
+          {secondaryLabel && secondaryHref && (
+            <a class="btn btn--outline" href={secondaryHref}>
+              {secondaryLabel}
+            </a>
+          )}
+        </div>
+      )
+    }
+    </div>
+  </div>
+</section>
+
+<style>
+  .pintro {
+    padding-block: var(--space-12) var(--space-14);
+  }
+  .pintro__inner {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+    max-width: 52rem;
+  }
+  .pintro__crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    color: var(--muted);
+  }
+  .pintro__crumbs li + li::before {
+    content: '/';
+    margin-inline-end: var(--space-2);
+  }
+  .pintro__crumbs a {
+    color: var(--muted);
+  }
+  .pintro__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--fs-display);
+    line-height: 1.12;
+    color: var(--green-950);
+  }
+  .pintro__lead {
+    margin: 0;
+    font-size: var(--fs-lead);
+    color: var(--ink-2);
+  }
+  .pintro__plan {
+    margin: 0;
+    padding-inline-start: var(--space-4);
+    border-inline-start: 3px solid var(--green-600);
+    font-family: var(--font-ui);
+    font-size: var(--fs-body);
+    font-weight: 600;
+    color: var(--green-800);
+  }
+  .pintro__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-2);
+  }
+</style>

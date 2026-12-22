@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Section from '../components/Section.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import { sanityFetch } from '../lib/sanity';
+import { HOME_QUERY } from '../lib/queries';
+import { getSiteData } from '../lib/site';
+import { resolveSeo } from '../lib/seo';
+import { compact } from '../lib/content';
+import { pageJsonLd } from '../lib/page-ld';
+import { MONTHLY_PLAN_FALLBACK, PDF_COPY } from '../lib/nav';
+import { toPlainText } from '@portabletext/toolkit';
+import type { PortableTextBlock } from '@portabletext/types';
+import type { HOME_QUERY_RESULT } from '../sanity.types';
+
+const [home, { settings }] = await Promise.all([sanityFetch<HOME_QUERY_RESULT>(HOME_QUERY), getSiteData()]);
+const about = home?.about;
+const heading = about?.heading || PDF_COPY.aboutHeading;
+const aboutText = about?.text?.length ? toPlainText(about.text as PortableTextBlock[]) : PDF_COPY.aboutText;
+const plan = settings?.monthlyPlanMessage || MONTHLY_PLAN_FALLBACK;
+const reasons = compact(about?.reasons).filter((r) => r.title);
+const seo = resolveSeo({ path: '/about/', title: 'About', description: aboutText }, settings);
+const jsonLd = pageJsonLd(settings, [{ name: 'About', path: '/about/' }]);
+---
+
+<BaseLayout seo={seo} jsonLd={jsonLd} businessName={settings?.businessName ?? undefined}>
+  <PageIntro
+    eyebrow={about?.eyebrow || 'Maintenance only'}
+    heading={heading}
+    lead={aboutText}
+    plan={plan}
+    primaryLabel={PDF_COPY.quoteLabel}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
+  />
+  <Section when={reasons} id="reasons" tone="light">
+    <div class="container">
+      <ul class="reasons" role="list">
+        {
+          reasons.map((r) => (
+            <li>
+              <h2>{r.title}</h2>
+              {r.text && <p>{r.text}</p>}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Section>
+  <HowItWorks steps={home?.steps} eyebrow={home?.stepsEyebrow} heading={home?.stepsHeading} text={home?.stepsText} />
+  <CtaBlock heading={PDF_COPY.ctaHeading} text={PDF_COPY.ctaText} ctaLabel={PDF_COPY.quoteLabel} phone={settings?.phone} rating={settings?.rating} />
+</BaseLayout>
+
+<style>
+  .reasons {
+    display: grid;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 768px) {
+    .reasons {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-8) var(--space-10);
+    }
+  }
+  .reasons li {
+    padding-block-start: var(--space-4);
+    border-block-start: 2px solid var(--line);
+  }
+  .reasons h2 {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-heading);
+    font-size: var(--fs-h3);
+    color: var(--green-950);
+  }
+  .reasons p {
+    margin: 0;
+    color: var(--ink-2);
+  }
+</style>

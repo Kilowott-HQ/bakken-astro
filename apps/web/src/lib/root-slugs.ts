@@ -1,5 +1,5 @@
 /** Root-level paths owned by routes; mirrors apps/studio/lib/validation.ts RESERVED_SLUGS. */
-const RESERVED = ['services', 'projects', 'contact-us', 'privacy', 'terms', 'api', 'category', 'our-work', 'feed', 'wp-admin', 'sitemap', 'robots', '404'];
+const RESERVED = ['services', 'industries', 'about', 'service-areas', 'testimonials', 'projects', 'contact-us', 'privacy', 'terms', 'api', 'category', 'our-work', 'feed', 'wp-admin', 'sitemap', 'robots', '404'];
 /** Reserved slugs that are served by generic `page` documents. */
 const PAGE_OWNED = ['privacy', 'terms'];
 

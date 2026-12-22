@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Section from '../components/Section.astro';
+import Testimonials from '../components/Testimonials.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import { sanityFetch } from '../lib/sanity';
+import { TESTIMONIALS_QUERY } from '../lib/queries';
+import { getSiteData } from '../lib/site';
+import { resolveSeo } from '../lib/seo';
+import { compact } from '../lib/content';
+import { reviewsLd } from '../lib/jsonld';
+import { pageJsonLd } from '../lib/page-ld';
+import { RATING_SUMMARY } from '../lib/rating';
+import { PDF_COPY } from '../lib/nav';
+import { placeholder } from '../lib/placeholders';
+import type { TESTIMONIALS_QUERY_RESULT } from '../sanity.types';
+
+const [testimonials, { settings }] = await Promise.all([sanityFetch<TESTIMONIALS_QUERY_RESULT>(TESTIMONIALS_QUERY), getSiteData()]);
+const items = compact(testimonials).filter((t) => t.quote);
+const rating = settings?.rating;
+const verified = Boolean(rating?.verified && typeof rating.value === 'number');
+const reviewsUrl = rating?.reviewsUrl && rating.reviewsUrl.startsWith('https://') ? rating.reviewsUrl : null;
+const lead = verified ? `${RATING_SUMMARY} on Google.` : null;
+const seo = resolveSeo({ path: '/testimonials/', title: 'Testimonials', description: `${PDF_COPY.testimonialsHeading}: ${lead ?? 'reviews from Bakken Landscape clients'}` }, settings);
+const garden = await placeholder('garden');
+const jsonLd = pageJsonLd(settings, [{ name: 'Testimonials', path: '/testimonials/' }], [reviewsLd(items, settings ?? undefined)]);
+---
+
+<BaseLayout seo={seo} jsonLd={jsonLd} businessName={settings?.businessName ?? undefined}>
+  <PageIntro
+    eyebrow={PDF_COPY.eyebrow}
+    heading="Testimonials"
+    lead={lead}
+    primaryLabel={PDF_COPY.quoteLabel}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Testimonials' }]}
+  />
+  <Testimonials testimonials={items} rating={rating} id="reviews" fallbackSrc={garden} />
+  <Section when={items.length === 0 && reviewsUrl} id="reviews-empty" tone="cream">
+    <div class="container empty">
+      <p>Read what our clients say about us on Google.</p>
+      <a class="btn btn--outline" href={reviewsUrl} target="_blank" rel="noopener noreferrer">See our Google reviews<span class="visually-hidden"> (opens in a new tab)</span></a>
+    </div>
+  </Section>
+  <CtaBlock heading={PDF_COPY.ctaHeading} text={PDF_COPY.ctaText} ctaLabel={PDF_COPY.quoteLabel} phone={settings?.phone} rating={settings?.rating} />
+</BaseLayout>
+
+<style>
+  .empty {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+  }
+  .empty p {
+    margin: 0;
+    font-size: var(--fs-lead);
+    color: var(--ink-2);
+  }
+</style>

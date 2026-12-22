@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ServicesGrid from '../../components/ServicesGrid.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { sanityFetch } from '../../lib/sanity';
+import { HOME_QUERY } from '../../lib/queries';
+import { getSiteData } from '../../lib/site';
+import { resolveSeo } from '../../lib/seo';
+import { placeholder } from '../../lib/placeholders';
+import { pageJsonLd } from '../../lib/page-ld';
+import { MONTHLY_PLAN_FALLBACK, PDF_COPY } from '../../lib/nav';
+import type { HOME_QUERY_RESULT } from '../../sanity.types';
+
+const [home, { settings, services }] = await Promise.all([sanityFetch<HOME_QUERY_RESULT>(HOME_QUERY), getSiteData()]);
+const plan = settings?.monthlyPlanMessage || MONTHLY_PLAN_FALLBACK;
+const seo = resolveSeo({ path: '/services/', title: PDF_COPY.servicesHeading, description: `${plan} ${PDF_COPY.servicesLead}` }, settings);
+const lawn = await placeholder('lawn');
+const jsonLd = pageJsonLd(settings, [{ name: 'Services', path: '/services/' }]);
+---
+
+<BaseLayout seo={seo} jsonLd={jsonLd} businessName={settings?.businessName ?? undefined}>
+  <PageIntro
+    eyebrow={PDF_COPY.eyebrow}
+    heading={PDF_COPY.servicesHeading}
+    lead={PDF_COPY.servicesLead}
+    plan={plan}
+    primaryLabel={PDF_COPY.quoteLabel}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Services' }]}
+  />
+  <ServicesGrid services={services} id="services" fallbackSrc={lawn} />
+  <HowItWorks steps={home?.steps} eyebrow={home?.stepsEyebrow} heading={home?.stepsHeading} text={home?.stepsText} />
+  <CtaBlock heading={PDF_COPY.ctaHeading} text={PDF_COPY.ctaText} ctaLabel={PDF_COPY.quoteLabel} phone={settings?.phone} rating={settings?.rating} />
+</BaseLayout>

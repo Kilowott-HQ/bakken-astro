@@ -4,6 +4,7 @@ import Brand from './Brand.astro';
 import Icon from './Icon.astro';
 import Stars from './Stars.astro';
 import { compact, telHref } from '../lib/content';
+import { INDUSTRIES, industryHref } from '../lib/nav';
 import type { ServiceSummary, SiteSettings } from '../lib/types';
 
 interface Props {
@@ -33,7 +34,14 @@ const ratingUrl = rating?.reviewsUrl && rating.reviewsUrl.startsWith('https://')
 // The same Google wordmark as the Client Stories badge.
 const GOOGLE = [['G', '#4285F4'], ['o', '#EA4335'], ['o', '#FBBC05'], ['g', '#4285F4'], ['l', '#34A853'], ['e', '#EA4335']];
 
-const COMPANY = compact(settings?.companyLinks).filter((l) => l.label && l.href);
+// Footer columns follow the new menu (Homepage Sample PDF). Careers is left out until a Careers page exists.
+const COMPANY = [
+  { label: 'About', href: '/about/' },
+  { label: 'Testimonials', href: '/testimonials/' },
+  { label: 'Contact', href: '/contact-us/' },
+];
+const AREA_TOWNS = compact(settings?.serviceAreaTowns).filter(Boolean).slice(0, 6);
+const hours = settings?.hours?.replace(/\s*\n\s*/g, ', ').trim();
 
 const socialIcon = (label: string | null) => {
   const l = (label ?? '').toLowerCase();
@@ -53,6 +61,19 @@ const socialIcon = (label: string | null) => {
           <ul class="site-footer__badges" aria-label="Credentials">
             {badges.map((b) => (
               <li>{b}</li>
+            ))}
+          </ul>
+        )
+      }
+      {
+        social.length > 0 && (
+          <ul class="site-footer__social">
+            {social.map((s) => (
+              <li>
+                <a href={s.url} rel="noopener noreferrer" target="_blank" aria-label={s.label ?? 'Social profile'}>
+                  <Icon name={socialIcon(s.label)} size={28} />
+                </a>
+              </li>
             ))}
           </ul>
         )
@@ -95,22 +116,20 @@ const socialIcon = (label: string | null) => {
               </li>
             ))}
           </ul>
-      {
-        social.length > 0 && (
-          <ul class="site-footer__social">
-            {social.map((s) => (
-              <li>
-                <a href={s.url} rel="noopener noreferrer" target="_blank" aria-label={s.label ?? 'Social profile'}>
-                  <Icon name={socialIcon(s.label)} size={28} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        )
-      }
         </nav>
       )
     }
+
+    <nav class="site-footer__col" aria-labelledby="footer-industries">
+      <h2 id="footer-industries" class="site-footer__title">Industries</h2>
+      <ul>
+        {INDUSTRIES.map((i) => (
+          <li>
+            <a href={industryHref(i.slug)}>{i.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
 
     {
       COMPANY.length > 0 && (
@@ -120,6 +139,21 @@ const socialIcon = (label: string | null) => {
             {COMPANY.map((l) => (
               <li>
                 <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+
+    {
+      AREA_TOWNS.length > 0 && (
+        <nav class="site-footer__col" aria-labelledby="footer-areas">
+          <h2 id="footer-areas" class="site-footer__title">Service Areas</h2>
+          <ul>
+            {AREA_TOWNS.map((t) => (
+              <li>
+                <a href="/service-areas/">{t}</a>
               </li>
             ))}
           </ul>
@@ -155,6 +189,14 @@ const socialIcon = (label: string | null) => {
                 <Icon name="phone" />
                 <span>{settings.phone}</span>
               </a>
+            </li>
+          )
+        }
+        {
+          hours && (
+            <li class="site-footer__address">
+              <Icon name="clock" />
+              <span>Hours: {hours}</span>
             </li>
           )
         }
@@ -401,8 +443,8 @@ const socialIcon = (label: string | null) => {
     }
 
     .site-footer__grid {
-      grid-template-columns: minmax(0, 1.9fr) repeat(3, minmax(0, 1fr));
-      gap: var(--space-15);
+      grid-template-columns: minmax(0, 1.6fr) repeat(5, minmax(0, 1fr));
+      gap: var(--space-10);
       padding-block: var(--space-12) var(--space-16);
     }
 

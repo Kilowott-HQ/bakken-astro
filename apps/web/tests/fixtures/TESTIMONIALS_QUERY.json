@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "t1",
+    "quote": "The team at Bakken Landscape has maintained my property for over 2 years now and I am very happy with their work.",
+    "attribution": "Jordan Avery",
+    "locationOrType": "Landscape Design",
+    "rating": 4.8,
+    "verified": true,
+    "videoUrl": null,
+    "videoThumbnail": null
+  },
+  {
+    "_id": "t2",
+    "quote": "Very knowledgeable and patient with customer needs and queries. Nothing but quality work and reasonable pricing.",
+    "attribution": "Priya Natarajan",
+    "locationOrType": "Backyard Renovation",
+    "rating": 5,
+    "verified": true,
+    "videoUrl": null,
+    "videoThumbnail": null
+  },
+  {
+    "_id": "t3",
+    "quote": "We manage 12 properties — Bakken is the only crew we call. Reliable, thorough, always sharp.",
+    "attribution": "Sam Whitfield",
+    "locationOrType": "Commercial Property",
+    "rating": 4.5,
+    "verified": true,
+    "videoUrl": null,
+    "videoThumbnail": null
+  }
+]

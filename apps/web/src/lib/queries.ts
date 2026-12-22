@@ -1,7 +1,7 @@
 import { defineQuery } from 'groq';
 
 export const SETTINGS_QUERY = defineQuery(
-  `*[_type == "siteSettings"][0]{ businessName, phone, email, address, hours, rating{ value, count, label, reviewsUrl, verified }, trustBadges[]{ _key, label, icon{ asset->{ _id, url } } }, certificationLogos[]{ _key, alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, serviceAreaImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, serviceAreaTowns, ctaLabels{ quote, seeIncluded, seeBeforeAfter, seeFeatured, clientLabel }, socialLinks[]{ _key, label, url }, footerText, footerCredit, credentialBadges[]{ _key, label, icon{ asset->{ _id, url } } }, formLabels{ fullName, phone, email, service, servicePlaceholder, message }, reviewAvatars[]{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, quoteEyebrow, quoteHeading, quoteSubmitLabel, quoteNote, footerBadges, contactRegion, companyLinks[]{ _key, label, href }, formMessages{ success, error, noScript }, defaultSeo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, hubspotPortalId, hubspotFormGuid }`,
+  `*[_type == "siteSettings"][0]{ businessName, phone, email, address, hours, rating{ value, count, label, reviewsUrl, verified }, trustBadges[]{ _key, label, icon{ asset->{ _id, url } } }, certificationLogos[]{ _key, alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, serviceAreaImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, serviceAreaTowns, ctaLabels{ quote, seeIncluded, seeBeforeAfter, seeFeatured, clientLabel }, socialLinks[]{ _key, label, url }, footerText, monthlyPlanMessage, footerCredit, credentialBadges[]{ _key, label, icon{ asset->{ _id, url } } }, formLabels{ fullName, phone, email, service, servicePlaceholder, message }, reviewAvatars[]{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, quoteEyebrow, quoteHeading, quoteSubmitLabel, quoteNote, footerBadges, contactRegion, companyLinks[]{ _key, label, href }, formMessages{ success, error, noScript }, defaultSeo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, hubspotPortalId, hubspotFormGuid }`,
 );
 
 export const HOME_QUERY = defineQuery(
@@ -14,6 +14,10 @@ export const SERVICES_QUERY = defineQuery(
 
 export const SERVICE_BY_SLUG_QUERY = defineQuery(
   `*[_type == "service" && slug.current == $slug][0]{ _id, title, "slug": slug.current, order, eyebrow, shortDescription, hero{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, heroText, heroTrustPoints, heroNotes, includedEyebrow, includedHeading, includedText, includedItems[]{ _key, title, text, icon{ asset->{ _id, url } }, image{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, stepsEyebrow, stepsHeading, stepsText, steps[]{ _key, title, duration, text }, testimonialsEyebrow, testimonialsHeading, testimonials[defined(@->_id)]->{ _id, quote, attribution, locationOrType, rating, verified, videoUrl, videoThumbnail{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, faqEyebrow, faqHeading, faqBadges, faqs[]->{ _id, question, answer, tags }, exploreEyebrow, exploreHeading, exploreText, areaEyebrow, areaHeading, areaText, projectsEyebrow, projectsHeading, projectsText, relatedProjects[]->{ _id, title, "slug": slug.current, summary, category->{ title, "slug": slug.current }, location, duration, heroImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, ctaEyebrow, ctaHeading, ctaText, ctaNote, seo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } } }`,
+);
+
+export const TESTIMONIALS_QUERY = defineQuery(
+  `*[_type == "testimonial" && defined(quote)] | order(_createdAt desc){ _id, quote, attribution, locationOrType, rating, verified, videoUrl, videoThumbnail{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }`,
 );
 
 export const PROJECTS_QUERY = defineQuery(
@@ -46,6 +50,7 @@ export const QUERY_NAMES: Map<string, string> = new Map<string, string>([
   [HOME_QUERY, 'HOME_QUERY'],
   [SERVICES_QUERY, 'SERVICES_QUERY'],
   [SERVICE_BY_SLUG_QUERY, 'SERVICE_BY_SLUG_QUERY'],
+  [TESTIMONIALS_QUERY, 'TESTIMONIALS_QUERY'],
   [PROJECTS_QUERY, 'PROJECTS_QUERY'],
   [PROJECT_BY_SLUG_QUERY, 'PROJECT_BY_SLUG_QUERY'],
   [PROJECTS_PAGE_QUERY, 'PROJECTS_PAGE_QUERY'],

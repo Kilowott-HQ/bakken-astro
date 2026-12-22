@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ServiceArea from '../components/ServiceArea.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import { sanityFetch } from '../lib/sanity';
+import { HOME_QUERY } from '../lib/queries';
+import { getSiteData } from '../lib/site';
+import { resolveSeo } from '../lib/seo';
+import { pageJsonLd } from '../lib/page-ld';
+import { MONTHLY_PLAN_FALLBACK, PDF_COPY } from '../lib/nav';
+import type { HOME_QUERY_RESULT } from '../sanity.types';
+
+const [home, { settings }] = await Promise.all([sanityFetch<HOME_QUERY_RESULT>(HOME_QUERY), getSiteData()]);
+const lead = home?.serviceAreaText || PDF_COPY.areasLead;
+const plan = settings?.monthlyPlanMessage || MONTHLY_PLAN_FALLBACK;
+const seo = resolveSeo({ path: '/service-areas/', title: 'Service Areas', description: `${lead} ${plan}` }, settings);
+const jsonLd = pageJsonLd(settings, [{ name: 'Service Areas', path: '/service-areas/' }]);
+---
+
+<BaseLayout seo={seo} jsonLd={jsonLd} businessName={settings?.businessName ?? undefined}>
+  <PageIntro
+    eyebrow={PDF_COPY.eyebrow}
+    heading={PDF_COPY.areasHeading}
+    lead={lead}
+    plan={plan}
+    primaryLabel={PDF_COPY.quoteLabel}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Service Areas' }]}
+  />
+  <ServiceArea towns={settings?.serviceAreaTowns} image={settings?.serviceAreaImage} id="service-areas" />
+  <CtaBlock heading={PDF_COPY.ctaHeading} text={PDF_COPY.ctaText} ctaLabel={PDF_COPY.quoteLabel} phone={settings?.phone} rating={settings?.rating} />
+</BaseLayout>

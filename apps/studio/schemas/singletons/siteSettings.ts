@@ -79,6 +79,13 @@ export const siteSettings = defineType({
       ],
     }),
     defineField({ name: 'footerText', type: 'text', rows: 3 }),
+    defineField({
+      name: 'monthlyPlanMessage',
+      title: 'Monthly plan message',
+      type: 'text',
+      rows: 3,
+      description: 'Shown on the Services, Industries and Service Areas pages. e.g. Property maintenance on a monthly plan for residential, commercial and strata properties.',
+    }),
     defineField({ name: 'footerBadges', title: 'Footer badges', type: 'array', of: [defineArrayMember({ type: 'string' })] }),
     defineField({ name: 'contactRegion', title: 'Footer contact region line', type: 'string', description: 'Shown above the street address, e.g. Chilliwack, British Columbia' }),
     defineField({

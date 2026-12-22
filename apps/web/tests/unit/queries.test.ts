@@ -11,7 +11,7 @@ describe('queries', () => {
   });
   it('QUERY_NAMES size equals the number of exported queries', () => {
     expect(queries.QUERY_NAMES.size).toBe(exported.length);
-    expect(exported.length).toBe(10);
+    expect(exported.length).toBe(11);
   });
   it('drops unresolved (weak/unpublished) testimonial references', () => {
     const withTestimonials = exported.map(([, v]) => v as string).filter((q) => q.includes('testimonials[defined(@->_id)]->'));

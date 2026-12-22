@@ -1873,6 +1873,13 @@
         },
         "optional": true
       },
+      "monthlyPlanMessage": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
       "footerBadges": {
         "type": "objectAttribute",
         "value": {

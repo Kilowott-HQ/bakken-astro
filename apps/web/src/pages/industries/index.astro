@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Audiences from '../../components/home/Audiences.astro';
+import CtaBlock from '../../components/CtaBlock.astro';
+import { sanityFetch } from '../../lib/sanity';
+import { HOME_QUERY } from '../../lib/queries';
+import { getSiteData } from '../../lib/site';
+import { resolveSeo } from '../../lib/seo';
+import { pageJsonLd } from '../../lib/page-ld';
+import { INDUSTRIES, MONTHLY_PLAN_FALLBACK, PDF_COPY, industryHref } from '../../lib/nav';
+import type { HOME_QUERY_RESULT } from '../../sanity.types';
+
+const [home, { settings }] = await Promise.all([sanityFetch<HOME_QUERY_RESULT>(HOME_QUERY), getSiteData()]);
+const plan = settings?.monthlyPlanMessage || MONTHLY_PLAN_FALLBACK;
+const seo = resolveSeo({ path: '/industries/', title: 'Industries', description: `${plan} ${PDF_COPY.industriesLead}` }, settings);
+const audiences = home?.audiences ?? [];
+// One card per industry; CMS card copy wins, PDF wording is the fallback.
+const items = INDUSTRIES.map((i) => {
+  const a = audiences[i.audienceIndex];
+  return { _key: i.slug, eyebrow: a?.eyebrow ?? null, title: a?.title || i.label, text: a?.text || i.fallbackText, image: a?.image ?? null, href: industryHref(i.slug), linkLabel: `${i.title} →` };
+});
+const jsonLd = pageJsonLd(settings, [{ name: 'Industries', path: '/industries/' }]);
+---
+
+<BaseLayout seo={seo} jsonLd={jsonLd} businessName={settings?.businessName ?? undefined}>
+  <PageIntro
+    eyebrow={PDF_COPY.eyebrow}
+    heading={PDF_COPY.industriesHeading}
+    lead={PDF_COPY.industriesLead}
+    plan={plan}
+    primaryLabel={PDF_COPY.quoteLabel}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Industries' }]}
+  />
+  <Audiences items={items} id="industries" />
+  <CtaBlock heading={PDF_COPY.ctaHeading} text={PDF_COPY.ctaText} ctaLabel={PDF_COPY.quoteLabel} phone={settings?.phone} rating={settings?.rating} />
+</BaseLayout>

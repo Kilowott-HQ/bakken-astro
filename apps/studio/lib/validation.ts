@@ -3,6 +3,10 @@ import type { ValidationContext } from 'sanity';
 /** Root-level paths that a project/page slug must never take. */
 export const RESERVED_SLUGS: readonly string[] = [
   'services',
+  'industries',
+  'about',
+  'service-areas',
+  'testimonials',
   'projects',
   'contact-us',
   'privacy',

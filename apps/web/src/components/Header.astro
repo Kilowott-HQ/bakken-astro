@@ -3,6 +3,7 @@
 import Brand from './Brand.astro';
 import Icon from './Icon.astro';
 import { compact, telHref } from '../lib/content';
+import { buildNav } from '../lib/nav';
 import type { ServiceSummary } from '../lib/types';
 
 interface Props {
@@ -12,22 +13,14 @@ interface Props {
 }
 
 const { businessName, phone } = Astro.props;
-const SERVICES = compact(Astro.props.services)
-  .filter((s) => s.slug && s.title)
-  .map((s) => ({ label: s.title as string, href: `/services/${s.slug}/` }));
 const name = businessName || 'Bakken Landscape';
 
-const NAV_LINKS = [
-  { label: 'Services', href: '/#services' },
-  { label: 'Why Us', href: '/#why-us' },
-  { label: 'Projects', href: '/projects/' },
-  { label: 'Process', href: '/#process' },
-  { label: 'Contact', href: '/contact-us/' },
-];
+const NAV_LINKS = buildNav(compact(Astro.props.services));
 const QUOTE_HREF = '/contact-us/#quote';
 const current = Astro.url.pathname;
 const isCurrent = (href: string) => !href.includes('#') && current === href;
-const inServices = current.startsWith('/services/');
+// A parent item is current anywhere inside its section (e.g. /services/weekly-maintenance/).
+const inSection = (href: string) => !href.includes('#') && current.startsWith(href);
 ---
 
 <header class="site-header">
@@ -37,25 +30,25 @@ const inServices = current.startsWith('/services/');
     <nav class="site-nav" aria-label="Primary">
       <ul>
         {
-          NAV_LINKS.map((l) =>
-            l.label === 'Services' && SERVICES.length > 0 ? (
+          NAV_LINKS.map((l, n) =>
+            l.children && l.children.length > 1 ? (
               <li>
                 <nav-dropdown class="dd">
                   <button
                     type="button"
-                    class:list={['dd__toggle', { 'is-current': inServices }]}
+                    class:list={['dd__toggle', { 'is-current': inSection(l.href) }]}
                     aria-expanded="false"
-                    aria-controls="dd-services"
+                    aria-controls={`dd-${n}`}
                     data-dropdown-toggle
                   >
                     {l.label}
                     <Icon name="chevron-down" size={16} class="dd__chev" />
                   </button>
-                  <ul id="dd-services" class="dd__menu" data-dropdown-menu>
-                    {SERVICES.map((s) => (
+                  <ul id={`dd-${n}`} class="dd__menu" data-dropdown-menu>
+                    {l.children.map((c) => (
                       <li>
-                        <a href={s.href} aria-current={isCurrent(s.href) ? 'page' : undefined}>
-                          {s.label}
+                        <a href={c.href} aria-current={isCurrent(c.href) ? 'page' : undefined}>
+                          {c.label}
                         </a>
                       </li>
                     ))}
@@ -84,7 +77,7 @@ const inServices = current.startsWith('/services/');
         )
       }
       <a class="btn btn--primary header-quote" href={QUOTE_HREF}>
-        Get a Quote <span class="btn__arrow" aria-hidden="true">→</span>
+        Request a Quote <span class="btn__arrow" aria-hidden="true">→</span>
       </a>
     </div>
 
@@ -103,12 +96,12 @@ const inServices = current.startsWith('/services/');
                   <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
                     {l.label}
                   </a>
-                  {l.label === 'Services' && SERVICES.length > 0 && (
+                  {l.children && l.children.length > 1 && (
                     <ul class="mnav__sub">
-                      {SERVICES.map((s) => (
+                      {l.children.map((c) => (
                         <li>
-                          <a href={s.href} aria-current={isCurrent(s.href) ? 'page' : undefined}>
-                            {s.label}
+                          <a href={c.href} aria-current={isCurrent(c.href) ? 'page' : undefined}>
+                            {c.label}
                           </a>
                         </li>
                       ))}
@@ -129,7 +122,7 @@ const inServices = current.startsWith('/services/');
             )
           }
           <a class="btn btn--primary" href={QUOTE_HREF}>
-            Get a Quote <span class="btn__arrow" aria-hidden="true">→</span>
+            Request a Quote <span class="btn__arrow" aria-hidden="true">→</span>
           </a>
         </div>
       </div>
@@ -160,6 +153,7 @@ const inServices = current.startsWith('/services/');
 
 
   .site-header__brand {
+    flex: none;
     margin-inline-end: auto;
   }
 
@@ -169,7 +163,7 @@ const inServices = current.startsWith('/services/');
 
   .site-nav ul {
     display: flex;
-    gap: var(--space-9);
+    gap: var(--space-4);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -198,7 +192,7 @@ const inServices = current.startsWith('/services/');
     }
   }
 
-  /* ---- Services dropdown ---- */
+  /* ---- Dropdowns (Services, Industries) ---- */
   .dd {
     position: relative;
     display: block;
@@ -225,6 +219,7 @@ const inServices = current.startsWith('/services/');
   }
 
   .dd :global(.dd__chev) {
+    flex: none;
     transition: transform var(--dur-fast) var(--ease-out);
   }
 
@@ -293,7 +288,7 @@ const inServices = current.startsWith('/services/');
     }
   }
 
-  /* Mobile drawer: service links nested under "Services". */
+  /* Mobile drawer: child links nested under their parent item. */
   .mnav__sub {
     margin: 0 0 var(--space-2);
     padding: 0 0 0 var(--space-4);
@@ -424,7 +419,12 @@ const inServices = current.startsWith('/services/');
 
   @media (min-width: 1024px) and (max-width: 1279.98px) {
     .site-nav ul {
-      gap: var(--space-6);
+      gap: var(--space-3);
+    }
+
+    .site-nav a,
+    .dd__toggle {
+      font-size: var(--fs-ui);
     }
 
     .header-phone span {
@@ -438,6 +438,12 @@ const inServices = current.startsWith('/services/');
   }
 
   /* With the number shown, optically centre the icon on the digits (the text box sits ~1px low of the digit centre). */
+  @media (min-width: 1440px) {
+    .site-nav ul {
+      gap: var(--space-7);
+    }
+  }
+
   @media (min-width: 1280px) {
     .header-phone :global(svg) {
       transform: translateY(-1px);

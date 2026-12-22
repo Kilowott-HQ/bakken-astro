@@ -66,8 +66,8 @@ describe('reservedSlugValidator', () => {
   });
   it('excludes both draft and published ids of the own document', async () => {
     const { context, calls } = ctx(false, { _id: 'drafts.x', _type: 'page' });
-    await reservedSlugValidator({ current: 'about' }, context);
-    expect(calls[0][1]).toMatchObject({ slug: 'about', draft: 'drafts.x', published: 'x' });
+    await reservedSlugValidator({ current: 'weekly-lawn-care' }, context);
+    expect(calls[0][1]).toMatchObject({ slug: 'weekly-lawn-care', draft: 'drafts.x', published: 'x' });
   });
   it('returns true for an empty slug without querying', async () => {
     const { context, calls } = ctx(true, { _id: 'a', _type: 'project' });

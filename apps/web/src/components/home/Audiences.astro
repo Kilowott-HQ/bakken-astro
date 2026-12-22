@@ -11,6 +11,9 @@ interface Item {
   title: string | null;
   text: string | null;
   image?: ImageWithAlt | null;
+  /** Optional destination: renders a link under the card text (the industries page uses it). */
+  href?: string;
+  linkLabel?: string;
 }
 
 interface Props {
@@ -50,6 +53,7 @@ const headingId = `${id}-title`;
             {i.eyebrow && <p class="eyebrow">{i.eyebrow}</p>}
             <h3>{i.title}</h3>
             {i.text && <p>{i.text}</p>}
+            {i.href && <p class="aud__link"><a href={i.href}>{i.linkLabel ?? i.title}</a></p>}
             </div>
           </li>
         ))
@@ -119,5 +123,14 @@ const headingId = `${id}-title`;
     .aud__list {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+  }
+  .aud__link a {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    color: var(--green-800);
+    text-decoration: none;
+  }
+  .aud__link a:hover {
+    text-decoration: underline;
   }
 </style>
