@@ -72,7 +72,7 @@
     },
     {
       "_key": "st3",
-      "value": "24h",
+      "value": "1 business day",
       "label": "Average response time"
     }
   ],
@@ -126,7 +126,7 @@
             {
               "_type": "span",
               "_key": "szsu9",
-              "text": "Within 24 hours of our first visit of the area",
+              "text": "Within one business day",
               "marks": []
             }
           ]
@@ -242,7 +242,7 @@
   ],
   "ctaEyebrow": "Let’s talk",
   "ctaHeading": "Ready to transform your outdoor space?",
-  "ctaText": "Send a few details and we’ll follow up within 24 hours with next steps, a walkthrough, and an on-site estimate.",
+  "ctaText": "Send a few details and we’ll reply within one business day with next steps, a walkthrough, and an on-site estimate.",
   "ctaNote": "Packages starting as low as $300/month · Satisfaction guaranteed",
   "seo": null
 }

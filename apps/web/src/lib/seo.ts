@@ -56,6 +56,12 @@ function ogCrop(url: string | null | undefined): string | null {
   return `${url}${url.includes('?') ? '&' : '?'}w=1200&h=630&fit=crop&auto=format`;
 }
 
+/** A CMS description that is still seed text must never reach a page. */
+const isPlaceholder = (text: string | null | undefined) => !text || /placeholder/i.test(text);
+
+const FALLBACK_DESCRIPTION =
+  'Property maintenance for residential, commercial, and strata properties in Chilliwack and the Fraser Valley.';
+
 export function resolveSeo(
   input: {
     seo?: SeoInput | null;
@@ -85,8 +91,10 @@ export function resolveSeo(
   return {
     title,
     description:
-      seo?.metaDescription ||
-      (input.description ? fitDescription(input.description, input.title || name) : def?.metaDescription || ''),
+      (isPlaceholder(seo?.metaDescription) ? '' : (seo?.metaDescription as string)) ||
+      (input.description ? fitDescription(input.description, input.title || name) : '') ||
+      (isPlaceholder(def?.metaDescription) ? '' : (def?.metaDescription as string)) ||
+      FALLBACK_DESCRIPTION,
     canonical: seo?.canonicalOverride || `${site}${pathname}`,
     ogImage: seo?.ogImage?.asset?.url || def?.ogImage?.asset?.url || ogCrop(input.image),
     noindex: Boolean(seo?.noindex),

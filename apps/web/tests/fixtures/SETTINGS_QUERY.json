@@ -33,7 +33,7 @@
     },
     {
       "_key": "tb4",
-      "label": "Same-Day Estimates",
+      "label": "Reply within one business day",
       "icon": null
     },
     {
@@ -85,7 +85,7 @@
   "footerText": "Fully licensed and insured, with 20+ years of happy customers and satisfaction guaranteed.",
   "defaultSeo": {
     "metaTitle": "Bakken Landscape | Landscaping Services",
-    "metaDescription": "Placeholder description for the Bakken Landscape website.",
+    "metaDescription": "Bakken Landscape provides property maintenance on a monthly plan for residential, commercial and strata properties in Chilliwack and the Fraser Valley.",
     "canonicalOverride": null,
     "noindex": false,
     "ogImage": null

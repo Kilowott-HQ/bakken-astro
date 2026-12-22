@@ -138,7 +138,7 @@ if (!dryRun) {
   await set('projectsPage', 'faqBadges', ['Fully Licensed & Insured', 'Satisfaction Guaranteed', '20+ Years Experience', 'No Hidden Fees']);
   const homeFaqs = await client.fetch<Array<{ _ref: string }>>(`*[_id=="homePage"][0].faqs`);
   for (const sv of services) {
-    await set(sv._id, 'faqBadges', ['Licensed & Insured', 'Warranty-backed', '24h Response', 'No Hidden Fees']);
+    await set(sv._id, 'faqBadges', ['Licensed & Insured', 'Warranty-backed', 'Reply within one business day', 'No Hidden Fees']);
     const n = await client.fetch<number>(`count(*[_id==$id][0].faqs)`, { id: sv._id });
     if (homeFaqs && n < homeFaqs.length) await client.patch(sv._id).set({ faqs: homeFaqs.map((r) => ({ ...r, _key: r._ref })) }).commit();
   }
@@ -158,7 +158,7 @@ if (!dryRun) {
   await setIf('siteSettings', 'quoteEyebrow', '- No obligation');
   await setIf('siteSettings', 'quoteHeading', 'Get a quote');
   await setIf('siteSettings', 'quoteSubmitLabel', 'Request My Quote');
-  await setIf('siteSettings', 'quoteNote', 'We respond within 24 hours \u00b7 Booking Spring 2027');
+  await setIf('siteSettings', 'quoteNote', 'We reply within one business day \u00b7 Booking Spring 2027');
   await setIf('siteSettings', 'formLabels', { fullName: 'Full name', phone: 'Phone Number', email: 'Email', service: 'Service of interest', servicePlaceholder: 'Select Service', message: 'Tell us about your project' });
   await setIf('siteSettings', 'credentialBadges', ['Google Reviews', 'BBB A+ Accredited', 'State Licensed', 'Fully Insured', 'ICPI Certified', 'NALP Member', 'Belgard Authorized', 'Techo-Bloc Pro', 'EPA Compliant'].map((label, i) => ({ _key: `cb${i}`, _type: 'badge', label })));
   await setIf('homePage', 'contactQuote', 'Best landscaping decision we ever made.');

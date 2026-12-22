@@ -14,6 +14,12 @@ const settings: any = {
 };
 
 describe('resolveSeo', () => {
+  it('never outputs a placeholder description', () => {
+    const seed = { ...settings, defaultSeo: { ...settings.defaultSeo, metaDescription: 'Placeholder description for the site.' } };
+    const d = resolveSeo({ path: '/x/', seo: { metaDescription: 'Placeholder text' } }, seed).description;
+    expect(d).not.toMatch(/placeholder/i);
+    expect(d.length).toBeGreaterThan(40);
+  });
   it('falls back to default title when missing', () => {
     expect(resolveSeo({ path: '/' }, settings).title).toBe('Bakken Landscape | Landscaping');
   });
@@ -49,7 +55,7 @@ describe('resolveSeo', () => {
   it('works when defaultSeo is missing', () => {
     const r = resolveSeo({ path: '/' }, { businessName: 'Acme' } as any);
     expect(r.title).toBe('Acme');
-    expect(r.description).toBe('');
+    expect(r.description).toMatch(/Chilliwack and the Fraser Valley/);
     expect(r.ogImage).toBeNull();
     expect(resolveSeo({ path: '/' }, {} as any).title).toBe('Bakken Landscape');
   });

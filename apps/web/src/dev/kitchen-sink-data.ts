@@ -98,7 +98,7 @@ export const faqBadges: Badge[] = ['Fully Licensed & Insured', 'Satisfaction Gua
 );
 
 export const faqs: FaqItem[] = [
-  { _id: 'f1', question: 'How fast can I get an estimate?', tags: null, answer: [block('a1', 'Within 24 hours of our first visit to the area.')] },
+  { _id: 'f1', question: 'How fast can I get an estimate?', tags: null, answer: [block('a1', 'Within one business day.')] },
   {
     _id: 'f2',
     question: 'Are you licensed and insured?',

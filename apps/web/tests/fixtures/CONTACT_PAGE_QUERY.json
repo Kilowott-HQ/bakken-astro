@@ -1,7 +1,7 @@
 {
   "heroEyebrow": "Let’s talk",
   "heroHeading": "Get a fixed weekly price for your grounds.",
-  "heroText": "Send a few details and we’ll follow up within 24 hours with next steps, a walkthrough, and an on-site estimate.",
+  "heroText": "Send a few details and we’ll reply within one business day with next steps, a walkthrough, and an on-site estimate.",
   "area": "Serving the Fraser Valley area",
   "pullQuote": "Best landscaping decision we ever made.",
   "notes": [
@@ -10,7 +10,7 @@
     "No obligation"
   ],
   "formHeading": "Get a quote",
-  "formNote": "We respond within 24 hours · Booking Summer 2026",
+  "formNote": "We reply within one business day · Booking Summer 2026",
   "stepsEyebrow": "How it works",
   "stepsHeading": "Follow these three easy steps at your own pace.",
   "stepsText": "Here’s exactly what to expect after you reach out.",
@@ -56,7 +56,7 @@
             {
               "_type": "span",
               "_key": "szsu9",
-              "text": "Within 24 hours of our first visit of the area",
+              "text": "Within one business day",
               "marks": []
             }
           ]

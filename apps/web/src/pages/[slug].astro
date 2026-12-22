@@ -45,8 +45,14 @@ const project = isProject ? await sanityFetch<PROJECT_BY_SLUG_QUERY_RESULT>(PROJ
 const page = isProject ? null : await sanityFetch<PAGE_BY_SLUG_QUERY_RESULT>(PAGE_BY_SLUG_QUERY, { slug });
 if (!project && !page) throw new Error(`Document not found for /${slug}/`);
 
+// Plain-language fallbacks for the legal pages, used when the page has no meta description of its own.
+const PAGE_DESCRIPTIONS: Record<string, string> = {
+  privacy: 'How Bakken Landscape collects, uses and protects the information you share when you contact us or request a quote.',
+  terms: 'The terms that apply when you use the Bakken Landscape website or request a property maintenance quote.',
+};
+
 const seo = resolveSeo(
-  { path: `/${slug}/`, title: (project?.title ?? page?.title) ?? undefined, seo: project?.seo ?? page?.seo, description: project?.summary || project?.heroText, image: project?.heroImage?.asset?.url },
+  { path: `/${slug}/`, title: (project?.title ?? page?.title) ?? undefined, seo: project?.seo ?? page?.seo, description: project?.summary || project?.heroText || PAGE_DESCRIPTIONS[slug], image: project?.heroImage?.asset?.url },
   settings,
 );
 
