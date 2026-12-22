@@ -50,9 +50,9 @@ export const homeSteps: Step[] = [
 
 export const projectPhases: Step[] = [
   { _key: 'p1', title: 'Consultation & Site Walk', duration: 'Week 1', text: 'Measured the lot, tested drainage, and discussed family space use.' },
-  { _key: 'p2', title: 'Design & Planning', duration: 'Week 2', text: 'Designed patio and planting, sourced cedar, pavers, and secured fence permit.' },
-  { _key: 'p3', title: 'Build & Installation', duration: 'Weeks 3-5', text: 'Grading, base work, fence build, paver install, planting in that order, weather permitting.' },
-  { _key: 'p4', title: 'Walkthrough & Handoff', duration: 'Week 6', text: 'Final walkthrough done, lighting timers set, first maintenance visit booked.' },
+  { _key: 'p2', title: 'Plan & Schedule', duration: 'Week 2', text: 'Agreed the visit schedule and the services included in the plan.' },
+  { _key: 'p3', title: 'Scheduled Visits', duration: 'Weeks 3-5', text: 'Mowing, edging and trimming on the same day each week, weather permitting.' },
+  { _key: 'p4', title: 'Walkthrough & Handoff', duration: 'Week 6', text: 'Walkthrough done and the regular visit schedule confirmed.' },
 ];
 
 export const testimonials: Testimonial[] = [
@@ -70,7 +70,7 @@ export const testimonials: Testimonial[] = [
     _id: 't2',
     quote: 'Patient with every question and careful with the details. Quality work at a fair price.',
     attribution: 'Priya Natarajan',
-    locationOrType: 'Backyard Renovation',
+    locationOrType: 'Homeowner',
     rating: 5,
     verified: true,
     videoUrl: 'https://example.com/video/2',
@@ -110,9 +110,9 @@ export const faqs: FaqItem[] = [
     tags: null,
     answer: [block('a2', 'Yes. Certificates are available on request — ', { href: '/contact-us/', text: 'ask our office' })],
   },
-  { _id: 'f3', question: 'Do you offer warranties?', tags: null, answer: [block('a3', 'Installations carry a workmanship warranty; details come with your quote.')] },
+  { _id: 'f3', question: 'How often will you visit my property?', tags: null, answer: [block('a3', 'On a set schedule agreed during the site walk, with the same crew on the same day.')] },
   { _id: 'f4', question: 'Do you handle both residential and commercial?', tags: null, answer: [block('a4', 'Both — from single homes to multi-site commercial grounds.')] },
-  { _id: 'f5', question: "What's the typical project timeline?", tags: null, answer: [block('a5', 'Most projects run two to six weeks depending on scope and weather.')] },
+  { _id: 'f5', question: "What's included in a maintenance plan?", tags: null, answer: [block('a5', 'The services you choose, such as lawn care, bed maintenance and seasonal cleanups.')] },
 ];
 
 const project = (
@@ -139,7 +139,7 @@ export const projects: Array<{ project: ProjectSummary; summary: string }> = [
     summary: 'Weekly mowing, seasonal colour rotations, and bed care keeping a 140-unit strata looking sharp.',
   },
   {
-    project: project('pr2', 'Valley Commercial Grounds', 'valley-commercial-grounds', 'Facility Mgmt', 'Sampleton', 'Year-round'),
+    project: project('pr2', 'Valley Commercial Grounds', 'valley-commercial-grounds', 'Maintenance', 'Sampleton', 'Year-round'),
     summary: 'Complete grounds upkeep for commercial property, including landscaping and access routes.',
   },
   {
