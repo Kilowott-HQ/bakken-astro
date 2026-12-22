@@ -16,6 +16,7 @@ import { HOME_QUERY } from '../lib/queries';
 import { getSiteData } from '../lib/site';
 import { resolveSeo } from '../lib/seo';
 import { compact } from '../lib/content';
+import { INDUSTRIES, industryHref } from '../lib/nav';
 import { faqLd, localBusinessLd, reviewsLd } from '../lib/jsonld';
 import { toPlainText } from '@portabletext/toolkit';
 import type { PortableTextBlock } from '@portabletext/types';
@@ -40,6 +41,11 @@ const jsonLd = [
 ].filter((x): x is NonNullable<typeof x> => Boolean(x));
 
 const project = home?.ourWorkProject;
+// Each card links to its industry page (cards are in the order residential, commercial, strata).
+const audienceCards = compact(home?.audiences).map((a, n) => {
+  const ind = INDUSTRIES[n];
+  return ind ? { ...a, href: industryHref(ind.slug), linkLabel: `${ind.title} →` } : a;
+});
 const faqBadges = compact(home?.faqBadges).map((label, i) => ({ _key: `fb${i}`, label, icon: null }));
 ---
 
@@ -69,7 +75,7 @@ const faqBadges = compact(home?.faqBadges).map((label, i) => ({ _key: `fb${i}`, 
     text={home?.servicesText}
     fallbackSrc={heroFallback}
   />
-  <Audiences text={home?.audiencesText} items={home?.audiences} eyebrow={home?.audiencesEyebrow} heading={home?.audienceHeading} />
+  <Audiences text={home?.audiencesText} items={audienceCards} eyebrow={home?.audiencesEyebrow} heading={home?.audienceHeading} />
   <HowItWorks steps={home?.steps} eyebrow={home?.stepsEyebrow ?? null} heading={home?.stepsHeading} text={home?.stepsText} />
   <WhyBakken eyebrow={home?.about?.eyebrow} heading={home?.about?.heading} text={home?.about?.text} image={home?.about?.image}
     reasons={home?.about?.reasons}

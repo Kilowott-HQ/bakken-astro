@@ -77,6 +77,7 @@ const headingId = `${id}-title`;
 
   /* Figma: no card box — a rounded, softly shadowed photo with the copy directly beneath. */
   .aud__card {
+    position: relative;
     display: grid;
     align-content: start;
     gap: var(--space-5);
@@ -123,6 +124,21 @@ const headingId = `${id}-title`;
     .aud__list {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+  }
+  /* Stretched link: the whole card is the click target, while only the text is announced as the link. */
+  .aud__link a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-xl);
+  }
+  .aud__card:has(.aud__link a:focus-visible) {
+    outline: 2px solid var(--green-800);
+    outline-offset: 6px;
+    border-radius: var(--radius-xl);
+  }
+  .aud__link a:focus-visible {
+    outline: none;
   }
   .aud__link a {
     font-family: var(--font-ui);
