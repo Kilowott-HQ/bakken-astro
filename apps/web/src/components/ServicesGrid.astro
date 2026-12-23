@@ -173,7 +173,7 @@ const headingId = `${id}-title`;
     }
 
     .service-card {
-      flex: 0 0 calc((100% - var(--space-4)) / 2);
+      flex: 0 0 calc((100% - var(--card-gap)) / 2);
     }
 
     .service-card__media {
@@ -183,7 +183,7 @@ const headingId = `${id}-title`;
 
   @media (min-width: 1024px) {
     .service-card {
-      flex-basis: calc((100% - 3 * var(--space-4)) / 4);
+      flex-basis: calc((100% - 3 * var(--card-gap)) / 4);
     }
 
     /* Desktop hover/focus, copied from the reference card: the resting shade fades out and a darker scrim fades in,
