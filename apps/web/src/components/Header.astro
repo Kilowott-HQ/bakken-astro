@@ -237,7 +237,6 @@ const inSection = (href: string) => !href.includes('#') && current.startsWith(hr
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     background: var(--white);
-    box-shadow: var(--shadow-md);
     opacity: 0;
     visibility: hidden;
     transform: translateY(4px);
@@ -354,7 +353,7 @@ const inSection = (href: string) => !href.includes('#') && current.startsWith(hr
     overflow-y: auto;
     padding: var(--space-2) var(--gutter) var(--space-6);
     background: var(--white);
-    box-shadow: var(--shadow-lg);
+    border-block-end: 1px solid var(--line);
   }
 
   .mnav__panel[hidden] {

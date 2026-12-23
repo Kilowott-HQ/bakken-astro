@@ -1,5 +1,5 @@
 ---
-/** Figma: Homepage › hero (961:21325). Full-bleed photo, left-aligned copy, two CTAs and three trust points. */
+/** Home variant: minimal two-column hero (copy left, image right). "label" variant (Projects): full-bleed photo hero. */
 import Img from '../Img.astro';
 import Icon from '../Icon.astro';
 import Stars from '../Stars.astro';
@@ -52,414 +52,173 @@ const PILLS = pillsAfter ? ALL_POINTS.slice(pillsAfter, pillsAfter + 3) : [];
 const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
 ---
 
-<section id="hero" class:list={['hero', eyebrowStyle === 'label' ? 'hero--work' : 'hero--home']} aria-labelledby="hero-title">
-  <div class="hero__media" aria-hidden="true">
-    <Img image={image} alt="" priority sizes="100vw" width={1440} height={904} fallbackSrc={fallbackSrc} />
-  </div>
-  <div class="container hero__inner">
-    <div class="hero__copy">
-      {eyebrow && <p class:list={[eyebrowStyle === "label" ? "eyebrow hero__label" : "hero__eyebrow"]}>{eyebrow}</p>}
-      <h1 id="hero-title">{headline}</h1>
-      {sub && <p class="hero__sub">{sub}</p>}
-    </div>
-    <div class="hero__actions">
-      {
-        primaryCtaLabel && (
-          <a class="btn btn--light" href={primaryCtaHref || '/contact-us/#quote'}>
-            {primaryCtaLabel} <Icon name="arrow-right" size={16} />
-          </a>
-        )
-      }
-      {
-        secondaryCtaLabel && callHref && (
-          <a class="btn btn--outline-light hero__call" href={callHref}>
-            {callHref.startsWith("tel:") && (
-              <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
-                <path d="M13.3 10.9c-.9 0-1.8-.15-2.6-.43a.7.7 0 0 0-.72.17l-1.1 1.1a9.4 9.4 0 0 1-4.1-4.1l1.1-1.1a.7.7 0 0 0 .17-.72A8.2 8.2 0 0 1 5.6 3.2a.7.7 0 0 0-.7-.7H2.7a.7.7 0 0 0-.7.7C2 9.2 6.8 14 12.8 14a.7.7 0 0 0 .7-.7v-2.2a.7.7 0 0 0-.2-.2Z" />
-              </svg>
-            )}
-            {secondaryCtaLabel}
-          </a>
-        )
-      }
-    </div>
-    {POINTS.length > 0 && <ul class="hero__points" role="list">
-      {
-        POINTS.map((p, i) => (
-          <li>
-            {i === 0 && showStars && rating && <Stars value={rating.value ?? 0} showValue={false} />}
-            {(i === 1 || i === 2) && (
-              <svg class="hero__check" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M13.33 4 6 11.33 2.67 8" />
-              </svg>
-            )}
-            <span>{p}</span>
-          </li>
-        ))
-      }
-    </ul>}
-    {
-      PILLS.length > 0 && (
-        <ul class="hero__pills" role="list">
-          {PILLS.map((p, i) => (
-            <li>
-              <Icon name={PILL_ICONS[i] ?? 'check'} size={16} />
-              <span>{p}</span>
-            </li>
-          ))}
-        </ul>
-      )
-    }
-  </div>
-</section>
+{
+  eyebrowStyle === 'label' ? (
+    <section id="hero" class="hero hero--work" aria-labelledby="hero-title">
+      <div class="hero__media" aria-hidden="true">
+        <Img image={image} alt="" priority sizes="100vw" width={1440} height={904} fallbackSrc={fallbackSrc} />
+      </div>
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          {eyebrow && <p class:list={[eyebrowStyle === "label" ? "eyebrow hero__label" : "hero__eyebrow"]}>{eyebrow}</p>}
+          <h1 id="hero-title">{headline}</h1>
+          {sub && <p class="hero__sub">{sub}</p>}
+        </div>
+        <div class="hero__actions">
+          {
+            primaryCtaLabel && (
+              <a class="btn btn--light" href={primaryCtaHref || '/contact-us/#quote'}>
+                {primaryCtaLabel} <Icon name="arrow-right" size={16} />
+              </a>
+            )
+          }
+          {
+            secondaryCtaLabel && callHref && (
+              <a class="btn btn--outline-light hero__call" href={callHref}>
+                {callHref.startsWith("tel:") && (
+                  <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
+                    <path d="M13.3 10.9c-.9 0-1.8-.15-2.6-.43a.7.7 0 0 0-.72.17l-1.1 1.1a9.4 9.4 0 0 1-4.1-4.1l1.1-1.1a.7.7 0 0 0 .17-.72A8.2 8.2 0 0 1 5.6 3.2a.7.7 0 0 0-.7-.7H2.7a.7.7 0 0 0-.7.7C2 9.2 6.8 14 12.8 14a.7.7 0 0 0 .7-.7v-2.2a.7.7 0 0 0-.2-.2Z" />
+                  </svg>
+                )}
+                {secondaryCtaLabel}
+              </a>
+            )
+          }
+        </div>
+        {POINTS.length > 0 && <ul class="hero__points" role="list">
+          {
+            POINTS.map((p, i) => (
+              <li>
+                {i === 0 && showStars && rating && <Stars value={rating.value ?? 0} showValue={false} />}
+                {(i === 1 || i === 2) && (
+                  <svg class="hero__check" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M13.33 4 6 11.33 2.67 8" />
+                  </svg>
+                )}
+                <span>{p}</span>
+              </li>
+            ))
+          }
+        </ul>}
+        {
+          PILLS.length > 0 && (
+            <ul class="hero__pills" role="list">
+              {PILLS.map((p, i) => (
+                <li>
+                  <Icon name={PILL_ICONS[i] ?? 'check'} size={16} />
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </section>
+  ) : (
+    <section id="hero" class="hero hero--home" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+          <h1 id="hero-title">{headline}</h1>
+          {sub && <p class="hero__sub">{sub}</p>}
+          <div class="hero__actions">
+            {
+              primaryCtaLabel && (
+                <a class="btn btn--primary" href={primaryCtaHref || '/contact-us/#quote'}>
+                  {primaryCtaLabel} <Icon name="arrow-right" size={16} />
+                </a>
+              )
+            }
+            {
+              secondaryCtaLabel && callHref && (
+                <a class="btn btn--outline" href={callHref}>
+                  {callHref.startsWith('tel:') && <Icon name="phone" />}
+                  {secondaryCtaLabel}
+                </a>
+              )
+            }
+          </div>
+        </div>
+        <div class="hero__media media">
+          <Img image={image} priority sizes="(min-width: 1024px) 560px, 92vw" width={1120} height={1000} fallbackSrc={fallbackSrc} />
+        </div>
+      </div>
+    </section>
+  )
+}
 
 <style>
-  /* ===== Home hero (reference .hero values) ===== */
-  /* Hero: values copied from the reference (.hero, .hero-copy, .hero-badge, .hero-ctas, .hero-trust). */
+  /* ===== Home hero: minimal, white, two columns (text left, rounded image right). No overlay, no shadows. ===== */
   .hero--home {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    min-height: 904px;
-    padding: 106.5px 78px 80px;
-    background: #111;
-    color: var(--on-dark);
+    background: var(--white);
+    color: var(--ink);
+    padding-block: var(--space-10) var(--space-12);
   }
 
- @media (min-width: 1440px) {
-    .hero--home {
-      padding-inline: calc(50% - 642px);
-    }
+  .hero--home .hero__grid {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
   }
 
- @media (max-width: 1180px) {
-    .hero--home {
-      min-height: 820px;
-      padding: 90px 60px 70px;
-    }
+  .hero--home .hero__copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
   }
 
- @media (max-width: 1024px) {
-    .hero--home {
-      min-height: 720px;
-      padding: 72px 40px 60px;
-    }
+  .hero--home h1 {
+    margin: 0;
+    font-size: clamp(2.125rem, 1.4rem + 3vw, 4rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-wrap: balance;
   }
 
- @media (max-width: 768px) {
-    .hero--home {
-      min-height: 0;
-      padding: 56px 20px 48px;
-    }
+  .hero--home .hero__sub {
+    max-width: 34rem;
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: var(--fs-lead);
+    line-height: var(--lh-body);
+    color: var(--ink-2);
   }
 
- @media (max-width: 390px) {
-    .hero--home {
-      padding: 48px 16px 40px;
-    }
+  .hero--home .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-4);
   }
 
   .hero--home .hero__media {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
   }
 
   .hero--home .hero__media :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center center;
   }
 
- @media (max-width: 768px) {
-    .hero--home .hero__media :global(img) {
-      object-position: 62% center;
-    }
-  }
-
-  /* Reference overlays: a 40% black diagonal scrim, plus a large blurred dark ellipse behind the copy. */
-  .hero::before,
-  .hero--home::after {
-    content: '';
-    position: absolute;
-    z-index: 1;
-    pointer-events: none;
-  }
-
-  .hero--home::before {
-    inset: 0;
-    background: linear-gradient(127.21deg, rgb(0 0 0) 143px, rgb(0 0 0 / 0%) 1119px);
-    opacity: 0.4;
-  }
-
-  .hero--home::after {
-    top: 0.5px;
-    left: -249px;
-    width: 1122px;
-    height: 600px;
-    border-radius: 50%;
-    background: #111;
-    filter: blur(200px);
-    opacity: 0.5;
-  }
-
- @media (min-width: 1440px) {
-    .hero--home::after {
-      left: calc(50% - 969px);
-    }
-  }
-
- @media (max-width: 1024px) {
-    .hero--home::before {
-      opacity: 0.5;
-    }
-  }
-
- @media (max-width: 768px) {
-    .hero--home::before {
-      background: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 35%));
-      opacity: 1;
-    }
-  }
-
-  .hero--home .hero__inner {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .hero--home .hero__copy {
-    width: 720px;
-    max-width: 100%;
-  }
-
-  /* The shared eyebrow style sits 8px above its heading (Projects hero label). */
-  .hero--home .hero__label {
-    margin: 0;
-  }
-
-  .hero--home .hero__label + h1 {
-    margin-block-start: var(--space-2);
-  }
-
-  /* Home badge: 36px glass pill, 12px Google Sans Flex medium. */
-  .hero--home .hero__eyebrow {
-    display: inline-flex;
-    align-items: center;
-    height: 36px;
-    margin: 0 0 12px;
-    padding: 0 20px;
-    border: 0.5px solid rgb(255 255 255 / 20%);
-    border-radius: 50px;
-    background: rgb(0 0 0 / 9%);
-    -webkit-backdrop-filter: blur(2px);
-    backdrop-filter: blur(2px);
-    font-family: var(--font-heading);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 16px;
-    letter-spacing: 0;
-    color: #fff;
-  }
-
-  .hero--home h1 {
-    max-width: 11.5em; /* breaks after "properties," like the reference, at every size */
-    margin: 0 0 12px;
-    font-size: 64px;
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: -1.4px;
-    color: #fff;
-    overflow-wrap: anywhere;
-    text-wrap: balance;
-  }
-
- @media (max-width: 1180px) {
-    .hero--home h1 {
-      font-size: 56px;
-    }
-  }
-
- @media (max-width: 1024px) {
-    .hero--home h1 {
-      font-size: 44px;
-    }
-  }
-
- @media (max-width: 768px) {
-    .hero--home h1 {
-      font-size: 34px;
-      letter-spacing: -1px;
-    }
-  }
-
- @media (max-width: 390px) {
-    .hero--home h1 {
-      font-size: clamp(26px, 8.3vw, 30px);
-      letter-spacing: -0.8px;
-    }
-  }
-
-  .hero--home .hero__sub {
-    max-width: 596px;
-    margin: 0 0 48px;
-    font-family: var(--font-ui);
-    font-size: 16px;
-    line-height: 1.5;
-    color: #fff;
-    overflow-wrap: anywhere;
-  }
-
- @media (max-width: 768px) {
-    .hero--home .hero__sub {
-      margin-bottom: 32px;
-    }
-  }
-
- @media (max-width: 390px) {
-    .hero--home .hero__sub {
-      margin-bottom: 28px;
-      font-size: 15px;
-    }
-  }
-
-  .hero--home .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    width: 720px;
-    max-width: 100%;
-    margin-bottom: 32px;
-  }
-
-  .hero--home .hero__actions :global(.btn) {
-    height: 44px;
-    padding: 0 24px;
-    font-size: 14px;
-    line-height: 24px;
-  }
-
-  .hero--home .hero__actions :global(.btn--light) {
-    gap: 7px;
-    border: 0;
-    border-radius: 46px;
-    box-shadow: 0 20px 60px rgb(2 28 9 / 25%);
-    font-weight: 500;
-  }
-
-  /* Call Now: the reference's glass ghost button (5% white fill, 30% white border, blur 4px, 14px regular text). */
-  .hero--home .hero__actions .hero__call {
-    gap: 10px;
-    border: 1px solid rgb(255 255 255 / 30%);
-    border-radius: 46px;
-    background: rgb(255 255 255 / 5%);
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
-    font-weight: 400;
-    line-height: 20px;
-    color: rgb(255 255 255 / 90%);
-  }
-
-  /* The reference button has no hover fill change. */
-  .hero--home .hero__actions .hero__call:hover {
-    background: rgb(255 255 255 / 5%);
-  }
-
-  .hero--home .hero__points {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 23px;
-    width: 720px;
-    max-width: 100%;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-family: var(--font-heading);
-    font-size: 14px;
-    line-height: 20px;
-    --star: #ffd230;
-  }
-
-  .hero--home .hero__points li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .hero--home .hero__points li:has(:global(.stars)) {
-    gap: 5px;
-  }
-
-  .hero--home .hero__points :global(.stars__glyphs) {
-    font-family: var(--font-ui);
-    font-size: 14px;
-    line-height: 20px;
-    letter-spacing: 0;
-    white-space: nowrap;
-  }
-
-  .hero--home .hero__check {
-    flex: 0 0 auto;
-    width: 16px;
-    height: 16px;
-  }
-
- @media (max-width: 768px) {
-    .hero--home .hero__actions {
-      align-items: stretch;
-      margin-bottom: 0;
-      order: 2;
+  @media (min-width: 1024px) {
+    .hero--home {
+      padding-block: var(--space-16);
     }
 
-    .hero--home .hero__points {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 28px;
-      order: 1;
+    .hero--home .hero__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-16);
     }
-  }
 
- @media (max-width: 390px) {
-    .hero--home .hero__actions :global(.btn) {
-      padding: 0 18px;
+    .hero--home .hero__media {
+      aspect-ratio: 5 / 4;
     }
-  }
-
-  .hero--home .hero__pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    order: 3;
-    margin: var(--space-10) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .hero--home .hero__pills li {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-2) var(--space-4);
-    border: 1px solid var(--on-dark-faint);
-    border-radius: var(--radius-pill);
-    background: var(--on-dark-line);
-    font-family: var(--font-ui);
-    font-size: var(--fs-trust);
-    font-weight: 600;
-  }
-
-  .hero--home .hero__label {
-    color: var(--mint);
   }
 
   /* ===== Projects hero ("label" variant): previous styles, unchanged ===== */
