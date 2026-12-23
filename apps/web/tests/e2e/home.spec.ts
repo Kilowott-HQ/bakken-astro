@@ -27,16 +27,16 @@ test.describe('homepage', () => {
     for (const s of services.slice(0, 4)) expect(expected).toContain(`/services/${s.slug}/`);
   });
 
-  test('JSON-LD includes LandscapingBusiness, FAQPage and reviews', async ({ page }) => {
+  test('JSON-LD includes LandscapingBusiness and reviews, and no FAQPage', async ({ page }) => {
     const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
     const types = blocks.map((b) => JSON.parse(b)['@type']);
     expect(types).toContain('LandscapingBusiness');
-    expect(types).toContain('FAQPage');
+    expect(types).not.toContain('FAQPage');
   });
 
   test('renders the sections in Figma order with their anchors', async ({ page }) => {
     const ids = await page.locator('main > section[id]').evaluateAll((els) => els.map((e) => e.id));
-    const order = ['services', 'audiences', 'process', 'why-us', 'our-work', 'reviews', 'service-area', 'faq', 'contact'];
+    const order = ['services', 'audiences', 'process', 'why-us', 'our-work', 'reviews', 'service-area', 'contact'];
     expect(ids.filter((i) => order.includes(i))).toEqual(order);
   });
 
