@@ -23,6 +23,36 @@ export const homePage = defineType({
         defineField({ name: 'trustPoints', title: 'Trust points under the buttons', type: 'array', of: [defineArrayMember({ type: 'string' })] }),
       ],
     }),
+    defineField({
+      name: 'trustStrip',
+      title: 'Trust strip (under the hero)',
+      description: 'Leave empty to show the built-in items: Fully insured, Trained, uniformed crews, Chilliwack to Abbotsford.',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'trustItem',
+          fields: [
+            defineField({ name: 'label', type: 'string', validation: (Rule) => Rule.required() }),
+            defineField({
+              name: 'icon',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Shield', value: 'shield' },
+                  { title: 'Person', value: 'user' },
+                  { title: 'Map pin', value: 'pin' },
+                  { title: 'Calendar', value: 'calendar' },
+                ],
+                layout: 'dropdown',
+              },
+              initialValue: 'shield',
+            }),
+          ],
+          preview: { select: { title: 'label', subtitle: 'icon' } },
+        }),
+      ],
+    }),
     defineField({ name: 'servicesEyebrow', title: 'Services eyebrow', type: 'string' }),
     defineField({ name: 'servicesHeading', type: 'string' }),
     defineField({ name: 'servicesText', type: 'text', rows: 3 }),

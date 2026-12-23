@@ -3,11 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ServicesGrid from '../components/ServicesGrid.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import Testimonials from '../components/Testimonials.astro';
-import BadgeStrip from '../components/BadgeStrip.astro';
 import ServiceArea from '../components/ServiceArea.astro';
 import Faq from '../components/Faq.astro';
 import Hero from '../components/home/Hero.astro';
 import Audiences from '../components/home/Audiences.astro';
+import TrustStrip from '../components/home/TrustStrip.astro';
 import MaintenanceServices from '../components/home/MaintenanceServices.astro';
 import WhyBakken from '../components/home/WhyBakken.astro';
 import OnSite from '../components/home/OnSite.astro';
@@ -66,6 +66,7 @@ const faqBadges = compact(home?.faqBadges).map((label, i) => ({ _key: `fb${i}`, 
       />
     )
   }
+  <TrustStrip items={home?.trustStrip} />
   <ServicesGrid
     services={home?.services}
     eyebrow={home?.servicesEyebrow ?? null}
@@ -96,7 +97,6 @@ const faqBadges = compact(home?.faqBadges).map((label, i) => ({ _key: `fb${i}`, 
     eyebrow={home?.testimonialsEyebrow ?? null}
     heading={home?.testimonialsHeading}
   />
-  <BadgeStrip items={settings?.credentialBadges?.length ? settings.credentialBadges : home?.badgeStrip} />
   <ServiceArea towns={settings?.serviceAreaTowns} eyebrow={home?.serviceAreaEyebrow ?? null} image={settings?.serviceAreaImage} heading={home?.serviceAreaHeading} text={home?.serviceAreaText} />
   <Faq faqs={home?.faqs} eyebrow={home?.faqEyebrow ?? null} heading={home?.faqHeading ?? null} phone={settings?.phone} badges={faqBadges} />
   <Contact quote={home?.contactQuote}

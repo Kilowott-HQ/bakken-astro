@@ -1,0 +1,76 @@
+---
+/** Minimal trust strip under the hero: thin top/bottom lines, one even row of icon + bold label. */
+import Icon from '../Icon.astro';
+import { resolveTrustStrip } from '../../lib/truststrip';
+
+interface Props {
+  items?: Parameters<typeof resolveTrustStrip>[0];
+}
+
+const items = resolveTrustStrip(Astro.props.items);
+---
+
+<section class="ts" aria-label="Why customers trust us">
+  <div class="container">
+    <ul class="ts__row" role="list">
+      {
+        items.map((i) => (
+          <li class="ts__item">
+            <Icon name={i.icon} size={24} />
+            <strong>{i.label}</strong>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .ts {
+    background: var(--white);
+  }
+
+  /* Lines span the container width only. */
+  .ts__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-4);
+    margin: 0;
+    padding: var(--space-5) 0;
+    border-block: 1px solid var(--line);
+    list-style: none;
+  }
+
+  .ts__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    line-height: var(--lh-ui);
+    color: var(--ink);
+  }
+
+  .ts__item :global(svg) {
+    flex: none;
+    color: var(--green-800);
+  }
+
+  .ts__item strong {
+    font-weight: 700;
+  }
+
+  @media (min-width: 768px) {
+    .ts__row {
+      display: flex;
+      justify-content: space-between;
+      padding: var(--space-6) var(--space-4);
+    }
+
+    .ts__item {
+      flex: 1 1 0;
+      font-size: var(--fs-body);
+    }
+  }
+</style>

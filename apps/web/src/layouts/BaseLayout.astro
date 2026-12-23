@@ -4,7 +4,6 @@ import '../styles/base.css';
 import '../styles/ui.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import TrustBar from '../components/TrustBar.astro';
 import StickyQuoteCta from '../components/StickyQuoteCta.astro';
 import { getSiteData } from '../lib/site';
 import type { ResolvedSeo } from '../lib/seo';
@@ -76,7 +75,6 @@ const businessName = Astro.props.businessName || settings?.businessName || 'Bakk
     >
     <!-- End Google Tag Manager (noscript) -->
     <a class="skip-link" href="#main">Skip to main content</a>
-    <TrustBar items={settings?.trustBadges} rating={settings?.rating} />
     <Header businessName={businessName} phone={settings?.phone} services={services} />
     <main id="main" tabindex="-1">
       <slot />
