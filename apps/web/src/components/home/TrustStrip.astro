@@ -37,14 +37,14 @@ const items = resolveTrustStrip(Astro.props.items);
     gap: var(--space-5) var(--space-4);
     margin: 0;
     padding: var(--space-5) 0;
-    border-block: 1px solid var(--line);
+    border-block: 1px solid var(--line-soft);
     list-style: none;
   }
 
   .ts__item {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: var(--space-3);
     font-family: var(--font-ui);
     font-size: var(--fs-ui);
@@ -62,15 +62,16 @@ const items = resolveTrustStrip(Astro.props.items);
   }
 
   @media (min-width: 768px) {
+    /* Items spread edge to edge: first at the left, last at the right, icon then label inside each. */
     .ts__row {
       display: flex;
       justify-content: space-between;
+      gap: var(--space-6);
       padding: var(--space-6) var(--space-4);
     }
 
     .ts__item {
-      flex: 1 1 0;
-      font-size: var(--fs-body);
+      font-size: var(--fs-ui);
     }
   }
 </style>
