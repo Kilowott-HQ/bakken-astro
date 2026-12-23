@@ -141,8 +141,8 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
             }
           </div>
         </div>
-        <div class="hero__media media">
-          <Img image={heroImage} priority sizes="(min-width: 1024px) 50vw, 92vw" width={2000} height={1255} fallbackSrc={fallbackSrc} />
+        <div class="hero__media">
+          <Img image={heroImage} priority sizes="(min-width: 1024px) 50vw, 92vw" width={2000} height={1000} fallbackSrc={fallbackSrc} />
         </div>
       </div>
     </section>
@@ -195,18 +195,15 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
     margin-block-start: var(--space-4);
   }
 
-  /* The image keeps its natural ratio (2000 x 1255): no fixed height, no cover crop. */
+  /* Cut-out hero image: just the picture on the white page. No box, border, radius or crop; natural ratio. */
   .hero--home .hero__media {
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-xl);
+    align-self: center;
   }
 
   .hero--home .hero__media :global(img) {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 2000 / 1255;
     object-fit: contain;
   }
 
