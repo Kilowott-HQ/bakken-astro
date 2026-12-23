@@ -1,6 +1,6 @@
 /**
- * Homepage trust strip under the hero. CMS items (homePage.trustStrip) win; an empty array uses the built-in three.
- * Items without a label are dropped, so no placeholder text can ever render.
+ * Homepage trust strip under the hero. CMS items (homePage.trustStrip) win; an empty array uses the built-in four.
+ * Items without a label are dropped.
  */
 import { compact } from './content';
 import type { IconName } from '../components/Icon.astro';
@@ -20,6 +20,8 @@ export const TRUST_FALLBACK: ReadonlyArray<{ label: string; icon: TrustIcon }> =
   { label: 'Fully insured', icon: 'shield' },
   { label: 'Trained, uniformed crews', icon: 'user' },
   { label: 'Chilliwack to Abbotsford', icon: 'pin' },
+  // Client sample wording. The number is still to come: replace it by adding items in Sanity (Home page > Trust strip).
+  { label: '[YEARS] years in business', icon: 'calendar' },
 ];
 
 interface CmsItem {
