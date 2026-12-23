@@ -173,14 +173,19 @@ const headingId = `${id}-title`;
     }
   }
 
-  /* ===== Compact (homepage): a tight band exactly as tall as its content. ===== */
+  /* ===== Compact (homepage): full-width green band, content inside the shared page container. ===== */
   :global(section.how-sec--compact) {
     min-height: 0;
-    padding-block: var(--band-space) !important; /* beats the adjacent-section padding rules in base.css */
+    padding-block: 40px !important; /* beats the adjacent-section padding rules in base.css */
+  }
+
+  @media (min-width: 768px) {
+    :global(section.how-sec--compact) {
+      padding-block: 56px !important;
+    }
   }
 
   .how--compact {
-    max-width: none;
     gap: var(--head-gap);
   }
 
@@ -189,12 +194,16 @@ const headingId = `${id}-title`;
     margin: 0;
   }
 
+  /* One column per step on tablet and phone; three equal columns above 900px. */
   .how--compact .how__steps {
-    gap: var(--card-gap);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+    align-items: stretch;
   }
 
-  /* Thin line above each step; the number sits under it. */
+  /* Thin line above each step, inside its own column; the number sits under it. */
   .how--compact .how__step {
+    min-width: 0;
     padding-block-start: var(--space-4);
     border-block-start: 1px solid var(--on-dark-line);
   }
@@ -203,22 +212,31 @@ const headingId = `${id}-title`;
     margin-block-end: var(--space-2);
   }
 
-  .how--compact .how__text {
-    max-width: none;
+  .how--compact .how__title {
+    font-size: var(--fs-card-title);
+    overflow-wrap: break-word;
   }
 
-  @media (min-width: 640px) {
+  .how--compact .how__text {
+    max-width: min(38ch, 100%);
+    font-size: var(--fs-body);
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+
+  @media (min-width: 901px) {
     .how--compact .how__steps {
       grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-      column-gap: var(--card-gap);
+      column-gap: var(--space-8);
       row-gap: 0;
     }
 
+    /* Shared rows keep the number, title and text level across the three columns. */
     .how--compact .how__step {
       grid-row: span 4;
       grid-template-rows: subgrid;
       row-gap: var(--space-2);
     }
   }
-
 </style>
