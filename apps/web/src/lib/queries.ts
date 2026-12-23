@@ -16,6 +16,10 @@ export const SERVICE_BY_SLUG_QUERY = defineQuery(
   `*[_type == "service" && slug.current == $slug][0]{ _id, title, "slug": slug.current, order, eyebrow, shortDescription, hero{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, heroText, heroTrustPoints, heroNotes, includedEyebrow, includedHeading, includedText, includedItems[]{ _key, title, text, icon{ asset->{ _id, url } }, image{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, stepsEyebrow, stepsHeading, stepsText, steps[]{ _key, title, duration, text }, testimonialsEyebrow, testimonialsHeading, testimonials[defined(@->_id)]->{ _id, quote, attribution, locationOrType, rating, verified, videoUrl, videoThumbnail{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, faqEyebrow, faqHeading, faqBadges, faqs[]->{ _id, question, answer, tags }, exploreEyebrow, exploreHeading, exploreText, areaEyebrow, areaHeading, areaText, projectsEyebrow, projectsHeading, projectsText, relatedProjects[]->{ _id, title, "slug": slug.current, summary, category->{ title, "slug": slug.current }, location, duration, heroImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, ctaEyebrow, ctaHeading, ctaText, ctaNote, seo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } } }`,
 );
 
+export const INDUSTRY_PAGE_BY_SLUG_QUERY = defineQuery(
+  `*[_type == "industryPage" && industry == $slug][0]{ _id, industry, eyebrow, heading, lead, servicesHeading, servicesText, services[]{ _key, title, text, href }, expectHeading, expect, fitHeading, fit }`
+);
+
 export const TESTIMONIALS_QUERY = defineQuery(
   `*[_type == "testimonial" && defined(quote)] | order(_createdAt desc){ _id, quote, attribution, locationOrType, rating, verified, videoUrl, videoThumbnail{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }`,
 );
@@ -50,6 +54,7 @@ export const QUERY_NAMES: Map<string, string> = new Map<string, string>([
   [HOME_QUERY, 'HOME_QUERY'],
   [SERVICES_QUERY, 'SERVICES_QUERY'],
   [SERVICE_BY_SLUG_QUERY, 'SERVICE_BY_SLUG_QUERY'],
+  [INDUSTRY_PAGE_BY_SLUG_QUERY, 'INDUSTRY_PAGE_BY_SLUG_QUERY'],
   [TESTIMONIALS_QUERY, 'TESTIMONIALS_QUERY'],
   [PROJECTS_QUERY, 'PROJECTS_QUERY'],
   [PROJECT_BY_SLUG_QUERY, 'PROJECT_BY_SLUG_QUERY'],

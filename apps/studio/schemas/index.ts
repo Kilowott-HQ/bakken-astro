@@ -6,6 +6,7 @@ import { seo } from './objects/seo';
 import { stat } from './objects/stat';
 import { step } from './objects/step';
 import { faq } from './documents/faq';
+import { industryPage } from './documents/industryPage';
 import { page } from './documents/page';
 import { project } from './documents/project';
 import { projectCategory } from './documents/projectCategory';
@@ -28,6 +29,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   projectCategory,
   testimonial,
   faq,
+  industryPage,
   page,
   siteSettings,
   homePage,

@@ -6,14 +6,15 @@ import HowItWorks from '../../components/HowItWorks.astro';
 import ServiceArea from '../../components/ServiceArea.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
 import { sanityFetch } from '../../lib/sanity';
-import { HOME_QUERY } from '../../lib/queries';
+import { HOME_QUERY, INDUSTRY_PAGE_BY_SLUG_QUERY } from '../../lib/queries';
 import { getSiteData } from '../../lib/site';
 import { resolveSeo } from '../../lib/seo';
 import { compact } from '../../lib/content';
 import { INDUSTRY_CONTENT } from '../../lib/industry-content';
+import { resolveIndustryPage } from '../../lib/industry-page';
 import { pageJsonLd } from '../../lib/page-ld';
 import { INDUSTRIES, MONTHLY_PLAN_FALLBACK, PDF_COPY, industryHref } from '../../lib/nav';
-import type { HOME_QUERY_RESULT } from '../../sanity.types';
+import type { HOME_QUERY_RESULT, INDUSTRY_PAGE_BY_SLUG_QUERY_RESULT } from '../../sanity.types';
 
 export function getStaticPaths() {
   return INDUSTRIES.map((i) => ({ params: { slug: i.slug }, props: { slug: i.slug } }));
@@ -21,41 +22,52 @@ export function getStaticPaths() {
 
 const { slug } = Astro.props;
 const industry = INDUSTRIES.find((i) => i.slug === slug)!;
-const [home, { settings, services }] = await Promise.all([sanityFetch<HOME_QUERY_RESULT>(HOME_QUERY), getSiteData()]);
+const [home, { settings, services }, cms] = await Promise.all([
+  sanityFetch<HOME_QUERY_RESULT>(HOME_QUERY),
+  getSiteData(),
+  sanityFetch<INDUSTRY_PAGE_BY_SLUG_QUERY_RESULT>(INDUSTRY_PAGE_BY_SLUG_QUERY, { slug }),
+]);
 const audience = home?.audiences?.[industry.audienceIndex];
-const content = INDUSTRY_CONTENT[slug];
-const lead = content?.lead || audience?.text || industry.fallbackText;
 const plan = settings?.monthlyPlanMessage || MONTHLY_PLAN_FALLBACK;
-const seo = resolveSeo({ path: industryHref(slug), title: industry.title, description: `${lead} ${plan}` }, settings);
 // Text only: industries without their own copy list the services (title, description, link) as plain cards.
 const serviceCards = compact(services)
   .filter((s) => s.slug && s.title)
   .map((s) => ({ title: s.title as string, text: s.shortDescription ?? '', href: `/services/${s.slug}/` }));
+// Sanity (industryPage) wins field by field; empty fields use the copy in lib/industry-content.ts.
+const page = resolveIndustryPage(cms, INDUSTRY_CONTENT[slug], {
+  eyebrow: audience?.eyebrow || industry.label,
+  heading: industry.title,
+  lead: audience?.text || industry.fallbackText,
+  servicesHeading: PDF_COPY.servicesHeading,
+  servicesText: PDF_COPY.servicesLead,
+  serviceCards,
+});
+const seo = resolveSeo({ path: industryHref(slug), title: page.heading, description: `${page.lead} ${plan}` }, settings);
 const jsonLd = pageJsonLd(settings, [
   { name: 'Industries', path: '/industries/' },
-  { name: industry.title, path: industryHref(slug) },
+  { name: page.heading, path: industryHref(slug) },
 ]);
 ---
 
 <BaseLayout seo={seo} jsonLd={jsonLd} businessName={settings?.businessName ?? undefined}>
   <PageIntro
-    eyebrow={audience?.eyebrow || industry.label}
-    heading={industry.title}
-    lead={lead}
+    eyebrow={page.eyebrow}
+    heading={page.heading}
+    lead={page.lead}
     plan={plan}
     primaryLabel={PDF_COPY.quoteLabel}
     secondaryLabel="All services"
     secondaryHref="/services/"
-    crumbs={[{ label: 'Home', href: '/' }, { label: 'Industries', href: '/industries/' }, { label: industry.title }]}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Industries', href: '/industries/' }, { label: page.heading }]}
   />
   <IndustryBody
-    cardsHeading={content?.cardsHeading ?? PDF_COPY.servicesHeading}
-    cardsLead={content ? content.cardsLead : PDF_COPY.servicesLead}
-    cards={content?.cards ?? serviceCards}
-    expectHeading={content?.expectHeading}
-    expect={content?.expect}
-    fitHeading={content?.fitHeading}
-    fit={content?.fit}
+    cardsHeading={page.servicesHeading}
+    cardsLead={page.servicesText}
+    cards={page.cards}
+    expectHeading={page.expectHeading}
+    expect={page.expect}
+    fitHeading={page.fitHeading}
+    fit={page.fit}
   />
   <HowItWorks steps={home?.steps} eyebrow={home?.stepsEyebrow} heading={home?.stepsHeading} text={home?.stepsText} />
   <ServiceArea towns={settings?.serviceAreaTowns} heading={PDF_COPY.areasHeading} text={home?.serviceAreaText || PDF_COPY.areasLead} />

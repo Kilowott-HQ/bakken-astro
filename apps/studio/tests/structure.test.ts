@@ -6,3 +6,10 @@ describe('structure', () => {
     expect(SINGLETONS.map((s) => s.id)).toEqual(['siteSettings', 'homePage', 'projectsPage', 'contactPage']);
   });
 });
+
+describe('industry pages', () => {
+  it('lists Residential, Commercial and Strata in the desk group', async () => {
+    const { INDUSTRY_PAGES } = await import('../structure');
+    expect(INDUSTRY_PAGES.map((i) => i.value)).toEqual(['residential', 'commercial', 'strata']);
+  });
+});

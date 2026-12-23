@@ -27,8 +27,10 @@ const { cardsHeading, cardsLead, cards = [], expectHeading, expect = [], fitHead
         cards.map((c) => (
           <li class="ib__card">
             <h3>{c.title}</h3>
-            <p>{c.text}</p>
-            <a href={c.href}>Learn more <span aria-hidden="true">→</span><span class="visually-hidden"> about {c.title}</span></a>
+            {c.text && <p>{c.text}</p>}
+            {c.href && (
+              <a href={c.href}>Learn more <span aria-hidden="true">→</span><span class="visually-hidden"> about {c.title}</span></a>
+            )}
           </li>
         ))
       }

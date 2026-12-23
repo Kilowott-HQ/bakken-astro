@@ -9,6 +9,12 @@ export const SINGLETONS = [
 
 export const SINGLETON_TYPES: string[] = SINGLETONS.map((s) => s.id);
 
+export const INDUSTRY_PAGES = [
+  { value: 'residential', title: 'Residential' },
+  { value: 'commercial', title: 'Commercial' },
+  { value: 'strata', title: 'Strata' },
+] as const;
+
 const LISTS = [
   { type: 'service', title: 'Services' },
   { type: 'project', title: 'Projects' },
@@ -30,4 +36,26 @@ export const structure: StructureResolver = (S) =>
       ),
       S.divider(),
       ...LISTS.map((l) => S.documentTypeListItem(l.type).title(l.title)),
+      S.listItem()
+        .title('Industry pages')
+        .id('industryPages')
+        .child(
+          S.list()
+            .title('Industry pages')
+            .items(
+              INDUSTRY_PAGES.map((i) =>
+                S.listItem()
+                  .title(i.title)
+                  .id(`industryPage-${i.value}`)
+                  .child(
+                    S.documentList()
+                      .title(i.title)
+                      .apiVersion('2025-02-19')
+                      .filter('_type == "industryPage" && industry == $industry')
+                      .params({ industry: i.value })
+                      .initialValueTemplates([S.initialValueTemplateItem(`industryPage-${i.value}`)]),
+                  ),
+              ),
+            ),
+        ),
     ]);
