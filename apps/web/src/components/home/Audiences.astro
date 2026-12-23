@@ -1,7 +1,6 @@
 ---
-/** Figma: Homepage › property types (961:21374). Three cards: residential, commercial, strata. */
+/** "Who we serve": three plain bordered cards (eyebrow, title, text, link). Photos are intentionally not rendered. */
 import Section from '../Section.astro';
-import Img from '../Img.astro';
 import { compact } from '../../lib/content';
 import type { ImageWithAlt } from '../../lib/types';
 
@@ -10,8 +9,9 @@ interface Item {
   eyebrow?: string | null;
   title: string | null;
   text: string | null;
+  /** Kept in the data shape (CMS field) but not rendered. */
   image?: ImageWithAlt | null;
-  /** Optional destination: renders a link under the card text (the industries page uses it). */
+  /** Optional destination: renders a link at the bottom of the card. */
   href?: string;
   linkLabel?: string;
 }
@@ -33,7 +33,7 @@ const headingId = `${id}-title`;
   <div class="container">
     {
       heading && (
-        <header class="section-head section-head--center aud__head">
+        <header class="section-head aud__head">
           {eyebrow && <p class="eyebrow">{eyebrow}</p>}
           <h2 id={headingId} class="section-title">{heading}</h2>
           {text && <p class="section-lead">{text}</p>}
@@ -44,17 +44,10 @@ const headingId = `${id}-title`;
       {
         items.map((i) => (
           <li class="aud__card">
-            {i.image?.asset && (
-              <div class="aud__photo media">
-                <Img image={i.image} sizes="(min-width: 1280px) 400px, (min-width: 768px) 30vw, 92vw" width={800} height={600} />
-              </div>
-            )}
-            <div class="aud__body">
             {i.eyebrow && <p class="eyebrow">{i.eyebrow}</p>}
             <h3>{i.title}</h3>
-            {i.text && <p>{i.text}</p>}
+            {i.text && <p class="aud__text">{i.text}</p>}
             {i.href && <p class="aud__link"><a href={i.href}>{i.linkLabel ?? i.title}</a></p>}
-            </div>
           </li>
         ))
       }
@@ -69,84 +62,82 @@ const headingId = `${id}-title`;
 
   .aud__list {
     display: grid;
-    gap: var(--space-10) var(--space-8);
+    gap: var(--space-6);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  /* Figma: no card box — a rounded, softly shadowed photo with the copy directly beneath. */
+  /* Plain card: white box, thin border, small radius, no shadow. Grid items stretch, so cards are equal height. */
   .aud__card {
     position: relative;
-    display: grid;
-    align-content: start;
-    gap: var(--space-5);
-  }
-
-  .aud__photo {
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-md);
-  }
-
-  .aud__photo :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .aud__body {
-    display: grid;
-    align-content: start;
+    display: flex;
+    flex-direction: column;
     gap: var(--space-2);
+    padding: var(--space-6);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--white);
   }
 
   .aud__card h3 {
+    margin: 0;
     font-size: var(--fs-h3);
-    font-weight: 500;
+    font-weight: 700;
+    line-height: 1.2;
     color: var(--ink);
   }
 
-  .aud__card p:not(.eyebrow) {
+  .aud__text {
+    margin: 0;
     font-family: var(--font-ui);
     font-size: var(--fs-body);
     line-height: var(--lh-body);
     color: var(--ink-2);
   }
 
-  /* The card label keeps its grey colour; size, weight, tracking and font come from the shared .eyebrow style. */
-  .aud__card .eyebrow {
-    color: var(--ink-2);
+  /* Link sits at the bottom of every card. */
+  .aud__link {
+    margin: auto 0 0;
+    padding-block-start: var(--space-4);
+  }
+
+  .aud__link a {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    color: var(--green-800);
+    text-decoration: none;
+  }
+
+  .aud__link a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Stretched link: the whole card is the click target, while only the text is announced as the link. */
+  .aud__link a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-md);
+  }
+
+  .aud__card:has(a:hover) {
+    border-color: var(--green-700);
+  }
+
+  .aud__card:has(a:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  .aud__link a:focus-visible {
+    outline: none;
   }
 
   @media (min-width: 768px) {
     .aud__list {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-  }
-  /* Stretched link: the whole card is the click target, while only the text is announced as the link. */
-  .aud__link a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: var(--radius-xl);
-  }
-  .aud__card:has(.aud__link a:focus-visible) {
-    outline: 2px solid var(--green-800);
-    outline-offset: 6px;
-    border-radius: var(--radius-xl);
-  }
-  .aud__link a:focus-visible {
-    outline: none;
-  }
-  .aud__link a {
-    font-family: var(--font-ui);
-    font-weight: 600;
-    color: var(--green-800);
-    text-decoration: none;
-  }
-  .aud__link a:hover {
-    text-decoration: underline;
   }
 </style>
