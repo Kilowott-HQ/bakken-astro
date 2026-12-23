@@ -48,6 +48,43 @@ export const homePage = defineType({
         }),
       ],
     }),
+    defineField({ name: 'maintenanceEyebrow', title: 'Maintenance services eyebrow', type: 'string' }),
+    defineField({ name: 'maintenanceHeading', title: 'Maintenance services heading', type: 'string', description: 'Leave empty to use "Maintenance services".' }),
+    defineField({ name: 'maintenanceText', title: 'Maintenance services intro', type: 'text', rows: 2 }),
+    defineField({
+      name: 'maintenanceServices',
+      title: 'Maintenance services cards',
+      description: 'Leave empty to show the built-in six cards.',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'maintenanceService',
+          fields: [
+            defineField({ name: 'title', type: 'string', validation: (Rule) => Rule.required() }),
+            defineField({ name: 'text', type: 'text', rows: 2 }),
+            defineField({
+              name: 'icon',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Lawn / grass', value: 'lawn' },
+                  { title: 'Sprout', value: 'sprout' },
+                  { title: 'Refresh / cycle', value: 'refresh' },
+                  { title: 'Pruning shears', value: 'shears' },
+                  { title: 'Leaf / asterisk', value: 'asterisk' },
+                  { title: 'Snowflake', value: 'snowflake' },
+                ],
+                layout: 'dropdown',
+              },
+              initialValue: 'asterisk',
+            }),
+            defineField({ name: 'href', title: 'Link (optional)', type: 'string', description: 'e.g. /services/weekly-maintenance/' }),
+          ],
+          preview: { select: { title: 'title', subtitle: 'text' } },
+        }),
+      ],
+    }),
     defineField({ name: 'stepsEyebrow', title: 'How it works eyebrow', type: 'string' }),
     defineField({ name: 'stepsHeading', title: 'How it works heading', type: 'string' }),
     defineField({ name: 'stepsText', title: 'How it works intro', type: 'text', rows: 2 }),

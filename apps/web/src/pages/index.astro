@@ -9,6 +9,7 @@ import ServiceArea from '../components/ServiceArea.astro';
 import Faq from '../components/Faq.astro';
 import Hero from '../components/home/Hero.astro';
 import Audiences from '../components/home/Audiences.astro';
+import MaintenanceServices from '../components/home/MaintenanceServices.astro';
 import WhyBakken from '../components/home/WhyBakken.astro';
 import Contact from '../components/home/Contact.astro';
 import { sanityFetch } from '../lib/sanity';
@@ -22,7 +23,7 @@ import { toPlainText } from '@portabletext/toolkit';
 import type { PortableTextBlock } from '@portabletext/types';
 import type { HOME_QUERY_RESULT } from '../sanity.types';
 
-const [home, { settings }] = await Promise.all([sanityFetch<HOME_QUERY_RESULT>(HOME_QUERY), getSiteData()]);
+const [home, { settings, services: allServices }] = await Promise.all([sanityFetch<HOME_QUERY_RESULT>(HOME_QUERY), getSiteData()]);
 const seo = resolveSeo({ path: '/', seo: home?.seo, description: home?.hero?.sub, image: home?.hero?.image?.asset?.url }, settings);
 
 // Dev placeholders are used ONLY in fixture builds (USE_FIXTURES=1); real builds render nothing for a missing image.
@@ -76,6 +77,13 @@ const faqBadges = compact(home?.faqBadges).map((label, i) => ({ _key: `fb${i}`, 
     fallbackSrc={heroFallback}
   />
   <Audiences text={home?.audiencesText} items={audienceCards} eyebrow={home?.audiencesEyebrow} heading={home?.audienceHeading} />
+  <MaintenanceServices
+    eyebrow={home?.maintenanceEyebrow}
+    heading={home?.maintenanceHeading}
+    text={home?.maintenanceText}
+    items={home?.maintenanceServices}
+    services={allServices}
+  />
   <HowItWorks steps={home?.steps} eyebrow={home?.stepsEyebrow ?? null} heading={home?.stepsHeading} text={home?.stepsText} />
   <WhyBakken eyebrow={home?.about?.eyebrow} heading={home?.about?.heading} text={home?.about?.text} image={home?.about?.image}
     reasons={home?.about?.reasons}
