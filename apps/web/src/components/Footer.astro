@@ -134,6 +134,12 @@ const hours = settings?.hours?.replace(/\s*\n\s*/g, ', ').trim();
     }
   }
 
+  /* The logo file has transparent padding (about 27% of its height) on the left; pull it back so the mark lines up
+     with the text below it and the column edge. */
+  .site-footer__brand :global(.brand) {
+    margin-inline-start: calc(var(--space-12) * -0.27);
+  }
+
   .site-footer__contact {
     display: grid;
     gap: var(--space-2);
@@ -227,7 +233,20 @@ const hours = settings?.hours?.replace(/\s*\n\s*/g, ', ').trim();
     color: var(--muted);
   }
 
+  @media (min-width: 768px) {
+    .site-footer__brand :global(.brand) {
+      margin-inline-start: calc(var(--space-16) * -0.27);
+    }
+  }
+
   @media (min-width: 1024px) {
+    /* Same line pitch as the link columns (28px rows + 8px gap), so all four columns share one rhythm. */
+    .site-footer__contact p {
+      display: flex;
+      align-items: center;
+      min-height: var(--space-7);
+    }
+
     .footer__legal {
       flex-direction: row;
       align-items: center;
