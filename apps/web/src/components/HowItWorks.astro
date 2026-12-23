@@ -16,23 +16,27 @@ interface Props {
   tone?: Tone;
   /** Restore the section's top padding when it follows another section of the same tone (which collapses it). */
   padTop?: boolean;
+  /** Homepage layout: tight band, heading above three equal columns (max 1100px). Other pages keep the split layout. */
+  compact?: boolean;
 }
 
-const { id = 'process', eyebrow, heading, text, tone = 'dark', padTop = false } = Astro.props;
+const { id = 'process', eyebrow, heading, text, tone = 'dark', padTop = false, compact: tight = false } = Astro.props;
 const steps = compact(Astro.props.steps).filter((s) => s.title);
-const split = steps.length <= 3;
+const split = steps.length <= 3 && !tight;
 const headingId = `${id}-title`;
 ---
 
-<Section when={steps} id={id} tone={tone} labelledby={heading ? headingId : undefined}>
-  <div class:list={['container how', split ? 'how--split' : 'how--stacked', { 'how--pad': padTop }]}>
+<Section when={steps} id={id} tone={tone} labelledby={heading ? headingId : undefined} class={tight ? 'how-sec--compact' : undefined}>
+  <div class:list={['container how', tight ? 'how--compact' : split ? 'how--split' : 'how--stacked', { 'how--pad': padTop && !tight }]}>
     {
-      heading && (
+      (heading || text) && (
         <header class="section-head how__head">
           {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-          <h2 id={headingId} class="section-title">
-            {heading}
-          </h2>
+          {heading && (
+            <h2 id={headingId} class="section-title">
+              {heading}
+            </h2>
+          )}
           {text && <p class="section-lead">{text}</p>}
         </header>
       )
@@ -166,6 +170,60 @@ const headingId = `${id}-title`;
 
     .how--stacked .how__head {
       max-width: 32rem;
+    }
+  }
+
+  /* ===== Compact (homepage): a tight band exactly as tall as its content. ===== */
+  :global(section.how-sec--compact) {
+    min-height: 0;
+    padding-block: 36px !important; /* beats the adjacent-section padding rules in base.css */
+  }
+
+  .how--compact {
+    max-width: min(1100px, 100%);
+    gap: 30px;
+  }
+
+  .how--compact .how__head {
+    max-width: none;
+    margin: 0;
+  }
+
+  .how--compact .how__steps {
+    gap: var(--space-6);
+  }
+
+  /* Thin line above each step; the number sits under it. */
+  .how--compact .how__step {
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--on-dark-line);
+  }
+
+  .how--compact .how__step::before {
+    margin-block-end: var(--space-2);
+  }
+
+  .how--compact .how__text {
+    max-width: none;
+  }
+
+  @media (min-width: 640px) {
+    .how--compact .how__steps {
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      column-gap: 32px;
+      row-gap: 0;
+    }
+
+    .how--compact .how__step {
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: var(--space-2);
+    }
+  }
+
+  @media (min-width: 768px) {
+    :global(section.how-sec--compact) {
+      padding-block: 52px !important;
     }
   }
 </style>

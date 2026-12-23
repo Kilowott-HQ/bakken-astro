@@ -76,7 +76,7 @@ const faqBadges = compact(home?.faqBadges).map((label, i) => ({ _key: `fb${i}`, 
     items={home?.maintenanceServices}
     services={allServices}
   />
-  <HowItWorks steps={home?.steps} eyebrow={home?.stepsEyebrow ?? null} heading={home?.stepsHeading} text={home?.stepsText} />
+  <HowItWorks compact steps={home?.steps} eyebrow={home?.stepsEyebrow ?? null} heading={home?.stepsHeading} text={home?.stepsText} />
   <WhyBakken eyebrow={home?.about?.eyebrow} heading={home?.about?.heading} text={home?.about?.text} image={home?.about?.image}
     reasons={home?.about?.reasons}
     ctaLabel={home?.about?.ctaLabel}
