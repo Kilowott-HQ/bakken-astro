@@ -1133,7 +1133,7 @@
     "title": "Service Work",
     "slug": "service-work",
     "order": 4,
-    "eyebrow": "Repairs & Installs",
+    "eyebrow": "Repairs & Upkeep",
     "shortDescription": "Planting, repairs and one-off jobs handled by the same trusted crew.",
     "heroAlt": "A crew planting a garden bed",
     "heroText": "Fix what’s worn and build what’s missing with irrigation repair, fence and hardscape repairs, tree work, planting, and new hardscape and fence installation.",
@@ -1182,8 +1182,8 @@
         "icon": null
       }
     ],
-    "stepsHeading": "From first request to a finished repair or install.",
-    "stepsText": "Repairs and installs are quoted per job. Here’s how each one comes together.",
+    "stepsHeading": "From first request to a finished job.",
+    "stepsText": "Extra work is quoted per job. Here’s how each one comes together.",
     "steps": [
       {
         "_key": "s0",
@@ -1201,7 +1201,7 @@
         "_key": "s2",
         "title": "The Work",
         "duration": null,
-        "text": "Our crew completes the repair, planting or installation with the right tools and materials."
+        "text": "Our crew completes the repair or planting with the right tools and materials."
       },
       {
         "_key": "s3",
@@ -1297,7 +1297,7 @@
       },
       {
         "_id": "f-svc",
-        "question": "Do you offer free quotes for repairs and installs?",
+        "question": "Do you offer free quotes for extra work?",
         "answer": [
           {
             "_type": "block",
@@ -1396,7 +1396,7 @@
         }
       }
     ],
-    "ctaHeading": "Need a repair or a new install done right?",
+    "ctaHeading": "Need a repair or extra care for your property?",
     "ctaText": "Tell us what needs fixing or building. Get in touch with Bakken Landscape for a clear quote and a firm date."
   }
 }

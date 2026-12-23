@@ -100,7 +100,7 @@ Current text of the two old FAQs:
 - `faq-d498f668` "What's the typical project timeline?" -> "Most projects run two to six weeks depending on scope and weather."
 
 Not in the Fix List but related, for you to decide: `faq-18d9a452` "Do you offer free quotes for repairs and
-installs?" is used on `service-service-work`. The `faqBadges` "Warranty-backed" on all four services is a claim
+installs?" (now "...for extra work?", see section H) is used on `service-service-work`. The `faqBadges` "Warranty-backed" on all four services is a claim
 (Phase 2).
 
 ## E. Copy edits
@@ -119,10 +119,9 @@ installs?" is used on `service-service-work`. The `faqBadges` "Warranty-backed" 
 What is left on this page after the four removals: Irrigation repair (i0), Tree work (i3), Planting (i4). All three
 are **on hold**, so they stay. Per your note, the page is not deleted or renamed.
 
-Still left on this page and **not** in items 1-12, so I did not list them as edits: `eyebrow` "Repairs & Installs",
-`ctaHeading` "Need a repair or a new install done right?", `ctaText`, `projectsHeading` "Explore our repair and install
-projects", `stepsHeading` and `stepsText` ("...a finished repair or install", "Repairs and installs are quoted per
-job"). Their fate depends on the open 6-vs-4 services question; tell me if you want them rewritten.
+Still left on this page and **not** in items 1-12: `ctaText` and `projectsHeading` "Explore our repair and install
+projects". The other "install" wording (`eyebrow`, `stepsHeading`, `stepsText`, step `s2` text, `ctaHeading` and the
+free-quotes FAQ) is covered by section H.
 Image alt text on removed items goes away with the items.
 
 ### Item 7: Weekly Maintenance (`service-weekly-maintenance`)
@@ -212,3 +211,21 @@ Keep `category-maintenance` and `category-snow-removal`.
 - Willow Creek special case removed from `index.astro`, `projects/index.astro` and `[slug].astro`. Willow Creek was also in the `ILLUSTRATIVE` list in `ProjectCard.astro` (Yarrow, now removed).
 - `kitchen-sink.astro` and its data: slider services, CTA heading, build-style phases, warranty and timeline FAQs, one review tag and the "Facility Mgmt" category made maintenance-only.
 - Not touched: `apps/web/tests/fixtures/*` (copies of old Sanity content) and the e2e specs that use them. Several e2e tests still expect `/cultus-lake-patio-fire-pit/`, `/willow-creek-retreat/` and the Hardscapes and Fencing tabs, so they will need updating once the fixtures are refreshed from Sanity.
+
+## H. Service Work: remove the "install" wording (client request)
+
+Bakken sells property maintenance and snow service only. Edit these in Studio (Publish after each). Irrigation
+repair, tree work and planting stay as they are.
+
+| Document | Field | Current | New |
+|---|---|---|---|
+| Service `service-service-work` | `eyebrow` | Repairs & Installs | Repairs & Upkeep |
+| Service `service-service-work` | `stepsHeading` | From first request to a finished repair or install. | From first request to a finished job. |
+| Service `service-service-work` | `stepsText` | Repairs and installs are quoted per job. Here’s how each one comes together. | Extra work is quoted per job. Here’s how each one comes together. |
+| Service `service-service-work` | `steps` item `_key=s2` ("The Work"), `text` | Our crew completes the repair, planting or installation with the right tools and materials. | Our crew completes the repair or planting with the right tools and materials. |
+| Service `service-service-work` | `ctaHeading` | Need a repair or a new install done right? | Need a repair or extra care for your property? |
+| FAQ `faq-18d9a452` (used by Service Work) | `question` | Do you offer free quotes for repairs and installs? | Do you offer free quotes for extra work? |
+
+Also check in Studio (not seen on the live page, so they may already be changed): `includedHeading`, `heroText`,
+`projectsHeading` ("Explore our repair and install projects") and the FAQ answer "Installations carry a workmanship
+warranty…" (`faq-25426cd6`, section D3). Also search the page's SEO title and description for "install".
