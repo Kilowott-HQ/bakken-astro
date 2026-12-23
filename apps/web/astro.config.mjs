@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import vercel from '@astrojs/vercel';
+import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 import { fileURLToPath } from 'node:url';
 import { sitemapFilter } from './src/lib/sitemap';
@@ -42,13 +43,22 @@ const redirects = {
   '/willow-creek-retreat/': { status: 301, destination: '/projects/' },
 };
 
+/**
+ * Railway has no Vercel runtime: the @astrojs/vercel adapter emits .vercel/output, so there is no
+ * dist/server/entry.mjs to start and the deploy crashes with MODULE_NOT_FOUND. Railway sets
+ * RAILWAY_ENVIRONMENT_NAME at build time (DEPLOY_TARGET=railway forces the same locally). That build uses the
+ * Node standalone adapter, which serves the prerendered pages and assets from dist/client and runs the
+ * on-demand /api/quote route. Every other build keeps the Vercel adapter unchanged.
+ */
+const onRailway = Boolean(process.env.RAILWAY_ENVIRONMENT_NAME) || process.env.DEPLOY_TARGET === 'railway';
+
 // https://astro.build/config
 export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || 'https://www.bakkenlandscape.com',
   trailingSlash: 'always',
   output: 'static',
   redirects,
-  adapter: vercel(),
+  adapter: onRailway ? node({ mode: 'standalone' }) : vercel(),
   // read the monorepo-root .env for local dev/build (Vercel injects real env vars)
   vite: { envDir: fileURLToPath(new URL('../../', import.meta.url)) },
   integrations: [kitchenSink(), sitemap({ filter: sitemapFilter })],

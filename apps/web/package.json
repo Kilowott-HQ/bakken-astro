@@ -18,6 +18,7 @@
     "serve:e2e": "sirv .vercel/output/static --port 4321 --host localhost"
   },
   "dependencies": {
+    "@astrojs/node": "11.1.15",
     "@astrojs/sitemap": "3.7.6",
     "@astrojs/vercel": "11.0.22",
     "@portabletext/toolkit": "6.0.0",
