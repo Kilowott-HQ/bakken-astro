@@ -76,23 +76,11 @@ const headingId = `${id}-title`;
 <style>
   /* Let's talk (home): values copied from the reference's .contact-section--dark. */
   :global(.contact-section.section) {
-    padding-block: 124px;
+    padding-block: var(--section-space);
     overflow: hidden;
     background:
       radial-gradient(49% 44% at 80% 10%, rgb(180 255 180 / 20%), rgb(180 255 180 / 0%)),
       linear-gradient(to right bottom, rgb(14 71 29), rgb(0 74 0));
-  }
-
-  @media (max-width: 1180px) {
-    :global(.contact-section.section) {
-      padding-block: 80px;
-    }
-  }
-
-  @media (max-width: 768px) {
-    :global(.contact-section.section) {
-      padding-block: 56px;
-    }
   }
 
   .contact {
@@ -138,25 +126,6 @@ const headingId = `${id}-title`;
     font-size: 1rem;
     line-height: 24px;
     color: rgb(255 255 255 / 80%);
-  }
-
-  @media (max-width: 1180px) {
-    .contact__copy :global(.section-title) {
-      font-size: 40px;
-    }
-  }
-
-  @media (max-width: 768px) {
-    .contact__copy :global(.section-title) {
-      font-size: 34px;
-      letter-spacing: -1px;
-    }
-  }
-
-  @media (max-width: 390px) {
-    .contact__copy :global(.section-title) {
-      font-size: clamp(28px, 8.4vw, 32px);
-    }
   }
 
   /* Reference: 16px Google Sans Flex, 90% white, 12px between rows and between icon and text. */

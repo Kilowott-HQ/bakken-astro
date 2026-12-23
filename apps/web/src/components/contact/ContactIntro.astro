@@ -98,13 +98,7 @@ const NOTE_ICONS = ['dollar', 'shield'] as const;
   .contact-intro-wrap {
     position: relative;
     isolation: isolate;
-    padding-block: 56px; /* reference: 56px on mobile, 80px on desktop */
-  }
-
-  @media (min-width: 1024px) {
-    .contact-intro-wrap {
-      padding-block: 80px;
-    }
+    padding-block: var(--section-space);
   }
 
   .contact-intro__bg {

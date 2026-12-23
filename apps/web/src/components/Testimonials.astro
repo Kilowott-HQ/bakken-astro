@@ -103,8 +103,8 @@ const GOOGLE = [['G', '#4285F4'], ['o', '#EA4335'], ['o', '#FBBC05'], ['g', '#42
 <style>
   .reviews__head {
     display: grid;
-    gap: var(--space-8);
-    margin-block-end: var(--space-10);
+    gap: var(--head-gap);
+    margin-block-end: var(--head-gap);
   }
 
   /* Rating badge: values copied from the reference's .rating-card. */
@@ -186,7 +186,7 @@ const GOOGLE = [['G', '#4285F4'], ['o', '#EA4335'], ['o', '#FBBC05'], ['g', '#42
 
   .reviews__list {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--card-gap);
     margin-block: 0;
     padding-block-start: 0;
     list-style: none;
@@ -200,7 +200,8 @@ const GOOGLE = [['G', '#4285F4'], ['o', '#EA4335'], ['o', '#FBBC05'], ['g', '#42
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border-radius: var(--radius-xl);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
     background: var(--white);
   }
 
@@ -210,7 +211,7 @@ const GOOGLE = [['G', '#4285F4'], ['o', '#EA4335'], ['o', '#FBBC05'], ['g', '#42
     flex-direction: column;
     gap: var(--space-5);
     margin: 0;
-    padding: var(--space-6) var(--space-8);
+    padding: var(--card-pad);
   }
 
   .review__quote {
@@ -267,12 +268,12 @@ const GOOGLE = [['G', '#4285F4'], ['o', '#EA4335'], ['o', '#FBBC05'], ['g', '#42
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
       gap: var(--space-16);
-      margin-block-end: var(--space-11);
+      margin-block-end: var(--head-gap);
     }
 
     .reviews__list {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-11);
+      gap: var(--card-gap);
     }
   }
 

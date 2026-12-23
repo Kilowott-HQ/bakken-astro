@@ -58,7 +58,7 @@ const headingId = `${id}-title`;
 <style>
   .how {
     display: grid;
-    gap: var(--space-10);
+    gap: var(--head-gap);
   }
 
   .how--pad {
@@ -67,7 +67,7 @@ const headingId = `${id}-title`;
 
   .how__steps {
     display: grid;
-    gap: var(--space-8) var(--space-10);
+    gap: var(--space-8) var(--card-gap);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -176,12 +176,12 @@ const headingId = `${id}-title`;
   /* ===== Compact (homepage): a tight band exactly as tall as its content. ===== */
   :global(section.how-sec--compact) {
     min-height: 0;
-    padding-block: 36px !important; /* beats the adjacent-section padding rules in base.css */
+    padding-block: var(--band-space) !important; /* beats the adjacent-section padding rules in base.css */
   }
 
   .how--compact {
-    max-width: min(1100px, 100%);
-    gap: 30px;
+    max-width: none;
+    gap: var(--head-gap);
   }
 
   .how--compact .how__head {
@@ -190,7 +190,7 @@ const headingId = `${id}-title`;
   }
 
   .how--compact .how__steps {
-    gap: var(--space-6);
+    gap: var(--card-gap);
   }
 
   /* Thin line above each step; the number sits under it. */
@@ -210,7 +210,7 @@ const headingId = `${id}-title`;
   @media (min-width: 640px) {
     .how--compact .how__steps {
       grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-      column-gap: 32px;
+      column-gap: var(--card-gap);
       row-gap: 0;
     }
 
@@ -221,9 +221,4 @@ const headingId = `${id}-title`;
     }
   }
 
-  @media (min-width: 768px) {
-    :global(section.how-sec--compact) {
-      padding-block: 52px !important;
-    }
-  }
 </style>

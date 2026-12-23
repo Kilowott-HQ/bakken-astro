@@ -154,7 +154,7 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
   .hero--home {
     background: var(--white);
     color: var(--ink);
-    padding-block: var(--space-10) var(--space-12);
+    padding-block: var(--band-space);
   }
 
   .hero--home .hero__grid {
@@ -208,10 +208,6 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
   }
 
   @media (min-width: 1024px) {
-    .hero--home {
-      padding-block: var(--space-16);
-    }
-
     .hero--home .hero__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-16);
@@ -257,7 +253,7 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
   .hero--work .hero__inner {
     display: grid;
     gap: var(--space-8);
-    padding-block: clamp(var(--space-10), 7.4vw, 6.7rem) var(--space-14);
+    padding-block: var(--section-space);
   }
 
   .hero--work .hero__actions :global(.btn) {

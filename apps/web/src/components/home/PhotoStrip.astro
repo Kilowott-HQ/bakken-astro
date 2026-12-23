@@ -37,7 +37,7 @@ const items = resolvePhotoStrip(Astro.props.items);
 
 <style>
   .ps {
-    padding-block: var(--space-10);
+    padding-block: var(--band-space);
   }
 
   .ps__grid {
@@ -74,10 +74,6 @@ const items = resolvePhotoStrip(Astro.props.items);
   }
 
   @media (min-width: 768px) {
-    .ps {
-      padding-block: var(--space-12);
-    }
-
     .ps__grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
