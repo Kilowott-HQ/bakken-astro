@@ -110,9 +110,20 @@
   --space-16: 64px;
 
   /* Layout */
-  --content-max: 1280px;
-  --gutter: clamp(16px, 4vw, 80px);
-  --section-space: clamp(56px, 8vw, 120px);
+  /* One page container: 1200px of content, 24px side padding (16px on mobile). Header, footer and every
+     section share it so their left and right edges line up. */
+  --content-max: 1200px;
+  --gutter: 16px;
+  /* One vertical rhythm: 48px on mobile, 80px from 768px. Tighter bands use --band-space. */
+  --section-space: 48px;
+  --band-space: 32px;
+  /* Heading block -> content, and eyebrow > heading > intro. */
+  --head-gap: 32px;
+  --head-stack: 12px;
+  /* Cards */
+  --card-pad: 24px;
+  --card-gap: 24px;
+  --measure: 65ch;
 
   /* Radii */
   --radius-sm: 6px;
@@ -153,4 +164,12 @@
 
   /* Focus */
   --focus-ring: 2px solid var(--green-600);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 24px;
+    --section-space: 80px;
+    --band-space: 48px;
+  }
 }
