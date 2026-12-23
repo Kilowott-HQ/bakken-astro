@@ -44,6 +44,8 @@ const {
   fallbackSrc,
 } = Astro.props;
 
+// Show the whole photo: ignore any CMS crop/hotspot so the URL is width-only and the ratio is kept.
+const heroImage = image ? { ...image, crop: null, hotspot: null } : image;
 const callHref = secondaryCtaHref || (phone ? telHref(phone) : null);
 const showStars = Boolean(rating?.verified && typeof rating.value === 'number');
 const ALL_POINTS = compact(trustPoints).filter(Boolean);
@@ -140,7 +142,7 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
           </div>
         </div>
         <div class="hero__media media">
-          <Img image={image} priority sizes="(min-width: 1024px) 560px, 92vw" width={1120} height={1000} fallbackSrc={fallbackSrc} />
+          <Img image={heroImage} priority sizes="(min-width: 1024px) 50vw, 92vw" width={2000} height={1255} fallbackSrc={fallbackSrc} />
         </div>
       </div>
     </section>
@@ -169,7 +171,7 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
 
   .hero--home h1 {
     margin: 0;
-    font-size: clamp(2.125rem, 1.4rem + 3vw, 4rem);
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
     font-weight: 500;
     line-height: 1.05;
     letter-spacing: -0.02em;
@@ -193,17 +195,19 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
     margin-block-start: var(--space-4);
   }
 
+  /* The image keeps its natural ratio (2000 x 1255): no fixed height, no cover crop. */
   .hero--home .hero__media {
-    aspect-ratio: 4 / 3;
     overflow: hidden;
     border: 1px solid var(--line);
     border-radius: var(--radius-xl);
   }
 
   .hero--home .hero__media :global(img) {
+    display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    aspect-ratio: 2000 / 1255;
+    object-fit: contain;
   }
 
   @media (min-width: 1024px) {
@@ -214,10 +218,6 @@ const PILL_ICONS = ['map-pin', 'award', 'shield'] as const;
     .hero--home .hero__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-16);
-    }
-
-    .hero--home .hero__media {
-      aspect-ratio: 5 / 4;
     }
   }
 
