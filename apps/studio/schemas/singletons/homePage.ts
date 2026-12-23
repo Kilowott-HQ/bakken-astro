@@ -53,6 +53,24 @@ export const homePage = defineType({
         }),
       ],
     }),
+    defineField({
+      name: 'photoStrip',
+      title: 'Photo strip (under the trust strip)',
+      description: 'Three photos in a row, each with a short caption. An item needs both a photo and a caption to appear. Three is recommended.',
+      type: 'array',
+      validation: (Rule) => Rule.max(3).warning('Three photos fit the row best.'),
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'photoStripItem',
+          fields: [
+            defineField({ name: 'image', type: 'imageWithAlt', description: 'Shown at 3:2. Set the hotspot on the subject.' }),
+            defineField({ name: 'caption', type: 'string', validation: (Rule) => Rule.required() }),
+          ],
+          preview: { select: { title: 'caption', media: 'image' } },
+        }),
+      ],
+    }),
     defineField({ name: 'servicesEyebrow', title: 'Services eyebrow', type: 'string' }),
     defineField({ name: 'servicesHeading', type: 'string' }),
     defineField({ name: 'servicesText', type: 'text', rows: 3 }),

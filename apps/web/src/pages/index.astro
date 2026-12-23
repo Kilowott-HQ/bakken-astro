@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ServicesGrid from '../components/ServicesGrid.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import Testimonials from '../components/Testimonials.astro';
 import ServiceArea from '../components/ServiceArea.astro';
 import Faq from '../components/Faq.astro';
 import Hero from '../components/home/Hero.astro';
 import Audiences from '../components/home/Audiences.astro';
+import PhotoStrip from '../components/home/PhotoStrip.astro';
 import TrustStrip from '../components/home/TrustStrip.astro';
 import MaintenanceServices from '../components/home/MaintenanceServices.astro';
 import WhyBakken from '../components/home/WhyBakken.astro';
@@ -67,13 +67,7 @@ const faqBadges = compact(home?.faqBadges).map((label, i) => ({ _key: `fb${i}`, 
     )
   }
   <TrustStrip items={home?.trustStrip} />
-  <ServicesGrid
-    services={home?.services}
-    eyebrow={home?.servicesEyebrow ?? null}
-    heading={home?.servicesHeading}
-    text={home?.servicesText}
-    fallbackSrc={heroFallback}
-  />
+  <PhotoStrip items={home?.photoStrip} />
   <Audiences text={home?.audiencesText} items={audienceCards} eyebrow={home?.audiencesEyebrow} heading={home?.audienceHeading} />
   <MaintenanceServices
     eyebrow={home?.maintenanceEyebrow}
