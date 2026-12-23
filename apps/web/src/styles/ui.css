@@ -69,6 +69,40 @@
   text-wrap: pretty;
 }
 
+/* ---------- Card grid: fixed-width cards, incomplete rows centred ---------- */
+.card-grid {
+  --card-cols: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--card-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-grid > li {
+  /* Same width whether the row is full or not: (row - gaps) / columns. */
+  flex: 0 0 calc((100% - (var(--card-cols) - 1) * var(--card-gap)) / var(--card-cols));
+  min-width: 0;
+}
+
+.card-grid > li[hidden] {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .card-grid {
+    --card-cols: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-grid {
+    --card-cols: 3;
+  }
+}
+
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;

@@ -32,7 +32,7 @@ const headingId = `${id}-title`;
         </header>
       )
     }
-    <ul class="projects__grid" role="list">
+    <ul class="card-grid" role="list">
       {
         projects.map((p) => (
           <li>
@@ -47,25 +47,5 @@ const headingId = `${id}-title`;
 <style>
   .projects__head {
     margin-block-end: var(--head-gap);
-  }
-
-  .projects__grid {
-    display: grid;
-    gap: var(--space-6);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  @media (min-width: 640px) {
-    .projects__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .projects__grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
   }
 </style>

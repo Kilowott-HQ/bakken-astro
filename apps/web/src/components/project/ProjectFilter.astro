@@ -38,7 +38,7 @@ const showTabs = categories.length > 0 && Boolean(allLabel);
           </div>
         )
       }
-      <ul class="filter__grid" role="list">
+      <ul class="card-grid" role="list">
         {
           projects.map((p, i) => (
             <li>
@@ -90,34 +90,10 @@ const showTabs = categories.length > 0 && Boolean(allLabel);
     outline-offset: 2px;
   }
 
-  .filter__grid {
-    display: grid;
-    gap: var(--space-6);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .filter__grid > li[hidden] {
-    display: none;
-  }
-
   @media (hover: hover) {
     .filter__tab[aria-pressed='false']:hover {
       border-color: var(--green-700);
       color: var(--green-700);
-    }
-  }
-
-  @media (min-width: 640px) {
-    .filter__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .filter__grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>
