@@ -105,6 +105,26 @@ export const homePage = defineType({
         defineField({ name: 'guaranteeText', type: 'string' }),
       ],
     }),
+    defineField({ name: 'onSiteHeading', title: 'On site heading', type: 'string', description: 'Leave empty to use "On site, every week".' }),
+    defineField({ name: 'onSiteText', title: 'On site intro', type: 'text', rows: 2, description: 'Leave empty to use the standard intro.' }),
+    defineField({
+      name: 'onSiteItems',
+      title: 'On site photos',
+      description: 'The section only appears when at least one photo with a title is added. Two photos look best.',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'onSiteItem',
+          fields: [
+            defineField({ name: 'image', type: 'imageWithAlt', description: 'Shown at 3:2. Set the hotspot on the subject.' }),
+            defineField({ name: 'title', type: 'string', validation: (Rule) => Rule.required() }),
+            defineField({ name: 'note', type: 'string', description: 'Lighter text after the title, e.g. "weekly, in season".' }),
+          ],
+          preview: { select: { title: 'title', subtitle: 'note', media: 'image' } },
+        }),
+      ],
+    }),
     defineField({ name: 'ourWorkEyebrow', title: 'Our work eyebrow', type: 'string' }),
     defineField({ name: 'ourWorkHeading', title: 'Our work heading', type: 'string' }),
     defineField({ name: 'ourWorkText', title: 'Our work intro', type: 'text', rows: 3 }),

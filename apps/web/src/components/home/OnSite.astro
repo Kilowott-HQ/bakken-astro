@@ -1,0 +1,100 @@
+---
+/** "On site, every week": heading + intro, then two photos with captions. Renders nothing without usable items. */
+import Section from '../Section.astro';
+import Img from '../Img.astro';
+import { resolveOnSite } from '../../lib/onsite';
+import type { ImageWithAlt } from '../../lib/types';
+
+interface Props {
+  heading?: string | null;
+  text?: string | null;
+  items?: ReadonlyArray<{ _key?: string | null; image?: ImageWithAlt | null; title?: string | null; note?: string | null } | null> | null;
+  id?: string;
+}
+
+const { id = 'on-site' } = Astro.props;
+const data = resolveOnSite({ heading: Astro.props.heading, text: Astro.props.text, items: Astro.props.items });
+const headingId = `${id}-title`;
+---
+
+<Section when={data} id={id} tone="light" labelledby={headingId}>
+  {
+    data && (
+      <div class="container">
+        <header class="section-head os__head">
+          <h2 id={headingId} class="section-title">{data.heading}</h2>
+          <p class="section-lead">{data.text}</p>
+        </header>
+        <ul class="os__grid" role="list">
+          {data.items.map((i) => (
+            <li class="os__item">
+              <figure>
+                <div class="os__photo media">
+                  <Img image={i.image} sizes="(min-width: 1024px) 560px, 92vw" width={1200} height={800} />
+                </div>
+                <figcaption>
+                  <strong>{i.title}</strong>
+                  {i.note && <span class="os__note"> · {i.note}</span>}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</Section>
+
+<style>
+  .os__head {
+    margin-block-end: var(--space-10);
+  }
+
+  .os__grid {
+    display: grid;
+    gap: var(--space-8) var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .os__item figure {
+    margin: 0;
+  }
+
+  .os__photo {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+
+  .os__photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .os__item figcaption {
+    margin-block-start: var(--space-3);
+    font-family: var(--font-ui);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--ink);
+  }
+
+  .os__item figcaption strong {
+    font-weight: 700;
+  }
+
+  .os__note {
+    color: var(--ink-2);
+  }
+
+  @media (min-width: 768px) {
+    .os__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

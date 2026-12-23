@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServicesGrid from '../components/ServicesGrid.astro';
 import HowItWorks from '../components/HowItWorks.astro';
-import BeforeAfter from '../components/BeforeAfter.astro';
 import Testimonials from '../components/Testimonials.astro';
 import BadgeStrip from '../components/BadgeStrip.astro';
 import ServiceArea from '../components/ServiceArea.astro';
@@ -11,6 +10,7 @@ import Hero from '../components/home/Hero.astro';
 import Audiences from '../components/home/Audiences.astro';
 import MaintenanceServices from '../components/home/MaintenanceServices.astro';
 import WhyBakken from '../components/home/WhyBakken.astro';
+import OnSite from '../components/home/OnSite.astro';
 import Contact from '../components/home/Contact.astro';
 import { sanityFetch } from '../lib/sanity';
 import { HOME_QUERY } from '../lib/queries';
@@ -30,9 +30,7 @@ const seo = resolveSeo({ path: '/', seo: home?.seo, description: home?.hero?.sub
 const useFixtures = (import.meta.env?.USE_FIXTURES ?? process.env.USE_FIXTURES) === '1';
 const ph = async (name: string): Promise<string | undefined> =>
   useFixtures ? (await import(`../dev/placeholders/${name}.svg?url`)).default : undefined;
-const [heroFallback, whyFallback, beforeFallback, afterFallback] = await Promise.all(
-  ['lawn', 'garden', 'before', 'after'].map(ph),
-);
+const [heroFallback, whyFallback] = await Promise.all(['lawn', 'garden'].map(ph));
 
 const faqs = compact(home?.faqs).filter((f) => f.question);
 const jsonLd = [
@@ -41,7 +39,6 @@ const jsonLd = [
   reviewsLd(compact(home?.testimonials), settings ?? undefined),
 ].filter((x): x is NonNullable<typeof x> => Boolean(x));
 
-const project = home?.ourWorkProject;
 // Each card links to its industry page (cards are in the order residential, commercial, strata).
 const audienceCards = compact(home?.audiences).map((a, n) => {
   const ind = INDUSTRIES[n];
@@ -92,22 +89,7 @@ const faqBadges = compact(home?.faqBadges).map((label, i) => ({ _key: `fb${i}`, 
     guaranteeTitle={home?.about?.guaranteeTitle}
     guaranteeText={home?.about?.guaranteeText}
     fallbackSrc={whyFallback} />
-  {
-    project && (
-      <BeforeAfter
-        before={project.beforeImage}
-        after={project.afterImage}
-        eyebrow={home?.ourWorkEyebrow ?? null}
-        heading={home?.ourWorkHeading}
-        text={home?.ourWorkText}
-        location={project.location}
-        duration={project.duration}
-        services={home?.ourWorkServices}
-        fallbackBefore={beforeFallback}
-        fallbackAfter={afterFallback}
-      />
-    )
-  }
+  <OnSite heading={home?.onSiteHeading} text={home?.onSiteText} items={home?.onSiteItems} />
   <Testimonials
     testimonials={home?.testimonials}
     rating={settings?.rating}
