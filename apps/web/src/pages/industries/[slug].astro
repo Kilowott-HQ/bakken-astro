@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
-import ServicesGrid from '../../components/ServicesGrid.astro';
+import IndustryBody from '../../components/IndustryBody.astro';
 import HowItWorks from '../../components/HowItWorks.astro';
 import ServiceArea from '../../components/ServiceArea.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
@@ -9,7 +9,8 @@ import { sanityFetch } from '../../lib/sanity';
 import { HOME_QUERY } from '../../lib/queries';
 import { getSiteData } from '../../lib/site';
 import { resolveSeo } from '../../lib/seo';
-import { placeholder } from '../../lib/placeholders';
+import { compact } from '../../lib/content';
+import { INDUSTRY_CONTENT } from '../../lib/industry-content';
 import { pageJsonLd } from '../../lib/page-ld';
 import { INDUSTRIES, MONTHLY_PLAN_FALLBACK, PDF_COPY, industryHref } from '../../lib/nav';
 import type { HOME_QUERY_RESULT } from '../../sanity.types';
@@ -22,10 +23,14 @@ const { slug } = Astro.props;
 const industry = INDUSTRIES.find((i) => i.slug === slug)!;
 const [home, { settings, services }] = await Promise.all([sanityFetch<HOME_QUERY_RESULT>(HOME_QUERY), getSiteData()]);
 const audience = home?.audiences?.[industry.audienceIndex];
-const lead = audience?.text || industry.fallbackText;
+const content = INDUSTRY_CONTENT[slug];
+const lead = content?.lead || audience?.text || industry.fallbackText;
 const plan = settings?.monthlyPlanMessage || MONTHLY_PLAN_FALLBACK;
 const seo = resolveSeo({ path: industryHref(slug), title: industry.title, description: `${lead} ${plan}` }, settings);
-const lawn = await placeholder('lawn');
+// Text only: industries without their own copy list the services (title, description, link) as plain cards.
+const serviceCards = compact(services)
+  .filter((s) => s.slug && s.title)
+  .map((s) => ({ title: s.title as string, text: s.shortDescription ?? '', href: `/services/${s.slug}/` }));
 const jsonLd = pageJsonLd(settings, [
   { name: 'Industries', path: '/industries/' },
   { name: industry.title, path: industryHref(slug) },
@@ -43,8 +48,16 @@ const jsonLd = pageJsonLd(settings, [
     secondaryHref="/services/"
     crumbs={[{ label: 'Home', href: '/' }, { label: 'Industries', href: '/industries/' }, { label: industry.title }]}
   />
-  <ServicesGrid services={services} id="services" eyebrow={null} heading={PDF_COPY.servicesHeading} text={PDF_COPY.servicesLead} fallbackSrc={lawn} />
+  <IndustryBody
+    cardsHeading={content?.cardsHeading ?? PDF_COPY.servicesHeading}
+    cardsLead={content ? content.cardsLead : PDF_COPY.servicesLead}
+    cards={content?.cards ?? serviceCards}
+    expectHeading={content?.expectHeading}
+    expect={content?.expect}
+    fitHeading={content?.fitHeading}
+    fit={content?.fit}
+  />
   <HowItWorks steps={home?.steps} eyebrow={home?.stepsEyebrow} heading={home?.stepsHeading} text={home?.stepsText} />
-  <ServiceArea towns={settings?.serviceAreaTowns} image={settings?.serviceAreaImage} heading={PDF_COPY.areasHeading} text={home?.serviceAreaText || PDF_COPY.areasLead} />
+  <ServiceArea towns={settings?.serviceAreaTowns} heading={PDF_COPY.areasHeading} text={home?.serviceAreaText || PDF_COPY.areasLead} />
   <CtaBlock heading={PDF_COPY.ctaHeading} text={PDF_COPY.ctaText} ctaLabel={PDF_COPY.quoteLabel} phone={settings?.phone} rating={settings?.rating} />
 </BaseLayout>

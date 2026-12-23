@@ -1,0 +1,207 @@
+---
+/** Text-only body of an industry page: bordered service cards, "what to expect" grid and a "good fit" list. Each part hides when empty. */
+import Section from './Section.astro';
+import type { IndustryCard } from '../lib/industry-content';
+
+interface Props {
+  cardsHeading?: string | null;
+  cardsLead?: string | null;
+  cards?: ReadonlyArray<IndustryCard>;
+  expectHeading?: string | null;
+  expect?: ReadonlyArray<string>;
+  fitHeading?: string | null;
+  fit?: ReadonlyArray<string>;
+}
+
+const { cardsHeading, cardsLead, cards = [], expectHeading, expect = [], fitHeading, fit = [] } = Astro.props;
+---
+
+<Section when={cards} id="industry-services" tone="light" labelledby="industry-services-title">
+  <div class="container">
+    <header class="section-head ib__head">
+      {cardsHeading && <h2 id="industry-services-title" class="section-title">{cardsHeading}</h2>}
+      {cardsLead && <p class="section-lead">{cardsLead}</p>}
+    </header>
+    <ul class="ib__cards" role="list">
+      {
+        cards.map((c) => (
+          <li class="ib__card">
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+            <a href={c.href}>Learn more <span aria-hidden="true">→</span><span class="visually-hidden"> about {c.title}</span></a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Section>
+
+<Section when={expect} id="industry-expect" tone="light" labelledby="industry-expect-title" class="ib__tight">
+  <div class="container">
+    <header class="section-head ib__head">
+      {expectHeading && <h2 id="industry-expect-title" class="section-title">{expectHeading}</h2>}
+    </header>
+    <ol class="ib__expect" role="list">
+      {
+        expect.map((e) => (
+          <li>
+            <span class="ib__num" aria-hidden="true"></span>
+            <span>{e}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</Section>
+
+<Section when={fit} id="industry-fit" tone="light" labelledby="industry-fit-title" class="ib__tight">
+  <div class="container">
+    <header class="section-head ib__head">
+      {fitHeading && <h2 id="industry-fit-title" class="section-title">{fitHeading}</h2>}
+    </header>
+    <ul class="ib__fit">
+      {fit.map((f) => <li>{f}</li>)}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .ib__head {
+    margin-block-end: var(--space-8);
+  }
+
+  .ib__cards {
+    display: grid;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ib__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--white);
+  }
+
+  .ib__card h3 {
+    margin: 0;
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .ib__card p {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--ink-2);
+  }
+
+  /* Whole card is the click target; only the link text is announced. */
+  .ib__card a {
+    margin-block-start: auto;
+    padding-block-start: var(--space-4);
+    font-family: var(--font-ui);
+    font-weight: 700;
+    color: var(--green-800);
+    text-decoration: none;
+  }
+
+  .ib__card a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-md);
+  }
+
+  .ib__card:has(a:hover) {
+    border-color: var(--green-700);
+  }
+
+  .ib__card:has(a:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  .ib__card a:focus-visible {
+    outline: none;
+  }
+
+  .ib__card a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ib__expect {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: expect;
+  }
+
+  .ib__expect li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    font-family: var(--font-ui);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--ink);
+    counter-increment: expect;
+  }
+
+  .ib__num::before {
+    content: counter(expect, decimal-leading-zero);
+    font-family: var(--font-heading);
+    font-size: var(--fs-ui);
+    font-weight: 700;
+    color: var(--green-800);
+  }
+
+  .ib__fit {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 46rem;
+    margin: 0;
+    padding-inline-start: var(--space-5);
+    font-family: var(--font-ui);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--ink-2);
+  }
+
+  .ib__fit li::marker {
+    color: var(--green-800);
+  }
+
+  @media (min-width: 768px) {
+    .ib__expect {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .ib__cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1023.98px) {
+    .ib__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
