@@ -1,8 +1,6 @@
 ---
-/** Figma: Homepage › "Section" client stories (1076:5867). Scroll-snap carousel under 768px. */
+/** Figma: Homepage › "Section" client stories (1076:5867). Scroll-snap carousel under 768px. Text-only cards: videoThumbnail/videoUrl stay in the data but are not rendered. */
 import Section, { type Tone } from './Section.astro';
-import Img from './Img.astro';
-import Icon from './Icon.astro';
 import Stars from './Stars.astro';
 import { compact, initials } from '../lib/content';
 import { RATING_SUMMARY } from '../lib/rating';
@@ -16,19 +14,17 @@ interface Props {
   eyebrow?: string | null;
   heading?: string | null;
   tone?: Tone;
+  /** Accepted for compatibility; review cards are text-only, so media is never rendered. */
   fallbackSrc?: string;
 }
 
-const { rating, id = 'reviews', eyebrow, heading, tone = 'cream', fallbackSrc } = Astro.props; // Figma: pale cream band so the white review cards read as cards
+const { rating, id = 'reviews', eyebrow, heading, tone = 'cream' } = Astro.props; // Figma: pale cream band so the white review cards read as cards
 const items = compact(Astro.props.testimonials).filter((t) => t.quote);
 const headingId = `${id}-title`;
 const showRating = Boolean(rating?.verified && typeof rating.value === 'number');
 const ratingLabel = RATING_SUMMARY;
 const ratingUrl = rating?.reviewsUrl && rating.reviewsUrl.startsWith("https://") ? rating.reviewsUrl : null;
 const GOOGLE = [['G', '#4285F4'], ['o', '#EA4335'], ['o', '#FBBC05'], ['g', '#4285F4'], ['l', '#34A853'], ['e', '#EA4335']];
-const safeVideo = (url: string | null) => (url && /^https:\/\//i.test(url) ? url : null);
-const playLabel = (name: string | null) =>
-  `Play video testimonial${name ? ' from ' + name : ''} (opens in a new tab)`;
 ---
 
 <Section when={items} id={id} tone={tone} labelledby={heading ? headingId : undefined} class="reviews">
@@ -75,32 +71,8 @@ const playLabel = (name: string | null) =>
     <ul class="reviews__list snap-row" role="list" aria-label="Customer testimonials" tabindex="0">
       {
         items.map((t) => {
-          const video = safeVideo(t.videoUrl);
-          const hasMedia = Boolean(t.videoThumbnail?.asset || (video && fallbackSrc));
           return (
             <li class="review">
-              {hasMedia && (
-                <div class="review__media media">
-                  <Img
-                    image={t.videoThumbnail}
-                    alt=""
-                    sizes="(min-width: 1280px) 391px, (min-width: 768px) 31vw, 85vw"
-                    width={782}
-                    height={500}
-                    fallbackSrc={fallbackSrc}
-                  />
-                  {!video && (
-                    <span class="review__play" aria-hidden="true">
-                      <Icon name="play" size={20} />
-                    </span>
-                  )}
-                  {video && (
-                    <a class="review__play" href={video} target="_blank" rel="noopener noreferrer" aria-label={playLabel(t.attribution)}>
-                      <Icon name="play" size={20} />
-                    </a>
-                  )}
-                </div>
-              )}
               <figure class="review__body">
                 {typeof t.rating === 'number' && <Stars value={t.rating} />}
                 <blockquote class="review__quote">
@@ -230,31 +202,6 @@ const playLabel = (name: string | null) =>
     overflow: hidden;
     border-radius: var(--radius-xl);
     background: var(--white);
-  }
-
-  .review__media {
-    aspect-ratio: 391 / 250;
-  }
-
-  .review__play {
-    position: absolute;
-    inset: 50% auto auto 50%;
-    display: grid;
-    place-items: center;
-    width: var(--space-16);
-    height: var(--space-16);
-    border-radius: 50%;
-    background: var(--white);
-    color: var(--green-950);
-    box-shadow: var(--shadow-play);
-    transform: translate(-50%, -50%);
-    transition: transform var(--dur-fast) var(--ease-out);
-  }
-
-  @media (hover: hover) {
-    .review__play:hover {
-      transform: translate(-50%, -50%) scale(1.06);
-    }
   }
 
   .review__body {
