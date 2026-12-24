@@ -87,14 +87,13 @@ const audienceCards = compact(home?.audiences).map((a, n) => {
   />
   <ServiceArea towns={settings?.serviceAreaTowns} eyebrow={home?.serviceAreaEyebrow ?? null} image={settings?.serviceAreaImage} heading={home?.serviceAreaHeading} text={home?.serviceAreaText} />
   <Contact quote={home?.contactQuote}
-    heading={home?.contactHeading}
-    text={home?.contactText}
+    heading="Ready for reliable property maintenance?"
+    text="Tell us about your property and we'll send a maintenance quote within one business day."
     phone={settings?.phone}
     email={settings?.email}
     rating={settings?.rating}
     eyebrow={home?.contactEyebrow}
     ratingLabel={home?.contactRatingLabel}
     area={home?.contactArea}
-    note={home?.contactNote}
   />
 </BaseLayout>
