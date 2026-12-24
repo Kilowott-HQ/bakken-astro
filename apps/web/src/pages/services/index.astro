@@ -29,7 +29,7 @@ const jsonLd = pageJsonLd(settings, [{ name: 'Services', path: '/services/' }]);
     primaryLabel={PDF_COPY.quoteLabel}
     crumbs={[{ label: 'Home', href: '/' }, { label: 'Services' }]}
   />
-  <ServicesGrid services={services} id="services" fallbackSrc={lawn} />
+  <ServicesGrid services={services} id="services" fallbackSrc={lawn} variant="text" />
   <HowItWorks steps={home?.steps} eyebrow={home?.stepsEyebrow} heading={home?.stepsHeading} text={home?.stepsText} />
   <CtaBlock heading={PDF_COPY.ctaHeading} text={PDF_COPY.ctaText} ctaLabel={PDF_COPY.quoteLabel} phone={settings?.phone} rating={settings?.rating} />
 </BaseLayout>

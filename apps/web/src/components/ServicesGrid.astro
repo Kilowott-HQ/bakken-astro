@@ -3,6 +3,7 @@
 import Section from './Section.astro';
 import Img from './Img.astro';
 import Icon from './Icon.astro';
+import type { IconName } from './Icon.astro';
 import { compact } from '../lib/content';
 import type { ServiceSummary } from '../lib/types';
 
@@ -17,9 +18,19 @@ interface Props {
   headingLevel?: 'h2' | 'h3';
   /** Kitchen-sink only: local image for services without a Sanity asset. */
   fallbackSrc?: string;
+  /** 'text' = icon cards without photos (used by /services/); default keeps the photo cards. */
+  variant?: 'photo' | 'text';
 }
 
-const { id = 'services', eyebrow, heading, text, fallbackSrc } = Astro.props;
+const { id = 'services', eyebrow, heading, text, fallbackSrc, variant = 'photo' } = Astro.props;
+const textOnly = variant === 'text';
+/** Icon per service slug (existing icon set); anything else gets the neutral asterisk. */
+const ICONS: Record<string, IconName> = {
+  'weekly-maintenance': 'lawn',
+  'seasonal-cleanups': 'refresh',
+  'snow-ice-control': 'snowflake',
+  'service-work': 'shears',
+};
 const services = compact(Astro.props.services).filter((s) => s.slug && s.title);
 const headingId = `${id}-title`;
 ---
@@ -37,6 +48,20 @@ const headingId = `${id}-title`;
         </header>
       )
     }
+    {
+      textOnly ? (
+        <ul class="card-grid card-grid--4" role="list">
+          {services.map((s) => (
+            <li class="icon-card">
+              <Icon name={ICONS[s.slug as string] ?? 'asterisk'} size={28} />
+              <h3>
+                <a href={`/services/${s.slug}/`}>{s.title}</a>
+              </h3>
+              {s.shortDescription && <p>{s.shortDescription}</p>}
+            </li>
+          ))}
+        </ul>
+      ) : (
     <ul class="services__grid" role="list">
       {
         services.map((s) => (
@@ -70,6 +95,8 @@ const headingId = `${id}-title`;
         ))
       }
     </ul>
+      )
+    }
   </div>
 </Section>
 

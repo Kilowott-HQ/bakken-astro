@@ -34,7 +34,7 @@ const headingId = `${id}-title`;
     <ul class="mx__grid" role="list">
       {
         cards.map((c) => (
-          <li class="mx__card">
+          <li class="icon-card">
             <Icon name={c.icon} size={28} />
             <h3>{c.href ? <a href={c.href}>{c.title}</a> : c.title}</h3>
             {c.text && <p>{c.text}</p>}
@@ -82,62 +82,6 @@ const headingId = `${id}-title`;
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  .mx__card {
-    position: relative;
-    display: grid;
-    align-content: start;
-    gap: var(--space-2);
-    padding: var(--space-6);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    background: var(--white);
-  }
-
-  .mx__card :global(svg) {
-    margin-block-end: var(--space-3);
-    color: var(--green-800);
-  }
-
-  .mx__card h3 {
-    font-size: var(--fs-h3);
-    font-weight: 600;
-    line-height: 1.2;
-    color: var(--ink);
-  }
-
-  .mx__card p {
-    font-family: var(--font-ui);
-    font-size: var(--fs-ui);
-    line-height: var(--lh-ui);
-    color: var(--ink-2);
-  }
-
-  /* Whole card is the link target; only the title text is announced as the link. */
-  .mx__card h3 a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .mx__card h3 a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: var(--radius-md);
-  }
-
-  .mx__card:has(a:hover) {
-    border-color: var(--green-700);
-  }
-
-  .mx__card:has(a:focus-visible) {
-    outline: var(--focus-ring);
-    outline-offset: 3px;
-  }
-
-  .mx__card a:focus-visible {
-    outline: none;
   }
 
   @media (min-width: 768px) {
