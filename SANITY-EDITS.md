@@ -229,3 +229,33 @@ repair, tree work and planting stay as they are.
 Also check in Studio (not seen on the live page, so they may already be changed): `includedHeading`, `heroText`,
 `projectsHeading` ("Explore our repair and install projects") and the FAQ answer "Installations carry a workmanship
 warranty…" (`faq-25426cd6`, section D3). Also search the page's SEO title and description for "install".
+
+## I. Careers page (`careersPage`)
+
+New page at `/careers/`, built from the **Careers page** document in Studio. The footer "Careers" link points to it.
+
+**Steps in Studio** (after the Studio is redeployed with the new schema):
+1. Open **Careers page** in the left menu (it is a single document, like Contact page).
+2. Fill in what you have. Every field is optional: empty fields use the standard text below.
+3. Add open roles under **Open roles** only when there are real ones. With none, the page shows "No open roles right now."
+4. **Publish**. The live site changes only after the next build and deploy.
+
+**Placeholder copy used until the client replaces it** (no facts are stated in any of it):
+
+| Where | Placeholder text | Field to replace it in |
+|---|---|---|
+| Hero eyebrow | Careers | `heroEyebrow` |
+| Hero heading | Careers at Bakken Landscape | `heroHeading` |
+| Hero text | Interested in working with us? See any open roles below, or send us your details. | `heroText` |
+| "Why work with us" heading (only shown when the section has text or points) | Why work with us | `whyHeading` |
+| "Why work with us" text and points | None. The section stays hidden until the client adds real text or points. | `whyText`, `whyPoints` |
+| Open roles heading (shown when there are roles) | Open roles | fixed in code |
+| No open roles: heading | No open roles right now. | `emptyHeading` |
+| No open roles: text | Send us your details and we'll be in touch. | `emptyText` |
+| No open roles: buttons | "Contact us" (links to /contact-us/) and the email from Settings, if one is set | fixed in code |
+| Closing call to action: heading | Interested in working with us? | `ctaHeading` |
+| Closing call to action: text | Send us your details and we'll reply within one business day. | `ctaText` |
+| SEO | Page title "Careers", description taken from the hero text | `seo` |
+
+Role cards: `title` is required; `type`, `location` and `summary` are optional. The Apply button uses `applyEmail` first
+(opens an email), then `applyLink` (must start with http), and otherwise goes to the contact page.

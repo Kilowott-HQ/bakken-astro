@@ -15,6 +15,44 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
+export type CareersPage = {
+  _id: string;
+  _type: "careersPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  heroEyebrow?: string;
+  heroHeading?: string;
+  heroText?: string;
+  whyHeading?: string;
+  whyText?: string;
+  whyPoints?: Array<string>;
+  roles?: Array<{
+    title?: string;
+    type?: string;
+    location?: string;
+    summary?: string;
+    applyEmail?: string;
+    applyLink?: string;
+    _type: "role";
+    _key: string;
+  }>;
+  emptyHeading?: string;
+  emptyText?: string;
+  ctaHeading?: string;
+  ctaText?: string;
+  seo?: Seo;
+};
+
+export type Seo = {
+  _type: "seo";
+  metaTitle?: string;
+  metaDescription?: string;
+  ogImage?: ImageWithAlt;
+  canonicalOverride?: string;
+  noindex?: boolean;
+};
+
 export type FaqReference = {
   _ref: string;
   _type: "reference";
@@ -55,15 +93,6 @@ export type ContactPage = {
   >;
   footnote?: string;
   seo?: Seo;
-};
-
-export type Seo = {
-  _type: "seo";
-  metaTitle?: string;
-  metaDescription?: string;
-  ogImage?: ImageWithAlt;
-  canonicalOverride?: string;
-  noindex?: boolean;
 };
 
 export type SanityImageAssetReference = {
@@ -826,9 +855,10 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
+  | CareersPage
+  | Seo
   | FaqReference
   | ContactPage
-  | Seo
   | SanityImageAssetReference
   | ImageWithAlt
   | ProjectReference
@@ -2187,6 +2217,53 @@ export type CONTACT_PAGE_QUERY_RESULT = {
 } | null;
 
 // Source: ../web/src/lib/queries.ts
+// Variable: CAREERS_PAGE_QUERY
+// Query: *[_type == "careersPage"][0]{ heroEyebrow, heroHeading, heroText, whyHeading, whyText, whyPoints, roles[]{ _key, title, type, location, summary, applyEmail, applyLink }, emptyHeading, emptyText, ctaHeading, ctaText, seo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } } }
+export type CAREERS_PAGE_QUERY_RESULT = {
+  heroEyebrow: string | null;
+  heroHeading: string | null;
+  heroText: string | null;
+  whyHeading: string | null;
+  whyText: string | null;
+  whyPoints: Array<string> | null;
+  roles: Array<{
+    _key: string;
+    title: string | null;
+    type: string | null;
+    location: string | null;
+    summary: string | null;
+    applyEmail: string | null;
+    applyLink: string | null;
+  }> | null;
+  emptyHeading: string | null;
+  emptyText: string | null;
+  ctaHeading: string | null;
+  ctaText: string | null;
+  seo: {
+    metaTitle: string | null;
+    metaDescription: string | null;
+    canonicalOverride: string | null;
+    noindex: boolean | null;
+    ogImage: {
+      alt: string | null;
+      crop: SanityImageCrop | null;
+      hotspot: SanityImageHotspot | null;
+      asset: {
+        _id: string;
+        url: string | null;
+        metadata: {
+          lqip: string | null;
+          dimensions: {
+            width: number | null;
+            height: number | null;
+          } | null;
+        } | null;
+      } | null;
+    } | null;
+  } | null;
+} | null;
+
+// Source: ../web/src/lib/queries.ts
 // Variable: PAGE_BY_SLUG_QUERY
 // Query: *[_type == "page" && slug.current == $slug][0]{ _id, title, "slug": slug.current, body, seo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } } }
 export type PAGE_BY_SLUG_QUERY_RESULT = {
@@ -2262,6 +2339,7 @@ declare global {
     '*[_type == "project" && slug.current == $slug][0]{ _id, title, "slug": slug.current, eyebrow, summary, heroText, client, completed, category->{ title, "slug": slug.current }, location, duration, heroImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, heroBadges, briefEyebrow, briefHeading, brief, briefImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, galleryEyebrow, galleryHeading, galleryText, gallery[]{ _key, alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, beforeAfterEyebrow, beforeAfterHeading, beforeAfterText, beforeAfterServices, beforeImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, afterImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, scopeEyebrow, scopeHeading, scopeText, scopeImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, scopeOfWork[]{ _key, title, text, icon{ asset->{ _id, url } } }, phasesEyebrow, phasesHeading, phasesText, phases[]{ _key, title, duration, text }, statsEyebrow, statsHeading, statsText, stats[]{ _key, value, label }, testimonialEyebrow, testimonialHeading, testimonial->{ _id, quote, attribution, locationOrType, rating, verified, videoUrl, videoThumbnail{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, moreEyebrow, moreHeading, moreText, ctaEyebrow, ctaHeading, ctaText, ctaNote, seo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } } }': PROJECT_BY_SLUG_QUERY_RESULT;
     '*[_type == "projectsPage"][0]{ heroEyebrow, heroHeading, heroText, heroImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, heroTrustPoints, filterAllLabel, filterLabel, featuredProject->{ _id, title, "slug": slug.current, category->{ title, "slug": slug.current }, location, duration, heroImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, beforeImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, afterImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, featuredEyebrow, featuredHeading, featuredText, featuredServices, statsEyebrow, statsHeading, statsText, stats[]{ _key, value, label }, testimonialsEyebrow, testimonialsHeading, testimonials[defined(@->_id)]->{ _id, quote, attribution, locationOrType, rating, verified, videoUrl, videoThumbnail{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } }, faqEyebrow, faqHeading, faqBadges, faqs[]->{ _id, question, answer, tags }, ctaEyebrow, ctaHeading, ctaText, ctaNote, seo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } } }': PROJECTS_PAGE_QUERY_RESULT;
     '*[_type == "contactPage"][0]{ heroImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, heroEyebrow, heroHeading, heroText, area, pullQuote, notes, formHeading, formNote, stepsEyebrow, stepsHeading, stepsText, steps[]{ _key, title, duration, text }, faqEyebrow, faqHeading, faqBadges, faqs[]->{ _id, question, answer, tags }, footnote, seo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } } }': CONTACT_PAGE_QUERY_RESULT;
+    '*[_type == "careersPage"][0]{ heroEyebrow, heroHeading, heroText, whyHeading, whyText, whyPoints, roles[]{ _key, title, type, location, summary, applyEmail, applyLink }, emptyHeading, emptyText, ctaHeading, ctaText, seo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } } }': CAREERS_PAGE_QUERY_RESULT;
     '*[_type == "page" && slug.current == $slug][0]{ _id, title, "slug": slug.current, body, seo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } } }': PAGE_BY_SLUG_QUERY_RESULT;
     '*[_type in ["project", "page"] && defined(slug.current)]{ _type, "slug": slug.current }': ALL_ROOT_SLUGS_QUERY_RESULT;
   }

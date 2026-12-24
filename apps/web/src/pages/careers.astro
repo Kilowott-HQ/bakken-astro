@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Section from '../components/Section.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import { sanityFetch } from '../lib/sanity';
+import { CAREERS_PAGE_QUERY } from '../lib/queries';
+import { getSiteData } from '../lib/site';
+import { resolveSeo } from '../lib/seo';
+import { pageJsonLd } from '../lib/page-ld';
+import { resolveCareers } from '../lib/careers';
+import type { CAREERS_PAGE_QUERY_RESULT } from '../sanity.types';
+
+const [page, { settings }] = await Promise.all([sanityFetch<CAREERS_PAGE_QUERY_RESULT>(CAREERS_PAGE_QUERY), getSiteData()]);
+const c = resolveCareers(page);
+const seo = resolveSeo({ path: '/careers/', title: 'Careers', seo: page?.seo, description: c.text }, settings);
+const jsonLd = pageJsonLd(settings, [{ name: 'Careers', path: '/careers/' }]);
+const email = settings?.email?.trim() || null;
+const hasRoles = c.roles.length > 0;
+---
+
+<BaseLayout seo={seo} jsonLd={jsonLd} businessName={settings?.businessName ?? undefined}>
+  <PageIntro eyebrow={c.eyebrow} heading={c.heading} lead={c.text} crumbs={[{ label: 'Home', href: '/' }, { label: 'Careers' }]} />
+
+  <Section when={c.why} id="why-work-with-us" tone="light" labelledby="careers-why-title">
+    <div class="container">
+      <header class="section-head careers__head">
+        <h2 id="careers-why-title" class="section-title">{c.why?.heading}</h2>
+        {c.why?.text && <p class="section-lead">{c.why.text}</p>}
+      </header>
+      {c.why && c.why.points.length > 0 && (
+        <ul class="careers__points" role="list">
+          {c.why.points.map((p) => <li>{p}</li>)}
+        </ul>
+      )}
+    </div>
+  </Section>
+
+  <Section when={true} id="open-roles" tone="light" labelledby="careers-roles-title">
+    <div class="container">
+      {
+        hasRoles ? (
+          <>
+            <header class="section-head careers__head">
+              <h2 id="careers-roles-title" class="section-title">{c.openRolesHeading}</h2>
+            </header>
+            <ul class="card-grid careers__roles" role="list">
+              {c.roles.map((r) => (
+                <li>
+                  <article class="careers__role">
+                    <h3>{r.title}</h3>
+                    {(r.type || r.location) && <p class="careers__meta">{[r.type, r.location].filter(Boolean).join(' · ')}</p>}
+                    {r.summary && <p class="careers__summary">{r.summary}</p>}
+                    <a class="btn btn--outline" href={r.href} {...(r.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                      Apply <span class="btn__arrow" aria-hidden="true">→</span>
+                    </a>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <div class="careers__empty">
+            <header class="section-head careers__head">
+              <h2 id="careers-roles-title" class="section-title">{c.emptyHeading}</h2>
+              <p class="section-lead">{c.emptyText}</p>
+            </header>
+            <div class="careers__actions">
+              <a class="btn btn--primary" href="/contact-us/">
+                Contact us <span class="btn__arrow" aria-hidden="true">→</span>
+              </a>
+              {email && (
+                <a class="btn btn--outline" href={`mailto:${email}`}>
+                  {email}
+                </a>
+              )}
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </Section>
+
+  <CtaBlock heading={c.ctaHeading} text={c.ctaText} ctaLabel="Contact us" ctaHref="/contact-us/" phone={settings?.phone} />
+</BaseLayout>
+
+<style>
+  .careers__head {
+    margin-block-end: var(--head-gap);
+  }
+
+  .careers__empty .careers__head {
+    margin-block-end: var(--space-6);
+  }
+
+  .careers__points {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--measure);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ink-2);
+  }
+
+  .careers__points li {
+    padding-inline-start: var(--space-5);
+    position: relative;
+  }
+
+  .careers__points li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.6em;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-pill);
+    background: var(--green-700);
+  }
+
+  .careers__role {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    height: 100%;
+    padding: var(--card-pad);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--white);
+  }
+
+  .careers__role h3 {
+    margin: 0;
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .careers__meta {
+    font-family: var(--font-ui);
+    font-size: var(--fs-ui);
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .careers__summary {
+    font-family: var(--font-ui);
+    color: var(--ink-2);
+  }
+
+  .careers__role .btn {
+    align-self: flex-start;
+    margin-block-start: auto;
+  }
+
+  .careers__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

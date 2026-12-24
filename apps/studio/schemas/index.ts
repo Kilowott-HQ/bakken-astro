@@ -12,6 +12,7 @@ import { project } from './documents/project';
 import { projectCategory } from './documents/projectCategory';
 import { service } from './documents/service';
 import { testimonial } from './documents/testimonial';
+import { careersPage } from './singletons/careersPage';
 import { contactPage } from './singletons/contactPage';
 import { homePage } from './singletons/homePage';
 import { projectsPage } from './singletons/projectsPage';
@@ -35,4 +36,5 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   homePage,
   projectsPage,
   contactPage,
+  careersPage,
 ];

@@ -5,6 +5,7 @@ export const SINGLETONS = [
   { id: 'homePage', title: 'Home' },
   { id: 'projectsPage', title: 'Projects page' },
   { id: 'contactPage', title: 'Contact page' },
+  { id: 'careersPage', title: 'Careers page' },
 ] as const;
 
 export const SINGLETON_TYPES: string[] = SINGLETONS.map((s) => s.id);

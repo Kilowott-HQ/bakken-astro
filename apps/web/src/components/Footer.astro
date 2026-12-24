@@ -21,13 +21,11 @@ const cityLine = address
   : '';
 const year = new Date().getFullYear();
 
-// TODO(client): there is no Careers page yet, so Careers points at the contact page until the client gives the real
-// destination (page, job board or email).
 const COMPANY = [
   { label: 'About', href: '/about/' },
   { label: 'Testimonials', href: '/testimonials/' },
   { label: 'Contact', href: '/contact-us/' },
-  { label: 'Careers', href: '/contact-us/' },
+  { label: 'Careers', href: '/careers/' },
 ];
 const AREA_TOWNS = compact(settings?.serviceAreaTowns).filter(Boolean).slice(0, 6);
 const hours = settings?.hours?.replace(/\s*\n\s*/g, ', ').trim();

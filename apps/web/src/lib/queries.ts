@@ -40,6 +40,10 @@ export const CONTACT_PAGE_QUERY = defineQuery(
   `*[_type == "contactPage"][0]{ heroImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } }, heroEyebrow, heroHeading, heroText, area, pullQuote, notes, formHeading, formNote, stepsEyebrow, stepsHeading, stepsText, steps[]{ _key, title, duration, text }, faqEyebrow, faqHeading, faqBadges, faqs[]->{ _id, question, answer, tags }, footnote, seo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } } }`,
 );
 
+export const CAREERS_PAGE_QUERY = defineQuery(
+  `*[_type == "careersPage"][0]{ heroEyebrow, heroHeading, heroText, whyHeading, whyText, whyPoints, roles[]{ _key, title, type, location, summary, applyEmail, applyLink }, emptyHeading, emptyText, ctaHeading, ctaText, seo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } } }`,
+);
+
 export const PAGE_BY_SLUG_QUERY = defineQuery(
   `*[_type == "page" && slug.current == $slug][0]{ _id, title, "slug": slug.current, body, seo{ metaTitle, metaDescription, canonicalOverride, noindex, ogImage{ alt, crop, hotspot, asset->{ _id, url, metadata{ lqip, dimensions{ width, height } } } } } }`,
 );
@@ -60,6 +64,7 @@ export const QUERY_NAMES: Map<string, string> = new Map<string, string>([
   [PROJECT_BY_SLUG_QUERY, 'PROJECT_BY_SLUG_QUERY'],
   [PROJECTS_PAGE_QUERY, 'PROJECTS_PAGE_QUERY'],
   [CONTACT_PAGE_QUERY, 'CONTACT_PAGE_QUERY'],
+  [CAREERS_PAGE_QUERY, 'CAREERS_PAGE_QUERY'],
   [PAGE_BY_SLUG_QUERY, 'PAGE_BY_SLUG_QUERY'],
   [ALL_ROOT_SLUGS_QUERY, 'ALL_ROOT_SLUGS_QUERY'],
 ]);
