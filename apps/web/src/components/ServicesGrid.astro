@@ -50,7 +50,7 @@ const headingId = `${id}-title`;
     }
     {
       textOnly ? (
-        <ul class="card-grid card-grid--4" role="list">
+        <ul class={services.length === 4 ? 'card-grid card-grid--4' : 'card-grid'} role="list">
           {services.map((s) => (
             <li class="icon-card">
               <Icon name={ICONS[s.slug as string] ?? 'asterisk'} size={28} />
